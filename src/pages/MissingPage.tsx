@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, textLinkClass } from "../lib/classes";
+import { navLinkClass, primaryActionClass } from "../lib/classes";
 
 export function MissingPage() {
   useEffect(() => {
@@ -13,7 +13,7 @@ export function MissingPage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader
         nav={
-          <Link className={textLinkClass} to="/">
+          <Link className={navLinkClass} to="/">
             Početna
           </Link>
         }

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, textLinkClass } from "../lib/classes";
+import { navLinkClass, primaryActionClass } from "../lib/classes";
 import { moduleOrder, questionnaires, reactionModule } from "../lib/instruments";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
@@ -59,10 +59,10 @@ export function LandingPage() {
       <SiteHeader
         nav={
           <>
-            <a className={textLinkClass} href="#instrumenti">
+            <a className={navLinkClass} href="#instrumenti">
               Instrumenti
             </a>
-            <Link className={textLinkClass} to="/rezultat">
+            <Link className={navLinkClass} to="/rezultat">
               Sažetak
             </Link>
           </>

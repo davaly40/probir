@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
+import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
 import { bandLabel, scoreQuestionnaire } from "../lib/scoring";
 import type { Band } from "../lib/scoring";
@@ -34,7 +34,7 @@ export function ResultsPage() {
       <div className="no-print">
         <SiteHeader
           nav={
-            <Link className={textLinkClass} to="/">
+            <Link className={navLinkClass} to="/">
               Početna
             </Link>
           }

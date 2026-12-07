@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
+import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
 import { loadSession, saveSession } from "../lib/session";
 import type { ReactionResult } from "../lib/session";
@@ -203,10 +203,10 @@ export function ReactionPage() {
         <SiteHeader
           nav={
             <>
-              <Link className={textLinkClass} to="/rezultat">
+              <Link className={navLinkClass} to="/rezultat">
                 Sažetak
               </Link>
-              <Link className={textLinkClass} to="/">
+              <Link className={navLinkClass} to="/">
                 Početna
               </Link>
             </>

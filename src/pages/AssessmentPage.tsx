@@ -3,7 +3,7 @@ import type { RefObject } from "react";
 import { Link, useParams } from "react-router-dom";
 import { Check } from "../components/Icons";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
+import { navLinkClass, primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { scoreQuestionnaire } from "../lib/scoring";
@@ -24,7 +24,7 @@ export function AssessmentPage() {
       <div className="min-h-screen">
         <SiteHeader
           nav={
-            <Link className={textLinkClass} to="/">
+            <Link className={navLinkClass} to="/">
               Početna
             </Link>
           }
@@ -183,10 +183,10 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
       <SiteHeader
         nav={
           <>
-            <Link className={textLinkClass} to="/rezultat">
+            <Link className={navLinkClass} to="/rezultat">
               Sažetak
             </Link>
-            <Link className={textLinkClass} to="/">
+            <Link className={navLinkClass} to="/">
               Početna
             </Link>
           </>
