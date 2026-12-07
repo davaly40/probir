@@ -93,7 +93,7 @@ export function ProfilePage() {
           ) : (
             <p className="mt-2 text-[15px] leading-[1.45] text-muted">
               {tooYoung
-                ? "Za dijete mlađe od četiri godine ovaj alat ne odgovara. Pitanja govore o zadatku, igri i rutinama koje roditelj vidi od vrtića. Mlađu djecu gleda stručnjak drukčije."
+                ? "Za dijete mlađe od četiri godine ovaj alat ne odgovara. Pitanja govore o zadatku, igri i rutinama koje roditelj vidi od vrtića. Za mlađu djecu procjenu radi stručnjak na drugi način."
                 : "Četiri broja, na primjer 1998 ili 2019. Ime se ne upisuje."}
             </p>
           )}

@@ -8,7 +8,7 @@ const columns = [
       { label: "Pažnja i impulzivnost", to: "/procjena/paznja" },
       { label: "Trenutni obrasci", to: "/procjena/obrasci" },
       { label: "Obrasci kroz život", to: "/procjena/tijek" },
-      { label: "Go/No-Go", to: "/procjena/reakcija" },
+      { label: "Test reakcije", to: "/procjena/reakcija" },
       { label: "Raspoloženje", to: "/procjena/raspolozenje" },
       { label: "Tjeskoba", to: "/procjena/tjeskoba" },
       { label: "San", to: "/procjena/san" },

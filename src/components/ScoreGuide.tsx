@@ -48,13 +48,13 @@ export function ScoreGuide() {
         </li>
         <li>
           <span className="font-semibold">Propušteni kvadrati. </span>
-          Do 2 od 30 znači da ste kvadrat uglavnom stigli dodirnuti. Od 3 do 6 dio prođe. Od 7
-          kvadrat često ostane bez dodira.
+          Do 2 od 30 znači da ste kvadrat uglavnom stigli dodirnuti. Od 3 do 6 kvadrata ostane bez
+          dodira. Od 7 kvadrat često ostane bez dodira.
         </li>
         <li>
           <span className="font-semibold">Vrijeme. </span>
-          Sredina uspjelih dodira. Ispod 300 ms Probir čita kao brzo, od 300 do 500 ms kao srednje
-          za ovaj zadatak, iznad 500 ms kao sporije. Kasniji dodir od 800 ms ne ulazi u zbroj.
+          Srednje vrijeme uspjelih dodira. Ispod 300 ms Probir čita kao brzo, od 300 do 500 ms kao
+          srednje za ovaj zadatak, iznad 500 ms kao sporije. Dodir nakon 800 ms ne ulazi u zbroj.
         </li>
       </ul>
       <p className="text-[13px] leading-[1.45] text-muted">

@@ -185,13 +185,13 @@ export function ResultsPage() {
                   value={`${session.reaction.commissions} / ${session.reaction.nogoTrials}`}
                 />
                 <Line
-                  label="Točno propušteni znakovi"
+                  label="Ispravno preskočeni znakovi"
                   value={`${session.reaction.correctRejects} / ${session.reaction.nogoTrials}`}
                 />
                 <Line
                   label="Srednje vrijeme"
                   value={
-                    session.reaction.meanRtMs === null ? "nema pogodaka" : `${session.reaction.meanRtMs} ms`
+                    session.reaction.meanRtMs === null ? "Nema pogodaka" : `${session.reaction.meanRtMs} ms`
                   }
                 />
               </dl>

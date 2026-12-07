@@ -53,7 +53,7 @@ export const questionnaires: Questionnaire[] = [
       { id: "p14", domain: "Impulzivnost", text: "Prekidam druge ili dovršavam njihove rečenice." },
       { id: "p15", domain: "Impulzivnost", text: "Odluke donesem naglo, a kasnije ih požalim." },
       { id: "p16", domain: "Impulzivnost", text: "Teško podnosim čekanje u redu." },
-      { id: "p17", domain: "Impulzivnost", text: "Kažem nešto bez namjere." },
+      { id: "p17", domain: "Impulzivnost", text: "Kažem nešto bez namjere, a tek onda vidim da je bilo oštro." },
       { id: "p18", domain: "Impulzivnost", text: "Teško stanem kad me neka aktivnost jako privuče." },
     ],
   },
@@ -72,12 +72,12 @@ export const questionnaires: Questionnaire[] = [
     items: [
       { id: "o1", domain: "Društvo", text: "Društveni događaj me iscrpi i kad mi je društvo ugodno." },
       { id: "o2", domain: "Društvo", text: "U novom društvu brzo shvatim kako se ponašati.", reverse: true },
-      { id: "o3", domain: "Društvo", text: "Mali razgovor mi je naporan jer ne znam što se očekuje." },
+      { id: "o3", domain: "Društvo", text: "Naporan mi je kratak razgovor ni o čemu jer ne znam što se očekuje." },
       { id: "o4", domain: "Društvo", text: "Radije provodim vrijeme sam nego u skupini." },
       { id: "o5", domain: "Društvo", text: "Teško prepoznam što druga osoba osjeća iz izraza lica." },
       { id: "o6", domain: "Komunikacija", text: "Šalu ili ironiju često shvatim doslovno." },
       { id: "o7", domain: "Komunikacija", text: "Teško mi je započeti razgovor." },
-      { id: "o8", domain: "Komunikacija", text: "Izravan pogled u oči mi je prirodan.", reverse: true },
+      { id: "o8", domain: "Komunikacija", text: "Prirodno mi je gledati u oči.", reverse: true },
       { id: "o9", domain: "Komunikacija", text: "U razgovoru ne znam kada je red da ja govorim." },
       { id: "o10", domain: "Komunikacija", text: "Nakon razgovora dugo analiziram je li nešto rečeno pogrešno." },
       { id: "o11", domain: "Rutine", text: "Promjena plana mi ne predstavlja osobit problem.", reverse: true },
@@ -127,9 +127,9 @@ export const questionnaires: Questionnaire[] = [
 
 const twoWeekScale: ScaleOption[] = [
   { key: "0", label: "Nije bilo tako", points: 0 },
-  { key: "1", label: "Bilo je koji dan", points: 1 },
+  { key: "1", label: "Bilo je nekoliko dana", points: 1 },
   { key: "2", label: "Bilo je većinu dana", points: 2 },
-  { key: "3", label: "Bilo je skoro stalno", points: 3 },
+  { key: "3", label: "Bilo je gotovo stalno", points: 3 },
 ];
 
 export const moodQuestionnaires: Questionnaire[] = [
@@ -179,9 +179,9 @@ export function isMoodSlug(slug: string | undefined) {
 
 const monthScale: ScaleOption[] = [
   { key: "0", label: "Nije bilo tako", points: 0 },
-  { key: "1", label: "Bilo je koji dan", points: 1 },
+  { key: "1", label: "Bilo je nekoliko dana", points: 1 },
   { key: "2", label: "Bilo je većinu dana", points: 2 },
-  { key: "3", label: "Bilo je skoro stalno", points: 3 },
+  { key: "3", label: "Bilo je gotovo stalno", points: 3 },
 ];
 
 const styleScale: ScaleOption[] = [
@@ -373,7 +373,7 @@ export function isStyleSlug(slug: string | undefined) {
 export const reactionModule = {
   slug: "reakcija",
   code: "GNG",
-  name: "Go/No-Go",
+  name: "Test reakcije",
   gloss: "Brzina dodira i zaustavljanje",
   minutes: 3,
   trials: 40,

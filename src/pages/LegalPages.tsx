@@ -80,7 +80,7 @@ export function PrivacyPage() {
         Upitnike za dijete od četvrte godine ispunjava roditelj ili skrbnik. Od desete godine osoba
         odgovara o sebi. Test reakcije u mlađoj dobi nije predviđen.
       </p>
-      <p>Kontakt izdavača bit će naveden kad usluga dobije registriranog izdavača.</p>
+      <p>Kontakt izdavača navest ćemo kad Probir dobije registriranog izdavača.</p>
     </Frame>
   );
 }

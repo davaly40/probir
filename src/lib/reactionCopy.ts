@@ -28,7 +28,7 @@ function commissionNote(result: ReactionResult): ReactionNote {
   return {
     title: "Zaustavljanje",
     lay: `Dodirnuli ste ${count} od ${total} znakova koje je trebalo preskočiti. ${where} Do ${rareUntil} takvih dodira Probir čita kao rijetko, od ${rareUntil + 1} do ${someUntil} kao ponekad, od ${someUntil + 1} kao često.`,
-    pro: `Pogreške komisije su ${count} od ${total}. Znak koji nije kvadrat traži izostanak odgovora. Više takvih dodira znači slabije zaustavljanje u ovom prolazu. Nije prag dijagnoze.`,
+    pro: `Pogrešni dodiri su ${count} od ${total}. Znak koji nije kvadrat traži da se ne dira. Više takvih dodira znači slabije zaustavljanje u ovom testu. Nije prag dijagnoze.`,
   };
 }
 
@@ -46,7 +46,7 @@ function omissionNote(result: ReactionResult): ReactionNote {
   return {
     title: "Propušteni kvadrati",
     lay: `Bez dodira je ostalo ${count} od ${total} kvadrata. ${where} Do ${rareUntil} znači da ste kvadrat uglavnom stigli dodirnuti, od ${rareUntil + 1} do ${someUntil} dio ostane bez dodira, od ${someUntil + 1} propuštanje je često.`,
-    pro: `Propusti su ${count} od ${total} podražaja na koje je trebalo odgovoriti. Znak traje 800 ms. Dodir nakon toga ne ulazi u zbroj.`,
+    pro: `Propusti su ${count} od ${total} znakova na koje je trebalo odgovoriti. Znak traje 800 ms. Dodir nakon toga ne ulazi u zbroj.`,
   };
 }
 
@@ -55,7 +55,7 @@ function timeNote(result: ReactionResult): ReactionNote {
     return {
       title: "Vrijeme dodira",
       lay: "Nema uspjelog dodira, pa se srednje vrijeme ne računa. Znak stoji 800 milisekundi.",
-      pro: "Srednja latencija pogodaka nije određena jer nema pogodaka. Raspon čitanja na Probiru je ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. To nije klinička norma.",
+      pro: "Srednje vrijeme pogodaka nije određeno jer nema pogodaka. Raspon čitanja na Probiru je ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. To nije klinička norma.",
     };
   }
   const mean = result.meanRtMs;
@@ -68,6 +68,6 @@ function timeNote(result: ReactionResult): ReactionNote {
   return {
     title: "Vrijeme dodira",
     lay: `Srednje vrijeme uspjelog dodira je ${mean} ms. ${where} Ispod 300 ms je brzo, od 300 do 500 ms srednje, iznad 500 ms sporije.`,
-    pro: `Srednja latencija pogodaka je ${mean} ms. Okvir čitanja na Probiru: ispod 300 ms, od 300 do 500 ms, iznad 500 ms. To nije norma iz priručnika i ne dijagnosticira ništa.`,
+    pro: `Srednje vrijeme pogodaka je ${mean} ms. Okvir čitanja na Probiru: ispod 300 ms, od 300 do 500 ms, iznad 500 ms. To nije norma iz priručnika i ne dijagnosticira ništa.`,
   };
 }

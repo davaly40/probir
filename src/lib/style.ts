@@ -35,8 +35,8 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
   Savjesnost: {
     low: {
       word: "Spontano",
-      about: "Krećete prije plana. Rok i popis dođu kad stignu, a ne kao okvir koji dan drži unaprijed.",
-      day: "Poruku, račun ili zadatak zatvorite kad vas sjeti rok ili netko pokraj vas. Lista, ako je ima, nastaje usput.",
+      about: "Krećete prije plana. Rokove i popis sredite kad stignu, ne unaprijed.",
+      day: "Poruku, račun ili zadatak završite kad vas rok podsjeti ili netko pokraj vas. Lista, ako je ima, nastaje usput.",
     },
     mid: {
       word: "Dovoljno uredno",
@@ -87,7 +87,7 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
     low: {
       word: "Živo",
       about: "Sitnica ostane u tijelu i satima nakon što je prošla. Briga se vrati i kad je odgovor već poslan.",
-      day: "Kratka oštra poruka drži vas do večeri. Mail je otišao, a vi i dalje vraćate jeste li nešto zaboravili.",
+      day: "Kratka oštra poruka drži vas do večeri. Poruka je poslana, a vi i dalje provjeravate jeste li nešto zaboravili.",
     },
     mid: {
       word: "Vrati se u danu",
@@ -97,7 +97,7 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
     high: {
       word: "Mirno",
       about: "Kad dan krene loše, tijelo se vrati u mir prije nego što je sve riješeno. Kritiku primite i nastavite.",
-      day: "Nakon loše vijesti sljedeći zadatak krene bez da napetost ostane u prsima. Odgovor, kad je poslan, ostane poslan.",
+      day: "Nakon loše vijesti sljedeći zadatak krene, a napetost ne ostane u prsima. Odgovor, kad je poslan, ostane poslan.",
     },
   },
 };

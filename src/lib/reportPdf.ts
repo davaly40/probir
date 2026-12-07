@@ -254,8 +254,8 @@ export async function downloadReport(session: Session) {
       ["Pogoci, dodiri na kvadrat", `${reaction.hits} od ${reaction.goTrials}`],
       ["Propušteni dodiri", String(reaction.omissions)],
       ["Dodiri kad je trebalo stati", `${reaction.commissions} od ${reaction.nogoTrials}`],
-      ["Točno propušteni znakovi", `${reaction.correctRejects} od ${reaction.nogoTrials}`],
-      ["Srednje vrijeme pogodaka", reaction.meanRtMs === null ? "nema pogodaka" : `${reaction.meanRtMs} ms`],
+      ["Ispravno preskočeni znakovi", `${reaction.correctRejects} od ${reaction.nogoTrials}`],
+      ["Srednje vrijeme pogodaka", reaction.meanRtMs === null ? "Nema pogodaka" : `${reaction.meanRtMs} ms`],
     ];
     for (const [label, value] of rows) {
       need(7);
@@ -272,7 +272,7 @@ export async function downloadReport(session: Session) {
       paragraph(note.title, 11, accent, "bold");
       paragraph(note.lay, 10.5, ink);
     }
-    paragraph("Brojke opisuju ovaj prolaz. Nisu dijagnoza.", 10.5, muted);
+    paragraph("Brojke opisuju ovaj test. Ovo nije dijagnoza.", 10.5, muted);
   }
 
   y += 4;
@@ -286,7 +286,7 @@ export async function downloadReport(session: Session) {
   paragraph("San. Lako, isprekidano ili teško. Loš san može povisiti rezultat pažnje.", 10.5, ink);
   paragraph("Trauma. Malo prisutno, prisutno ili jako prisutno. Zadnji mjesec, od šesnaeste godine. Nije dijagnoza.", 10.5, ink);
   paragraph("Osobnost. Pet crta, svaka sa svojom riječi i rečenicom o običnom danu. Nema dobrog ni lošeg rezultata.", 10.5, ink);
-  paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
+  paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 ostane bez dodira, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
   paragraph("Ovi pojasevi su način na koji Probir prevodi broj u rečenicu. Nisu norme iz priručnika niti granica za dijagnozu.", 10.5, muted);
   y += 2;
   paragraph("Napomena", 13, ink, "bold");

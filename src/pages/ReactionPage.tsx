@@ -327,16 +327,16 @@ export function ReactionPage() {
             <div className="sheet mt-6 flex flex-wrap gap-8 px-5 py-5">
               <figure className="flex shrink-0 flex-col items-center">
                 <ShapeMark shape="square" adult={adult} />
-                <figcaption className="mt-2 text-[13px] text-muted">Kvadrat: dodir</figcaption>
+                <figcaption className="mt-2 text-[13px] text-muted">Kvadrat: dodirni</figcaption>
               </figure>
               <figure className="flex shrink-0 flex-col items-center">
                 <ShapeMark shape="circle" adult={adult} />
-                <figcaption className="mt-2 text-[13px] text-muted">Krug: ništa</figcaption>
+                <figcaption className="mt-2 text-[13px] text-muted">Krug: preskoči</figcaption>
               </figure>
               {adult ? (
                 <figure className="flex shrink-0 flex-col items-center">
                   <ShapeMark shape="triangle" adult={adult} />
-                  <figcaption className="mt-2 text-[13px] text-muted">Trokut: ništa</figcaption>
+                  <figcaption className="mt-2 text-[13px] text-muted">Trokut: preskoči</figcaption>
                 </figure>
               ) : null}
             </div>
@@ -363,10 +363,10 @@ export function ReactionPage() {
               <ResultRow label="Pogoci" value={`${result.hits} / ${result.goTrials}`} />
               <ResultRow label="Propušteni dodiri" value={String(result.omissions)} />
               <ResultRow label="Dodiri kad je trebalo stati" value={`${result.commissions} / ${result.nogoTrials}`} />
-              <ResultRow label="Točno propušteni znakovi" value={`${result.correctRejects} / ${result.nogoTrials}`} />
+              <ResultRow label="Ispravno preskočeni znakovi" value={`${result.correctRejects} / ${result.nogoTrials}`} />
               <ResultRow
                 label="Srednje vrijeme"
-                value={result.meanRtMs === null ? "nema pogodaka" : `${result.meanRtMs} ms`}
+                value={result.meanRtMs === null ? "Nema pogodaka" : `${result.meanRtMs} ms`}
               />
             </dl>
             <div className="mt-4 max-w-[36rem]">
@@ -377,7 +377,7 @@ export function ReactionPage() {
                 </div>
               ))}
               <p className="mt-4 text-[13px] leading-[1.45] text-muted">
-                Brojke opisuju ovaj prolaz. Nisu dijagnoza.
+                Brojke opisuju ovaj test. Ovo nije dijagnoza.
               </p>
             </div>
             <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">

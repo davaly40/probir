@@ -113,7 +113,7 @@ export function AboutPage() {
           ponavlja. Dijagnozu postavlja stručnjak.
         </p>
 
-        <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Tko stoji iza</h2>
+        <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Tko stoji iza Probira</h2>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Probir su pokrenuli Valentina Filipović i Davor Tomljanović iz Rijeke. Valentina je
           odgajateljica. Završila je studij predškolskog odgoja. Davor je stručnjak za sigurnost i

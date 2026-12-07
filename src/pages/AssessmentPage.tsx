@@ -295,7 +295,7 @@ function QuestionnaireRun({
         <div
           className="mt-3 h-1 overflow-hidden rounded-full bg-fill"
           role="progressbar"
-          aria-label="Napredak kroz modul"
+          aria-label="Napredak kroz dio"
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={progress}
@@ -494,7 +494,7 @@ function Review({
         Pregled odgovora
       </h1>
       <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-        Provjerite što ste odabrali. Dodirnite red koji želite promijeniti, zatim zaključite modul.
+        Provjerite što ste odabrali. Dodirnite red koji želite promijeniti, zatim zaključite ovaj dio.
       </p>
       <ul className="sheet mt-6 overflow-hidden">
         {questionnaire.items.map((entry, index) => {
@@ -514,7 +514,7 @@ function Review({
         })}
       </ul>
       <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={onClose}>
-        Zaključi modul
+        Zaključi ovaj dio
       </button>
     </div>
   );
@@ -604,7 +604,7 @@ function Complete({
         </Link>
         {nextSlug ? (
           <Link className={secondaryActionClass} to={`/procjena/${nextSlug}`}>
-            Sljedeći modul
+            Sljedeći dio
           </Link>
         ) : null}
         <button type="button" className={`${textLinkClass} self-start py-2`} onClick={onReview}>
