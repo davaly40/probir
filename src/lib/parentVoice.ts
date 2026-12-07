@@ -36,12 +36,12 @@ const texts: Record<string, string> = {
   o17: "Dijete primijeti detalje koje ljudi u blizini ne vide.",
   o18: "Miris ili dodir zna djetetu biti nepodnošljiv i kad je drugima blag.",
   o19: "Djetetu je teško isključiti pozadinsku buku.",
-  o20: "Jak podražaj dijete izbaci iz aktivnosti na dulje vrijeme.",
+  o20: "Jak zvuk, svjetlo ili miris izbace dijete iz onoga što radi, i treba pauza.",
   t1: "U društvu djetetu je drukčije nego vršnjacima.",
   t2: "Druženje s drugima teže je djetetu od boravka u miru.",
   t3: "Prijateljstva su rijetka ili kratka.",
   t4: "Nije jasno zašto se netko ljuti na dijete.",
-  t5: "Govor tumače kao prenagljen ili pretih.",
+  t5: "Govor djeteta drugi doživljavaju kao prebrz ili pretih.",
   t6: "Poslovice i preneseno značenje trebaju objašnjenje.",
   t7: "Djetetu je teško započeti razgovor s nepoznatom osobom.",
   t8: "Često dijete mole da dođe na stvar.",
@@ -56,7 +56,7 @@ const texts: Record<string, string> = {
   s1: "Noć djeteta je kratka ili se prekine i kad dijete želi spavati.",
   s2: "Dijete dugo ne zaspe, i kad je dan već gotov.",
   s3: "Jutro krene kao da odmora nije bilo.",
-  s4: "Kroz dan dijete ostane teško jer noć nije odradila svoje.",
+  s4: "Kroz dan dijete ostane umorno jer noć nije bila odmor.",
 };
 
 const examples: Record<string, string> = {
@@ -70,7 +70,7 @@ const examples: Record<string, string> = {
   p8: "Izvana sjedi, a ruke ili noge i dalje traže pokret.",
   p9: "Stalno mijenja položaj ili ustaje bez razloga.",
   p10: "Rečenica izađe brže nego što je drugi stigne čuti.",
-  p11: "I u mirnoj igri brzo treba nešto novo. Predah postane tijesan.",
+  p11: "I u mirnoj igri brzo treba nešto novo. Teško je ostati u predahu.",
   p12: "Istovremeno igra, odgovara i traži igračku.",
   p13: "Odgovor dođe dok pitanje još traje.",
   p14: "Dovrši tuđu rečenicu ili uskoči u priču prije reda.",
@@ -84,7 +84,7 @@ const examples: Record<string, string> = {
   o4: "Poziv na igru u skupini radije zamijeni vremenom samo.",
   o5: "Netko je ljut ili tužan, a to se vidi tek kad se kaže riječima.",
   o6: "Šala se primi doslovno, kao da je baš tako i mišljeno.",
-  o7: "Dijete zna što bi reklo, ali ne nađe ulaz u razgovor.",
+  o7: "Dijete zna što bi reklo, ali ne zna kako započeti razgovor.",
   o8: "Gledanje druge osobe u oči ide samo od sebe.",
   o9: "Dijete upadne dok drugi još govori, ili čeka predugo.",
   o10: "Nakon razgovora dugo vraća je li ona rečenica bila kriva.",
@@ -117,7 +117,7 @@ const examples: Record<string, string> = {
   s1: "Dijete se budi usred noći i teško se vrati u san.",
   s2: "Dijete dugo leži budno iako je vrijeme za san.",
   s3: "Ujutro dijete ustane, a odmor se ne vidi.",
-  s4: "Kroz dan dijete ostane teško i razdražljivo jer noć nije odradila svoje.",
+  s4: "Kroz dan dijete ostane umorno i razdražljivo jer noć nije bila odmor.",
 };
 
 const schoolExamples: Record<string, string> = {

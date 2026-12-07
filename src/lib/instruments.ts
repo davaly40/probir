@@ -89,7 +89,7 @@ export const questionnaires: Questionnaire[] = [
       { id: "o17", domain: "Osjetila", text: "Primijetim detalje koje ljudi oko mene ne vide." },
       { id: "o18", domain: "Osjetila", text: "Miris ili dodir zna biti nepodnošljiv i kad je drugima blag." },
       { id: "o19", domain: "Osjetila", text: "Teško isključim pozadinsku buku." },
-      { id: "o20", domain: "Osjetila", text: "Jak podražaj me izbaci iz aktivnosti na dulje vrijeme." },
+      { id: "o20", domain: "Osjetila", text: "Jak zvuk, svjetlo ili miris izbace me iz onoga što radim, i treba mi pauza." },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const questionnaires: Questionnaire[] = [
       { id: "t2", domain: "Društvo", text: "Druženje s drugima teže mi je od boravka u miru." },
       { id: "t3", domain: "Društvo", text: "Prijateljstva su mi rijetka ili kratka." },
       { id: "t4", domain: "Društvo", text: "Nije mi jasno zašto se netko na mene ljuti." },
-      { id: "t5", domain: "Jezik", text: "Govor mi tumače kao prenagljen ili pretih." },
+      { id: "t5", domain: "Jezik", text: "Drugi moj govor doživljavaju kao prebrz ili pretih." },
       { id: "t6", domain: "Jezik", text: "Poslovice i preneseno značenje trebaju mi objašnjenje." },
       { id: "t7", domain: "Jezik", text: "Teško mi je započeti razgovor s nepoznatom osobom." },
       { id: "t8", domain: "Jezik", text: "Često me mole da dođem na stvar." },
@@ -142,7 +142,7 @@ export const moodQuestionnaires: Questionnaire[] = [
     scale: twoWeekScale,
     items: [
       { id: "d1", domain: "Volja", text: "Dan prolazi bez volje, i kad nema velikog razloga." },
-      { id: "d2", domain: "Volja", text: "Ono što me inače zanima ostavi me ravnodušnim." },
+      { id: "d2", domain: "Volja", text: "Ono što me inače zanima više me ne zanima." },
       { id: "d3", domain: "Volja", text: "Gledam se oštrije nego drugu osobu u istoj situaciji." },
       { id: "d4", domain: "Volja", text: "Sve djeluje preteško, i kad je obaveza mala." },
       { id: "d5", domain: "Tijelo", text: "Umor dođe prije nego što dan zatraži išta." },
@@ -200,9 +200,9 @@ export const sleepQuestionnaire: Questionnaire = {
   scale: twoWeekScale,
   items: [
     { id: "s1", domain: "Noć", text: "Noć je kratka ili se prekine i kad tijelo želi spavati." },
-    { id: "s2", domain: "Noć", text: "Zaspati traje, i kad je dan već gotov." },
+    { id: "s2", domain: "Noć", text: "Dugo mi treba da zaspim, i kad je dan već gotov." },
     { id: "s3", domain: "Jutro", text: "Jutro krene kao da odmora nije bilo." },
-    { id: "s4", domain: "Jutro", text: "Kroz dan glava ostane teška jer noć nije odradila svoje." },
+    { id: "s4", domain: "Jutro", text: "Kroz dan umor ostane jer noć nije bila odmor." },
   ],
 };
 
@@ -247,7 +247,7 @@ export const styleQuestionnaire: Questionnaire = {
     {
       id: "f3",
       domain: "Otvorenost",
-      ask: "Vuku li vas pitanja i ideje i kad od njih nema odmah koristi.",
+      ask: "Zanimaju li vas pitanja i ideje i kad od njih nema odmah koristi.",
       text: "Zanimaju me pitanja i ideje koje nemaju odmah praktičnu svrhu.",
     },
     {
@@ -261,7 +261,7 @@ export const styleQuestionnaire: Questionnaire = {
       id: "f5",
       domain: "Savjesnost",
       ask: "Zatvarate li započeto prije nego što otvorite novo.",
-      text: "Zadatak koji sam započeo dovedem do kraja prije novog.",
+      text: "Započeti zadatak dovedem do kraja prije novog.",
     },
     {
       id: "f6",
@@ -345,7 +345,7 @@ export const styleQuestionnaire: Questionnaire = {
       id: "f18",
       domain: "Smirenost",
       ask: "Ostane li sitnica u vama satima nakon što je prošla.",
-      text: "Sitnica me drži napetim i satima nakon što je prošla.",
+      text: "Sitnica me drži u napetosti i satima nakon što je prošla.",
       reverse: true,
     },
     {
@@ -358,7 +358,7 @@ export const styleQuestionnaire: Questionnaire = {
       id: "f20",
       domain: "Smirenost",
       ask: "Ostane li briga i kad ste stvar već riješili ili odgovorili.",
-      text: "Briga ostane u meni i kad sam već odgovorio ili riješio stvar.",
+      text: "Briga ostane i nakon odgovora ili rješenja.",
       reverse: true,
     },
   ],
@@ -416,11 +416,11 @@ export function moduleMeasure(slug: string, parent = false) {
   }
   if (slug === "san") {
     return parent
-      ? "Gleda san djeteta u zadnja dva tjedna. Teži san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja."
-      : "Gleda san u zadnja dva tjedna. Teži san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.";
+      ? "Gleda san djeteta u zadnja dva tjedna. Loš san može povisiti rezultat pažnje. Nije dijagnoza poremećaja spavanja."
+      : "Gleda san u zadnja dva tjedna. Loš san može povisiti rezultat pažnje. Nije dijagnoza poremećaja spavanja.";
   }
   if (slug === "trauma") {
-    return "Gleda zadnji mjesec, bez priče o događaju. Viši zbroj znači da je podsjetnik prisutniji. Nije dijagnoza traume.";
+    return "Gleda zadnji mjesec, bez opisa događaja. Viši rezultat znači da je podsjetnik na teško iskustvo prisutniji. Nije dijagnoza traume.";
   }
   if (slug === "stil") {
     return "Opisuje pet crta osobnosti: otvorenost, savjesnost, druželjubivost, susretljivost i smirenost. Nema dobrog ni lošeg rezultata i ovo nije poremećaj.";

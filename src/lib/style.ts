@@ -18,7 +18,7 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
   Otvorenost: {
     low: {
       word: "Poznato",
-      about: "Novi način uzimate kad stari više ne radi. Poznat alat, ruta i tema drže vas dulje od znatiželje.",
+      about: "Novi način uzimate kad stari više ne radi. Poznat alat, ruta i tema drže vas dulje nego znatiželja.",
       day: "Na poslu ili kod kuće ostanete pri onome što već znate. Novi program ili novi recept dođu na red tek kad stari zapne.",
     },
     mid: {
@@ -40,7 +40,7 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
     },
     mid: {
       word: "Dovoljno uredno",
-      about: "Važno dovedete do kraja, a dio ostane za kasnije. Red vam pomaže, ali vas ne drži prije početka.",
+      about: "Važno dovedete do kraja, a dio ostane za kasnije. Red vam pomaže, ali ne morate sve srediti prije početka.",
       day: "Dogovor zapišete kad je bitan. Sitnice krenu i bez liste, a veći rok ipak ima svoje mjesto.",
     },
     high: {
@@ -57,12 +57,12 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
     },
     mid: {
       word: "I društvo i tišina",
-      about: "Ljudi vas znaju vratiti, a tišina vam treba da ostanete svoji. Ni stalno društvo ni stalna samoća nisu vaš dan.",
+      about: "Ljudi vas znaju oraspoložiti, a tišina vam treba da ostanete svoji. Ni stalno društvo ni stalna samoća nisu vaš dan.",
       day: "Jedan razgovor nakon posla može proći dobro. Dulje druženje traži pauzu, a sam rad nije uvijek lakši.",
     },
     high: {
       word: "U društvu",
-      about: "Razgovor i društvo vas pune. Nakon napornog dana ljudi vas prije vrate nego tišina.",
+      about: "Razgovor i društvo vas pune. Nakon napornog dana društvo vas prije vrati nego tišina.",
       day: "Na pauzi prije započnete razgovor nego da šutite. Posao među ljudima ide vam lakše od istog posla u samoći.",
     },
   },
@@ -97,7 +97,7 @@ const portraits: Record<string, Record<Band, { word: string; about: string; day:
     high: {
       word: "Mirno",
       about: "Kad dan krene loše, tijelo se vrati u mir prije nego što je sve riješeno. Kritiku primite i nastavite.",
-      day: "Nakon loše vijesti sljedeći zadatak krene bez dugog ostatka u prsima. Odgovor, kad je poslan, ostane poslan.",
+      day: "Nakon loše vijesti sljedeći zadatak krene bez da napetost ostane u prsima. Odgovor, kad je poslan, ostane poslan.",
     },
   },
 };

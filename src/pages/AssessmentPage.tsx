@@ -24,7 +24,7 @@ export function AssessmentPage() {
   useEffect(() => {
     document.title = questionnaire
       ? `${questionnaire.name}: Probir`
-      : "Nepoznat instrument: Probir";
+      : "Nepoznat dio: Probir";
   }, [questionnaire]);
 
   if (!questionnaire) {
@@ -33,13 +33,13 @@ export function AssessmentPage() {
         <SiteHeader links={[{ label: "Početna", to: "/" }]} />
         <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 py-16 md:px-8">
           <h1 className="text-[34px] font-semibold tracking-[-0.03em] text-ink">
-            Instrument nije u popisu
+            Ovaj dio nije na popisu
           </h1>
           <p className="mt-3 max-w-[36rem] text-[17px] leading-snug text-muted">
-            Vratite se na popis i odaberite jedan od modula.
+            Vratite se na početnu i odaberite jedan od dijelova.
           </p>
           <Link className={`${primaryActionClass} mt-8 w-full sm:w-auto`} to="/">
-            Natrag na popis
+            Natrag na početnu
           </Link>
         </main>
       </div>
@@ -359,13 +359,13 @@ function QuestionnaireRun({
                   ? "Odgovarate o djetetu. Odaberite razdoblje, ne koliko često se to događa."
                   : "Odaberite razdoblje u kojem je rečenica točna. Ne pita se koliko često."
                 : questionnaire.slug === "san"
-                  ? "Zadnja dva tjedna. Odaberite koliko je rečenica držala."
+                  ? "Zadnja dva tjedna. Odaberite koliko je to bilo prisutno."
                   : questionnaire.slug === "trauma"
-                    ? "Zadnji mjesec. Ako vas rečenica ne opisuje, uzmite da nije bilo tako."
+                    ? "Zadnji mjesec. Ako vas rečenica ne opisuje, odaberite da nije bilo tako."
                     : questionnaire.slug === "stil"
                       ? "Odgovorite kako je većinom, ne kako biste htjeli biti."
                       : isMoodSlug(questionnaire.slug)
-                        ? "Zadnja dva tjedna. Odaberite koliko je rečenica držala."
+                        ? "Zadnja dva tjedna. Odaberite koliko je to bilo prisutno."
                   : parent
                     ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
                     : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
@@ -553,7 +553,7 @@ function Complete({
         tabIndex={-1}
         className="shell-heading text-[34px] font-semibold tracking-[-0.03em] text-ink"
       >
-        Modul je ispunjen
+        Ovaj dio je ispunjen
       </h1>
       <div className="sheet mt-6 px-5 py-6">
         <p className="text-[15px] text-muted">{name}</p>
@@ -580,8 +580,8 @@ function Complete({
             <p className="mt-2 text-[15px] font-semibold text-accent">{parameterLabel(slug, band, parent)}</p>
             <p className="mt-3 text-[15px] leading-[1.45] text-ink">
               {slug === "san"
-                ? "Ovo gleda zadnja dva tjedna. Teži san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja."
-                : "Ovo gleda zadnji mjesec, bez priče o događaju. Nije dijagnoza traume."}
+                ? "Ovo gleda zadnja dva tjedna. Loš san može povisiti rezultat pažnje. Nije dijagnoza poremećaja spavanja."
+                : "Ovo gleda zadnji mjesec, bez opisa događaja. Nije dijagnoza traume."}
             </p>
           </>
         ) : (

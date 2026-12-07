@@ -124,7 +124,7 @@ export async function downloadReport(session: Session) {
   }
   const separate = lines.filter((entry) => entry.inCount === false);
   if (separate.length > 0) {
-    paragraph("Zasebno, ne ulazi u broj iznad.", 11, ink, "bold");
+    paragraph("Zasebno, ne ulazi u broj gotovih dijelova.", 11, ink, "bold");
     for (const entry of separate) {
       paragraph(`${entry.name}: ${entry.status}.`, 10.5, ink);
     }
@@ -146,9 +146,9 @@ export async function downloadReport(session: Session) {
     paragraph(questionnaire.name, 13, ink, "bold");
     paragraph(moduleMeasure(questionnaire.slug, forParent), 10.5, muted);
     if (score.answered === 0) {
-      paragraph("Modul nije započet.", 10.5, muted);
+      paragraph("Ovaj dio nije započet.", 10.5, muted);
     } else if (!score.complete) {
-      paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
+      paragraph(`Uneseno je ${score.answered} od ${score.total}. Rezultat se čita tek kad je dio dovršen.`, 10.5, muted);
     } else {
       const reading = moduleReading(questionnaire, score, forParent);
       paragraph(`Zbroj ${score.points} od ${score.max}. ${reading.label}.`, 12, accent, "bold");
@@ -206,7 +206,7 @@ export async function downloadReport(session: Session) {
     need(24);
     paragraph("Trauma", 13, ink, "bold");
     paragraph(
-      "Nije predviđena za ovu dob. Osoba je ispunjava o sebi od šesnaeste godine, bez priče o događaju.",
+      "Nije predviđena za ovu dob. Osoba je ispunjava o sebi od šesnaeste godine, bez opisa događaja.",
       10.5,
       muted,
     );
@@ -222,7 +222,7 @@ export async function downloadReport(session: Session) {
   } else {
     const reading = styleReading(styleQuestionnaire, session.answers.stil);
     if (!reading) {
-      paragraph("Modul nije dovršen.", 10.5, muted);
+      paragraph("Ovaj dio nije dovršen.", 10.5, muted);
     } else {
       paragraph(reading.intro, 10.5, ink);
       for (const trait of reading.lines) {
@@ -283,7 +283,7 @@ export async function downloadReport(session: Session) {
   paragraph("Trenutni obrasci. Slabo opisuje, dijelom opisuje ili jako opisuje. Govori koliko rečenica pristaje.", 10.5, ink);
   paragraph("Obrasci kroz život. Uglavnom nije vrijedilo, u jednom razdoblju, ili i ranije i sada.", 10.5, ink);
   paragraph("Raspoloženje i tjeskoba. Blago, osjetno ili teško. Govori o zadnja dva tjedna. Nije dijagnoza.", 10.5, ink);
-  paragraph("San. Lako, isprekidano ili teško. Teži san zna podići zbroj pažnje.", 10.5, ink);
+  paragraph("San. Lako, isprekidano ili teško. Loš san može povisiti rezultat pažnje.", 10.5, ink);
   paragraph("Trauma. Malo prisutno, prisutno ili jako prisutno. Zadnji mjesec, od šesnaeste godine. Nije dijagnoza.", 10.5, ink);
   paragraph("Osobnost. Pet crta, svaka sa svojom riječi i rečenicom o običnom danu. Nema dobrog ni lošeg rezultata.", 10.5, ink);
   paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);

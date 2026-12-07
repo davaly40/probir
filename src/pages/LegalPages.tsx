@@ -24,9 +24,9 @@ export function TermsPage() {
   return (
     <Frame title="Uvjeti korištenja">
       <p>
-        Probir je besplatan alat u pregledniku za samoprocjenu pažnje, autističnih obilježja,
+        Probir je besplatan alat u pregledniku za samoprocjenu pažnje, obilježja spektra autizma,
         raspoloženja, tjeskobe i osobnosti. Rješavanje i dobivanje rezultata su besplatni, bez prijave i bez naknade na kraju.
-        Čine ga tri upitnika i kratki test reakcije. Osoba koja odgovara o sebi može
+        Čine ga upitnici o pažnji, obrascima, raspoloženju, tjeskobi, snu, traumi i osobnosti te kratki test reakcije. Osoba koja odgovara o sebi može
         zasebno ispuniti raspoloženje i tjeskobu. San ide uz pažnju. Trauma je od šesnaeste
         godine, bez opisa događaja. Osobnost opisuje pet crta. Nema dobrog ni lošeg rezultata. Na kraju dobivate sažetak koji možete
         čitati na zaslonu, preuzeti kao PDF ili ponijeti na razgovor sa stručnjakom.
@@ -49,7 +49,7 @@ export function TermsPage() {
       </p>
       <p>
         Korištenje je besplatno i račun nije potreban. Procjenu možete prekinuti. U sažetku unos
-        možete obrisati: odgovore, godinu rođenja, svakodnevicu i mjere reakcije.
+        možete obrisati: odgovore, godinu rođenja, svakodnevicu i rezultat testa reakcije.
       </p>
       <p>
         Svrha projekta je osobni sažetak za razgovor sa stručnjakom.

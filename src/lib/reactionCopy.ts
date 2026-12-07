@@ -21,13 +21,13 @@ function commissionNote(result: ReactionResult): ReactionNote {
   const someUntil = Math.max(rareUntil + 1, Math.floor(total * 0.3));
   const where =
     count <= rareUntil
-      ? "To je rijetko zaustavljanje koje je popustilo."
+      ? "To se dogodilo rijetko."
       : count <= someUntil
         ? "Pokret je ponekad krenuo iako je trebalo stati."
-        : "Pokret se u ovom prolazu često nije zaustavio.";
+        : "U ovom testu pokret se često nije zaustavio.";
   return {
     title: "Zaustavljanje",
-    lay: `Dodirnuli ste ${count} od ${total} znakova koje je trebalo preskočiti. ${where} Do ${rareUntil} Probir čita kao rijetko, od ${rareUntil + 1} do ${someUntil} kao ponekad, od ${someUntil + 1} kao često.`,
+    lay: `Dodirnuli ste ${count} od ${total} znakova koje je trebalo preskočiti. ${where} Do ${rareUntil} takvih dodira Probir čita kao rijetko, od ${rareUntil + 1} do ${someUntil} kao ponekad, od ${someUntil + 1} kao često.`,
     pro: `Pogreške komisije su ${count} od ${total}. Znak koji nije kvadrat traži izostanak odgovora. Više takvih dodira znači slabije zaustavljanje u ovom prolazu. Nije prag dijagnoze.`,
   };
 }
@@ -42,10 +42,10 @@ function omissionNote(result: ReactionResult): ReactionNote {
       ? "Kvadrat ste uglavnom stigli dodirnuti."
       : count <= someUntil
         ? "Dio kvadrata prošao je bez dodira."
-        : "Kvadrat je često ostao bez dodira, unutar 800 milisekundi koliko znak stoji.";
+        : "Kvadrat je često ostao bez dodira u 800 milisekundi koliko znak stoji.";
   return {
     title: "Propušteni kvadrati",
-    lay: `Bez dodira je ostalo ${count} od ${total} kvadrata. ${where} Do ${rareUntil} je uglavnom stiglo, od ${rareUntil + 1} do ${someUntil} dio prođe, od ${someUntil + 1} propuštanje je često.`,
+    lay: `Bez dodira je ostalo ${count} od ${total} kvadrata. ${where} Do ${rareUntil} znači da ste kvadrat uglavnom stigli dodirnuti, od ${rareUntil + 1} do ${someUntil} dio ostane bez dodira, od ${someUntil + 1} propuštanje je često.`,
     pro: `Propusti su ${count} od ${total} podražaja na koje je trebalo odgovoriti. Znak traje 800 ms. Dodir nakon toga ne ulazi u zbroj.`,
   };
 }

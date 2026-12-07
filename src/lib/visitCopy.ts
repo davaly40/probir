@@ -144,7 +144,7 @@ export function stoodOutLines(session: Session) {
   if (style) lines.push(`Osobnost: ${style.lines.map((line) => line.word).join(", ")}.`);
   const reaction = session.reaction;
   if (reaction && reaction.commissions > 0) {
-    lines.push(`Go/No-Go: ${reaction.commissions} od ${reaction.nogoTrials} dodira kad je trebalo stati.`);
+    lines.push(`Test reakcije: ${reaction.commissions} od ${reaction.nogoTrials} dodira kad je trebalo stati.`);
   }
   return lines;
 }

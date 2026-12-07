@@ -27,7 +27,7 @@ export const examples: Record<string, string> = {
   o4: "Poziv na okupljanje radije zamijenite večeri kod kuće.",
   o5: "Netko je ljut ili tužan, a vi to vidite tek kad vam kaže riječima.",
   o6: "Netko u šali kaže da ste baš brzi, a vi to primite doslovno, kao pohvalu ili zamjerku.",
-  o7: "Znate što biste rekli, ali ne nađete ulaz u razgovor.",
+  o7: "Znate što biste rekli, ali ne znate kako započeti razgovor.",
   o8: "Gledanje sugovornika u oči ide samo od sebe, bez posebnog napora.",
   o9: "Upadnete dok drugi još govori, ili čekate predugo i trenutak prođe.",
   o10: "Nakon kave satima vraćate je li ona rečenica bila kriva.",
@@ -76,7 +76,7 @@ export const examples: Record<string, string> = {
   s1: "Legnete na vrijeme, a budite se u tri i više ne zaspete.",
   s2: "Svjetlo je ugašeno, a misli i dalje drže oči otvorene.",
   s3: "Ustanete nakon noći u krevetu, a glava je teška kao navečer.",
-  s4: "Do podneva kava ne digne dan jer noć nije odradila svoje.",
+  s4: "Do podneva umor ostane jer noć nije bila odmor.",
   x1: "Mirna kuhinja, a tijelo se i dalje digne kao da nešto dolazi.",
   x2: "Zaspali ste, a trzaj ili slika probude vas bez buke u stanu.",
   x3: "Sjedite među ljudima koje znate, a pogled i dalje traži izlaz.",
@@ -147,7 +147,7 @@ export function guideFor(slug: string, profile: Profile) {
       const place = profile.stage === "skola" ? "u vrtiću ili školi i kod kuće" : "kod kuće i u danu";
       return {
         lead: `Ovaj dio ispunjavate vi, o djetetu, za otprilike zadnjih šest mjeseci, ${place}. Ne odgovarate o sebi. Pita koliko su česti problemi s pažnjom, nemirom tijela i naglim odgovorima koje vidite.`,
-        scale: "Nikada znači da se to gotovo ne događa. Vrlo često znači da ulazi u većinu dana. Ako niste sigurni, uzmite ono što je bliže onome što vidite.",
+        scale: "Nikada znači da se to gotovo ne događa. Vrlo često znači da se to događa većinu dana. Ako niste sigurni, uzmite ono što je bliže onome što vidite.",
       };
     }
     if (slug === "obrasci") {
@@ -164,8 +164,8 @@ export function guideFor(slug: string, profile: Profile) {
     }
     if (slug === "san") {
       return {
-        lead: "Ovaj dio ispunjavate vi, o djetetu, za zadnja dva tjedna. Pita kako je išao san. Težak san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.",
-        scale: "Nije bilo tako znači da to niste viđali. Skoro stalno znači da je držalo većinu noći ili jutara.",
+        lead: "Ovaj dio ispunjavate vi, o djetetu, za zadnja dva tjedna. Pita kako je išao san. Loš san može povisiti rezultat pažnje. Nije dijagnoza poremećaja spavanja.",
+        scale: "Nije bilo tako znači da to niste viđali. Skoro stalno znači da je tako bilo većinu noći ili jutara.",
       };
     }
   }
@@ -205,7 +205,7 @@ export function guideFor(slug: string, profile: Profile) {
 export const guides: Record<string, { lead: string; scale: string }> = {
   paznja: {
     lead: "Ovaj dio gleda odraslu dob, otprilike zadnjih šest mjeseci. Pita koliko su česti problemi s pažnjom, nutarnjim nemirom i naglim odgovorima.",
-    scale: "Nikada znači da se to gotovo ne događa. Vrlo često znači da vam ulazi u većinu dana. Ako niste sigurni, uzmite ono što je bliže.",
+    scale: "Nikada znači da se to gotovo ne događa. Vrlo često znači da se to događa većinu dana. Ako niste sigurni, uzmite ono što je bliže.",
   },
   obrasci: {
     lead: "Ovaj dio pita kako vam sada idu društvo, razgovor, rutine i osjetila. Odgovarajte na rečenicu kako je napisana. Neke opisuju što vam ide lako, a ne što vam je teško.",
@@ -217,19 +217,19 @@ export const guides: Record<string, { lead: string; scale: string }> = {
   },
   raspolozenje: {
     lead: "Ovaj dio gleda zadnja dva tjedna i samo vas. Pita koliko je raspoloženje bilo teško. Ne pita je li riječ o depresiji i ne ulazi u procjenu pažnje.",
-    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je tako bilo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
   },
   tjeskoba: {
     lead: "Ovaj dio gleda zadnja dva tjedna i samo vas. Pita koliko je tjeskoba bila jaka. Ne pita je li riječ o anksioznom poremećaju i ne ulazi u procjenu pažnje.",
-    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je tako bilo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
   },
   san: {
-    lead: "Ovaj dio gleda zadnja dva tjedna. Pita kako je išao san, jer težak san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.",
-    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu noći ili jutara. Ako niste sigurni, uzmite bliže.",
+    lead: "Ovaj dio gleda zadnja dva tjedna. Pita kako je išao san, jer loš san može povisiti rezultat pažnje. Nije dijagnoza poremećaja spavanja.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je tako bilo većinu noći ili jutara. Ako niste sigurni, uzmite bliže.",
   },
   trauma: {
-    lead: "Ovaj dio gleda zadnji mjesec i samo vas, od šesnaeste godine. Ne pita što se dogodilo i ne traži priču. Ako vas rečenica ne opisuje, uzmite da nije bilo tako. Nije dijagnoza traume.",
-    scale: "Nije bilo tako znači da rečenica nije opisivala taj mjesec. Skoro stalno znači da je to držalo većinu dana. Ako niste sigurni, uzmite bliže.",
+    lead: "Ovaj dio gleda zadnji mjesec i samo vas, od šesnaeste godine. Ne pita što se dogodilo i ne traži opis događaja. Ako vas rečenica ne opisuje, odaberite da nije bilo tako. Nije dijagnoza traume.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala taj mjesec. Skoro stalno znači da je tako bilo većinu dana. Ako niste sigurni, uzmite bliže.",
   },
   stil: {
     lead: "Ovo je kratak opis pet crta osobnosti: otvorenost prema novom, savjesnost, druželjubivost, susretljivost i smirenost. Svaka rečenica pita jednu običnu naviku. Ispod nje piše što točno pita i jedan primjer iz dana. Nema dobrog ni lošeg rezultata. Odgovarate o sebi, od desete godine. Nije dijagnoza.",

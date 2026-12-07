@@ -20,10 +20,10 @@ export function MissingPage() {
           Stranica ne postoji
         </h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-snug text-muted">
-          Tražena adresa nije dio instrumenta.
+          Ta adresa ne postoji.
         </p>
         <Link className={`${primaryActionClass} mt-8 w-full sm:w-auto`} to="/">
-          Natrag na popis
+          Natrag na početnu
         </Link>
       </main>
       <SiteFooter />

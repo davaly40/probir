@@ -138,12 +138,12 @@ export function ResultsPage() {
                 {closed ? (
                   <p className="mt-3 text-[15px] leading-[1.45] text-muted">{closed}</p>
                 ) : score.answered === 0 ? (
-                  <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
+                  <p className="mt-3 text-[15px] text-muted">Ovaj dio još nije započet.</p>
                 ) : reading ? (
                   <ModuleParameters reading={reading} note={sleepLine} />
                 ) : (
                   <p className="mt-3 text-[15px] text-muted">
-                    Djelomičan unos, {score.answered} od {score.total}
+                    Uneseno je {score.answered} od {score.total}
                   </p>
                 )}
                 <p className="no-print mt-3">
@@ -287,7 +287,7 @@ function Overview({ session }: { session: Session }) {
       <OverviewList lines={counted} />
       {lines.some((line) => line.inCount === false) ? (
         <>
-          <p className="mt-4 text-[13px] uppercase tracking-[0.04em] text-muted">Zasebno, ne ulazi u broj iznad</p>
+          <p className="mt-4 text-[13px] uppercase tracking-[0.04em] text-muted">Zasebno, ne ulazi u broj gotovih dijelova</p>
           <OverviewList lines={lines.filter((line) => line.inCount === false)} />
         </>
       ) : null}
@@ -349,7 +349,7 @@ function StyleCard({ session }: { session: Session }) {
         </>
       ) : (
         <p className="mt-3 text-[15px] text-muted">
-          {answered === 0 ? "Modul još nije započet." : `Djelomičan unos, ${answered} od ${styleQuestionnaire.items.length}`}
+          {answered === 0 ? "Ovaj dio još nije započet." : `Uneseno je ${answered} od ${styleQuestionnaire.items.length}`}
         </p>
       )}
       <p className="no-print mt-3">
