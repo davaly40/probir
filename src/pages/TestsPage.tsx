@@ -14,9 +14,10 @@ type Test = {
   purpose: string;
 };
 
-const groups: Array<{ title: string; tests: Test[] }> = [
+const groups: Array<{ title: string; lead: string; tests: Test[] }> = [
   {
-    title: "Pažnja i autizam",
+    title: "Pažnja",
+    lead: "Ovo je opis ADHD-a: pažnja, nemir i nagli odgovor, te može li se osoba zaustaviti. Zaseban je od testa za autizam. Nije dijagnoza.",
     tests: [
       {
         name: "Pažnja i impulzivnost",
@@ -26,6 +27,20 @@ const groups: Array<{ title: string; tests: Test[] }> = [
         purpose:
           "Služi za poteškoće s pažnjom, nemir i nagli odgovor u zadnjih šest mjeseci. To su tri područja kojima se opisuje ADHD. Ne postavlja dijagnozu.",
       },
+      {
+        name: "Test reakcije",
+        to: "/procjena/reakcija",
+        minutes: "3 min",
+        who: "Dijete ga radi samo, otprilike od desete godine. Nije za mlađu dob.",
+        purpose:
+          "Služi za to može li se osoba suzdržati od dodira kad treba stati, i koliko brzo dodirne kvadrat. Ide uz pažnju. Nije upitnik i nije dijagnoza.",
+      },
+    ],
+  },
+  {
+    title: "Autizam",
+    lead: "Ovo je opis spektra autizma: druženje, razgovor, rutine i osjetila, sada i kroz život. Zaseban je od testa pažnje. Nije dijagnoza.",
+    tests: [
       {
         name: "Trenutni obrasci",
         to: "/procjena/obrasci",
@@ -42,18 +57,11 @@ const groups: Array<{ title: string; tests: Test[] }> = [
         purpose:
           "Služi za pitanje je li isti obrazac vrijedio i ranije, samo sada ili u oba razdoblja. Ne pita koliko često. Obrazac od djetinjstva nije isto što i obrazac koji se pojavio nedavno.",
       },
-      {
-        name: "Test reakcije",
-        to: "/procjena/reakcija",
-        minutes: "3 min",
-        who: "Dijete ga radi samo, otprilike od desete godine. Nije za mlađu dob.",
-        purpose:
-          "Služi za to može li se osoba suzdržati od dodira kad treba stati, i koliko brzo dodirne kvadrat. Nije upitnik i nije dijagnoza.",
-      },
     ],
   },
   {
     title: "Raspoloženje i tjeskoba",
+    lead: "",
     tests: [
       {
         name: "Raspoloženje",
@@ -75,6 +83,7 @@ const groups: Array<{ title: string; tests: Test[] }> = [
   },
   {
     title: "San, trauma i osobnost",
+    lead: "",
     tests: [
       {
         name: "San",
@@ -127,6 +136,9 @@ export function TestsPage() {
         {groups.map((group) => (
           <section key={group.title} className="mt-10 border-t border-line pt-8 md:mt-12 md:pt-10">
             <h2 className={sectionTitle}>{group.title}</h2>
+            {group.lead ? (
+              <p className="-mt-1 mb-2 max-w-[40rem] text-[17px] leading-[1.6] text-ink">{group.lead}</p>
+            ) : null}
             <ul>
               {group.tests.map((test) => (
                 <li key={test.to} className="border-b border-line py-6 last:border-b-0">

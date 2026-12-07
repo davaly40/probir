@@ -68,21 +68,22 @@ export function LandingPage() {
     return !scoreQuestionnaire(questionnaire, session.answers[slug]).complete;
   });
 
-  const rows = [
-    ...questionnaires.map((instrument) => {
-      const done = answeredCount(session, instrument.slug);
-      const total = instrument.items.length;
-      return {
-        key: instrument.slug,
-        href: `/procjena/${instrument.slug}`,
-        name: instrument.name,
-        gloss: instrument.gloss,
-        meta: `${instrument.minutes} min`,
-        done,
-        total,
-        action: done === 0 ? "Započni" : done === total ? "Pregledaj" : "Nastavi",
-      };
-    }),
+  const questionnaireRows = questionnaires.map((instrument) => {
+    const done = answeredCount(session, instrument.slug);
+    const total = instrument.items.length;
+    return {
+      key: instrument.slug,
+      href: `/procjena/${instrument.slug}`,
+      name: instrument.name,
+      gloss: instrument.gloss,
+      meta: `${instrument.minutes} min`,
+      done,
+      total,
+      action: done === 0 ? "Započni" : done === total ? "Pregledaj" : "Nastavi",
+    };
+  });
+  const attentionRows = [
+    ...questionnaireRows.filter((row) => row.key === "paznja"),
     {
       key: reactionModule.slug,
       href: "/procjena/reakcija",
@@ -96,6 +97,7 @@ export function LandingPage() {
       action: isParentReport(session.profile) ? "Nije za dob" : session.reaction ? "Ponovi" : "Započni",
     },
   ];
+  const autismRows = questionnaireRows.filter((row) => row.key === "obrasci" || row.key === "tijek");
 
   const parent = isParentReport(session.profile);
   const age = session.profile ? ageFrom(session.profile) : null;
@@ -242,14 +244,26 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="instrumenti" className={sectionBlock} aria-labelledby="instrumenti-naslov">
-            <h2 id="instrumenti-naslov" className={sectionTitle}>
-              Pažnja i autizam
+          <section id="paznja" className={sectionBlock} aria-labelledby="paznja-naslov">
+            <h2 id="paznja-naslov" className={sectionTitle}>
+              Pažnja
             </h2>
-            <p className="mb-3 text-[15px] leading-[1.45] text-muted">
-              Idu redom. Svaki se može otvoriti i zasebno. Plava riječ kaže je li test na početku, na pola ili gotov.
+            <p className="mb-3 max-w-[40rem] text-[17px] leading-[1.6] text-ink">
+              Pažnja, nemir i nagli odgovor u zadnjih šest mjeseci. Tako se opisuje ADHD. Test reakcije
+              gleda može li se osoba suzdržati od dodira. Zaseban je od testa za autizam. Nije dijagnoza.
             </p>
-            <InstrumentList rows={rows} />
+            <InstrumentList rows={attentionRows} />
+          </section>
+
+          <section id="autizam" className={sectionBlock} aria-labelledby="autizam-naslov">
+            <h2 id="autizam-naslov" className={sectionTitle}>
+              Autizam
+            </h2>
+            <p className="mb-3 max-w-[40rem] text-[17px] leading-[1.6] text-ink">
+              Druženje, razgovor, rutine i osjetila, sada i kroz život. Tako se opisuje spektar autizma.
+              Zaseban je od testa pažnje. Nije dijagnoza.
+            </p>
+            <InstrumentList rows={autismRows} />
           </section>
 
           <section id="raspolozenje" className={sectionBlock} aria-labelledby="raspolozenje-naslov">
@@ -267,7 +281,7 @@ export function LandingPage() {
               Uz pažnju, iskustvo i osobnost
             </h2>
             <p className="mb-3 text-[15px] leading-[1.45] text-muted">
-              Zasebno od testova pažnje i autizma. Loš san može povisiti rezultat pažnje. Trauma je od šesnaeste godine.
+              Zasebno od pažnje i od autizma. Loš san može povisiti rezultat pažnje. Trauma je od šesnaeste godine.
               Osobnost opisuje pet crta. Nema dobrog ni lošeg rezultata.
             </p>
             <InstrumentList rows={sideRows} />
