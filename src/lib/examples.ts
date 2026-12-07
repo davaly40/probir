@@ -232,7 +232,7 @@ export const guides: Record<string, { lead: string; scale: string }> = {
     scale: "Nije bilo tako znači da rečenica nije opisivala taj mjesec. Skoro stalno znači da je to držalo većinu dana. Ako niste sigurni, uzmite bliže.",
   },
   stil: {
-    lead: "Ovo je kratak opis pet crta osobnosti: otvorenost prema novom, savjesnost, druželjubivost, susretljivost i smirenost. Svaka rečenica pita jednu običnu naviku. Ispod nje piše što točno pita i jedan primjer iz dana. Nijedan kraj nije bolji. Odgovarate o sebi, od desete godine. Nije dijagnoza.",
+    lead: "Ovo je kratak opis pet crta osobnosti: otvorenost prema novom, savjesnost, druželjubivost, susretljivost i smirenost. Svaka rečenica pita jednu običnu naviku. Ispod nje piše što točno pita i jedan primjer iz dana. Nema dobrog ni lošeg rezultata. Odgovarate o sebi, od desete godine. Nije dijagnoza.",
     scale: "Nije o meni znači da rečenica ne opisuje kako inače radite. Da, to sam ja znači da je to vaš uobičajeni način. Dijelom znači da vrijedi samo ponekad. Ako ste između dva odgovora, uzmite bliži.",
   },
 };

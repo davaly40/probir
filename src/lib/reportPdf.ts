@@ -218,7 +218,7 @@ export async function downloadReport(session: Session) {
   paragraph(styleQuestionnaire.name, 13, ink, "bold");
   paragraph(moduleMeasure(styleQuestionnaire.slug), 10.5, muted);
   if (age < selfReportAge) {
-    paragraph("Nije predviđen za ovu dob. Osoba ga ispunjava o sebi od desete godine. Nijedan kraj nije bolji.", 10.5, muted);
+    paragraph("Nije predviđen za ovu dob. Osoba ga ispunjava o sebi od desete godine. Nema dobrog ni lošeg rezultata.", 10.5, muted);
   } else {
     const reading = styleReading(styleQuestionnaire, session.answers.stil);
     if (!reading) {
@@ -285,7 +285,7 @@ export async function downloadReport(session: Session) {
   paragraph("Raspoloženje i tjeskoba. Blago, osjetno ili teško. Govori o zadnja dva tjedna. Nije dijagnoza.", 10.5, ink);
   paragraph("San. Lako, isprekidano ili teško. Teži san zna podići zbroj pažnje.", 10.5, ink);
   paragraph("Trauma. Malo prisutno, prisutno ili jako prisutno. Zadnji mjesec, od šesnaeste godine. Nije dijagnoza.", 10.5, ink);
-  paragraph("Osobnost. Pet crta, svaka sa svojom riječi i rečenicom o običnom danu. Nijedan kraj nije bolji.", 10.5, ink);
+  paragraph("Osobnost. Pet crta, svaka sa svojom riječi i rečenicom o običnom danu. Nema dobrog ni lošeg rezultata.", 10.5, ink);
   paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
   paragraph("Ovi pojasevi su način na koji Probir prevodi broj u rečenicu. Nisu norme iz priručnika niti granica za dijagnozu.", 10.5, muted);
   y += 2;

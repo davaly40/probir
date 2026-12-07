@@ -23,12 +23,12 @@ const questions = [
     a: "Ne. Dijagnozu postavlja stručnjak. Probir slaže odgovore po područjima iz kliničkog opisa i kaže što se u njima ponavlja. Sažetak možete ponijeti na pregled.",
   },
   {
-    q: "Na čemu pitanja stoje?",
-    a: "Pažnja prati opis ADHD-a: nepažnja, nemir i impulzivnost u zadnjih šest mjeseci. Obrasci prate opis spektra autizma: socijalna komunikacija, rutine, interesi i osjetila, te je li to bilo i ranije. Raspoloženje i tjeskoba prate područja depresivne epizode i generalizirane tjeskobe u zadnja dva tjedna. Osobnost je model pet crta. Rečenice su hrvatske. Službeni obrasci imaju zaštićen tekst, pa nisu preslikani, i iz zbroja ne slijedi dijagnoza.",
+    q: "Na čemu se pitanja temelje?",
+    a: "Pažnja prati opis ADHD-a: nepažnja, nemir i impulzivnost u zadnjih šest mjeseci. Obrasci prate opis spektra autizma: komunikacija s drugima, rutine, interesi i osjetila, te je li to bilo i ranije. Raspoloženje i tjeskoba prate područja depresivne epizode i generalizirane tjeskobe u zadnja dva tjedna. Osobnost je model pet crta. Rečenice su napisane na hrvatskom. Službeni upitnici imaju zaštićen tekst, pa nisu prepisani. Iz rezultata ne slijedi dijagnoza.",
   },
   {
     q: "Zašto kod obrazaca kroz život piše nikada i oduvijek?",
-    a: "Taj dio ne pita koliko često. Pita kad je rečenica vrijedila: nikada, samo sada, samo ranije, ili i ranije i sada. Obrazac koji traje od malena nije isto što i obrazac koji se pojavio nedavno. Koliko često nešto ulazi u dan pita dio o pažnji, od nikada do vrlo često.",
+    a: "Taj dio ne pita koliko često. Pita kada je rečenica vrijedila: nikada, samo sada, samo ranije, ili i ranije i sada. Obrazac koji traje od djetinjstva nije isto što i obrazac koji se pojavio nedavno. Koliko se često nešto događa pita dio o pažnji, od nikada do vrlo često.",
   },
   {
     q: "Tko ispunjava upitnik?",
@@ -204,24 +204,27 @@ export function LandingPage() {
 
           <section id="obuhvat" className="scroll-mt-20 pb-8" aria-labelledby="obuhvat-naslov">
             <h2 id="obuhvat-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
-              Što se ovdje prolazi
+              Što se ovdje provjerava
             </h2>
             <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
               <p>
-                Četiri dijela pažnje i autizma idu redom, a svaki se može otvoriti i sam. Pažnja i
-                impulzivnost gledaju zadnjih šest mjeseci, u tri područja u kojima se ADHD opisuje:
-                pažnja, nemir i nagli odgovor. Go/No-Go mjeri može li se dodir zaustaviti.
+                Procjena ima više dijelova. Možete ih rješavati redom ili otvoriti samo onaj koji
+                vas zanima. Pažnja i impulzivnost gledaju zadnjih šest mjeseci: koliko se često
+                javljaju poteškoće s pažnjom, nemir i nagli odgovor. To su tri područja kojima se
+                opisuje ADHD. Zadatak zaustavljanja mjeri možete li se suzdržati od dodira kad treba
+                stati.
               </p>
               <p>
-                Trenutni obrasci i obrasci kroz život gledaju društvo, razgovor, rutine i osjetila,
-                te je li to vrijedilo ranije, sada ili u oba razdoblja. Tako se opisuje spektar
-                autizma: socijalna komunikacija, ponavljajući obrasci i osjetilna osjetljivost, uz
-                razvojni tijek.
+                Trenutni obrasci i obrasci kroz život gledaju druženje, razgovor, rutine i osjetila
+                te je li to bilo i ranije, samo sada ili u oba razdoblja. Tako se opisuje spektar
+                autizma: kako osoba komunicira s drugima, koliko joj trebaju navike i kako reagira
+                na zvuk, svjetlo i dodir.
               </p>
               <p>
-                Raspoloženje i tjeskoba gledaju zadnja dva tjedna i osoba ih ispunjava o sebi od
-                desete godine. San je kratak dodatak uz pažnju. Trauma je od šesnaeste godine, bez
-                priče o događaju. Osobnost opisuje pet crta i nijedan kraj nije bolji.
+                Raspoloženje i tjeskobu osoba ispunjava o sebi, od desete godine, za zadnja dva
+                tjedna. San je kratak dodatak uz pažnju jer loš san može pogoršati pažnju. Trauma je
+                od šesnaeste godine i ne traži opis događaja. Osobnost opisuje pet crta. Nema dobrog
+                ni lošeg rezultata.
               </p>
             </div>
           </section>
@@ -231,7 +234,7 @@ export function LandingPage() {
               Četiri dijela
             </h2>
             <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
-              Idu redom. Svaki se može otvoriti zasebno. Plava riječ kaže je li dio nov, na pola ili gotov.
+              Idu redom. Svaki se može otvoriti i zasebno. Plava riječ kaže je li dio na početku, na pola ili gotov.
             </p>
             <InstrumentList rows={rows} />
           </section>
@@ -251,8 +254,8 @@ export function LandingPage() {
               Uz pažnju, iskustvo i osobnost
             </h2>
             <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
-              Zasebno od četiri dijela. San može dignuti zbroj pažnje. Trauma je od šesnaeste godine.
-              Osobnost opisuje pet crta i nijedan kraj nije bolji.
+              Zasebno od četiri dijela. Loš san može povisiti rezultat pažnje. Trauma je od šesnaeste godine.
+              Osobnost opisuje pet crta. Nema dobrog ni lošeg rezultata.
             </p>
             <InstrumentList rows={sideRows} />
           </section>
@@ -277,11 +280,11 @@ export function LandingPage() {
                 i rezultat su besplatni, bez prijave i bez naknade.
               </p>
               <p>
-                Svrha je pomoći osobi da ranije imenuje što joj se ponavlja: pažnju, obrasce u
-                društvu i osjetilima, tjeskobu, teško raspoloženje, san, podsjetnik traume ili stil.
-                To nije dijagnoza. To je jasniji razgovor sa stručnjakom i razlog da se krene raditi
-                na sebi prije nego što se dan suzi. Vrijedi za roditelja koji odgovara o djetetu i
-                za odraslu osobu koja odgovara o sebi.
+                Svrha je pomoći osobi da ranije prepozna što joj se ponavlja: poteškoće s pažnjom,
+                obrasce u društvu i osjetilima, tjeskobu, teško raspoloženje, san, stres nakon teškog
+                iskustva ili crte osobnosti. To nije dijagnoza. To je jasniji razgovor sa stručnjakom
+                i razlog da se krene raditi na sebi prije nego što tegobe otežaju svakodnevicu.
+                Vrijedi za roditelja koji odgovara o djetetu i za odraslu osobu koja odgovara o sebi.
               </p>
               <p>
                 Povod je ono što se u Hrvatskoj već vidi u registrima i istraživanjima. Prema
@@ -305,7 +308,7 @@ export function LandingPage() {
                 odgoja, i Davor Tomljanović, stručnjak za sigurnost i zaštitu okoliša. Platformu
                 grade u slobodno vrijeme.{" "}
                 <Link className="font-semibold text-accent" to="/o-nama">
-                  Cijeli tekst o nama
+                  Više o nama
                 </Link>
               </p>
             </div>
@@ -313,35 +316,35 @@ export function LandingPage() {
 
           <section id="podloga" className="scroll-mt-20 pb-8" aria-labelledby="podloga-naslov">
             <h2 id="podloga-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
-              Na čemu pitanja stoje
+              Na čemu se pitanja temelje
             </h2>
             <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
               <p>
-                Pitanja nisu sastavljena napreskok. Svaki dio prati područja iz kliničkog opisa ili
+                Pitanja nisu sastavljena nasumično. Svaki dio prati područja iz kliničkog opisa ili
                 iz modela koji se u struci koristi. Rečenice su napisane za Probir, na hrvatskom,
-                jer službeni obrasci imaju zaštićen tekst i nisu preslikani. Svatko dobije ista
-                područja, istu ljestvicu i isto čitanje.
+                jer službeni upitnici imaju zaštićen tekst i nisu prepisani. Svatko dobije ista
+                područja, istu ljestvicu i isto čitanje rezultata.
               </p>
               <p>
-                Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnja te nemir i impulzivnost,
-                koliko se često javljaju u zadnjih šest mjeseci. Go/No-Go je u istraživanju pažnje
-                uobičajen zadatak zaustavljanja odgovora. Obrasci prate opis spektra autizma u
-                MKB-11: socijalna komunikacija, rutine, uski interesi i osjetila, te je li to
-                vrijedilo ranije, sada ili u oba razdoblja.
+                Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnju te nemir i impulzivnost,
+                koliko se često javljaju u zadnjih šest mjeseci. Zadatak zaustavljanja, u struci
+                poznat kao Go/No-Go, mjeri možete li se suzdržati od odgovora. Obrasci prate opis
+                spektra autizma u MKB-11: komunikaciju s drugima, rutine, uske interese i osjetila,
+                te je li to vrijedilo ranije, sada ili u oba razdoblja.
               </p>
               <p>
                 Raspoloženje pokriva područja depresivne epizode u zadnja dva tjedna: volju i
                 interes, samokritičnost, umor, san, jedenje i usporenost. Tjeskoba u istom roku
                 pokriva područja generalizirane tjeskobe: brigu, očekivanje da će nešto krenuti
-                loše, napetost tijela, trzaj te dah i srce. San stoji uz pažnju jer težak san zna
-                podići taj zbroj. Trauma od šesnaeste godine gleda zadnji mjesec kroz tijelo,
-                izbjegavanje i oprez, bez priče o događaju.
+                loše, napetost tijela, trzanje te dah i rad srca. San je uz pažnju jer loš san može
+                povisiti taj rezultat. Trauma, od šesnaeste godine, gleda zadnji mjesec: reakciju
+                tijela, izbjegavanje i oprez, bez opisa događaja.
               </p>
               <p>
                 Osobnost je model pet crta: otvorenost, savjesnost, druželjubivost, susretljivost i
-                smirenost. To je opis stila. Nijedan kraj nije bolji. Iz ovih zbrojeva ne slijedi
-                dijagnoza i nema objavljenog hrvatskog praga za ovaj tekst. Sažetak kaže što se u
-                odgovorima ponavlja. Dijagnozu postavlja stručnjak.
+                smirenost. To je opis načina, a ne ocjena. Nema dobrog ni lošeg rezultata. Iz ovih
+                rezultata ne slijedi dijagnoza i nema objavljenog hrvatskog praga za ovaj tekst.
+                Sažetak kaže što se u odgovorima ponavlja. Dijagnozu postavlja stručnjak.
               </p>
             </div>
           </section>

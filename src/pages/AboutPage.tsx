@@ -24,9 +24,9 @@ export function AboutPage() {
         <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Zašto postoji</h2>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Teškoće s pažnjom, obrascima u društvu i osjetilima, tjeskobom, teškim raspoloženjem i
-          iscrpljenošću često se prepoznaju kasno. Rano ime za ono što se ponavlja ne postavlja
-          dijagnozu. Daje čovjeku jasniji razgovor sa stručnjakom i razlog da krene raditi na sebi
-          prije nego što se dan suzi.
+          iscrpljenošću često se prepoznaju kasno. Ako se to ranije prepozna, to još nije
+          dijagnoza. Daje čovjeku jasniji razgovor sa stručnjakom i razlog da krene raditi na sebi
+          prije nego što tegobe otežaju svakodnevicu.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           To vrijedi za dijete, za roditelja koji odgovara o djetetu, i za odraslu osobu koja
@@ -74,18 +74,18 @@ export function AboutPage() {
           petina kaže da se na poslu osjeća mirno.
         </p>
 
-        <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Na čemu pitanja stoje</h2>
+        <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Na čemu se pitanja temelje</h2>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
-          Pitanja nisu sastavljena napreskok. Svaki dio prati područja iz kliničkog opisa ili iz
+          Pitanja nisu sastavljena nasumično. Svaki dio prati područja iz kliničkog opisa ili iz
           modela koji se u struci koristi, a rečenice su napisane za Probir na hrvatskom. Službeni
-          obrasci imaju zaštićen tekst, pa nisu preslikani. Svatko ipak dobije ista područja, istu
-          ljestvicu i isto čitanje.
+          upitnici imaju zaštićen tekst, pa nisu prepisani. Svatko ipak dobije ista područja, istu
+          ljestvicu i isto čitanje rezultata.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnja te nemir i impulzivnost.
           Pita se koliko se to često javlja u zadnjih šest mjeseci, što je razdoblje u kojem se
-          trajanje tih smetnji klinički opisuje. Go/No-Go je u istraživanju pažnje uobičajen zadatak
-          zaustavljanja odgovora: dodir na jedan znak, suzdržavanje na drugi.
+          trajanje tih smetnji klinički opisuje. Zadatak zaustavljanja, u struci poznat kao Go/No-Go,
+          mjeri dodir na jedan znak i suzdržavanje na drugi.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Trenutni obrasci i obrasci kroz život prate opis spektra autizma u MKB-11. To su trajnije
@@ -98,14 +98,14 @@ export function AboutPage() {
           volja i interes, samokritičnost, umor, san, jedenje i usporenost. Tjeskoba u istom roku
           pokriva područja generalizirane tjeskobe: brigu koju je teško zaustaviti, očekivanje da
           će nešto krenuti loše, napetost tijela, trzaj te dah i srce. San nije ljestvica
-          poremećaja spavanja. Stoji uz pažnju jer težak san zna podići taj zbroj.
+          poremećaja spavanja. Stoji uz pažnju jer loš san može povisiti taj rezultat.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Trauma od šesnaeste godine gleda zadnji mjesec kroz tri područja kojima se opisuje
-          traumatski stres: tijelo koje se javi na podsjetnik, izbjegavanje i oprez bez nove
-          opasnosti. Ne traži priču o događaju. Osobnost je model pet crta koji se u psihologiji
-          osobnosti koristi za opis stila: otvorenost, savjesnost, druželjubivost, susretljivost i
-          smirenost. Nijedan kraj nije bolji i to nije poremećaj.
+          traumatski stres: reakcija tijela na podsjetnik, izbjegavanje i oprez iako nove opasnosti
+          nema. Ne traži opis događaja. Osobnost je model pet crta koji se u psihologiji
+          osobnosti koristi za opis načina: otvorenost, savjesnost, druželjubivost, susretljivost i
+          smirenost. Nema dobrog ni lošeg rezultata i to nije poremećaj.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Ovo nije preslika ASRS-a, AQ-a, RAADS-R-a, PHQ-a ni inventara pet crta, i nema objavljenog

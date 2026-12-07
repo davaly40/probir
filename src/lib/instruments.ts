@@ -195,7 +195,7 @@ export const sleepQuestionnaire: Questionnaire = {
   slug: "san",
   code: "SAN",
   name: "San",
-  gloss: "Zadnja dva tjedna. Može dignuti zbroj pažnje.",
+  gloss: "Zadnja dva tjedna. Loš san može povisiti rezultat pažnje.",
   minutes: 2,
   scale: twoWeekScale,
   items: [
@@ -423,7 +423,7 @@ export function moduleMeasure(slug: string, parent = false) {
     return "Gleda zadnji mjesec, bez priče o događaju. Viši zbroj znači da je podsjetnik prisutniji. Nije dijagnoza traume.";
   }
   if (slug === "stil") {
-    return "Opisuje pet crta osobnosti: otvorenost, savjesnost, druželjubivost, susretljivost i smirenost. Nijedan kraj nije bolji i ovo nije poremećaj.";
+    return "Opisuje pet crta osobnosti: otvorenost, savjesnost, druželjubivost, susretljivost i smirenost. Nema dobrog ni lošeg rezultata i ovo nije poremećaj.";
   }
   return "Mjeri brzinu dodira i može li se odgovor zaustaviti. Nije zbroj kao u upitniku.";
 }

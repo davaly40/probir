@@ -115,7 +115,7 @@ export function styleReading(
   });
   return {
     intro:
-      "Ovo je opis uobičajenog načina, ne poremećaj i ne ocjena. Nijedan kraj nije bolji. Pet crta kaže kako ulazite u novo, kako držite dogovore, kako vas puni društvo, kako priđete ljudima i kako se vraćate u mir.",
+      "Ovo je opis uobičajenog načina, ne poremećaj i ne ocjena. Nema dobrog ni lošeg rezultata. Pet crta kaže kako pristupate novome, kako držite dogovore, kako vam odgovara društvo, kako priđete ljudima i kako se vraćate u mir.",
     lines,
   };
 }
