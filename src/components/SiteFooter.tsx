@@ -30,7 +30,7 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-3xl px-5 py-10 md:px-8 md:py-12">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-[16rem]">
-            <LogoLockup markClass="size-9" wordClass="text-[18px] font-semibold tracking-[-0.045em] text-ink" />
+            <LogoLockup className="h-9" alt="Probir" />
             <p className="mt-3 text-[15px] leading-[1.45] text-muted">
               Samoprocjena pažnje, impulzivnosti i autističnih obilježja. Unos ostaje u ovom pregledniku.
             </p>
