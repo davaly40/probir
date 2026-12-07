@@ -9,11 +9,11 @@ export function ScoreGuide() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-[15px] leading-[1.45] text-ink">
-        Pažnja i trenutni obrasci zbrajaju odgovore. Udio je zbroj podijeljen s najvećim
-        mogućim zbrojem tog dijela. Probir taj udio dijeli na tri pojasa. To nisu pragovi
-        dijagnoze. Obrasci kroz život mjere razdoblje. Raspoloženje i tjeskoba mjere težinu u
-        zadnja dva tjedna, pojasima Blago, Osjetno i Teško. Test reakcije mjeri dodir i
-        zaustavljanje.
+        Svaki dio ima svoje riječi. Broj uz riječ je zbroj tog područja. To nisu pragovi
+        dijagnoze. Pažnja kaže koliko se često javlja: slabo, umjereno ili izraženo. Trenutni
+        obrasci kažu opisuje li rečenica: slabo, dijelom ili jako. Obrasci kroz život kažu je
+        li rečenica vrijedila u jednom razdoblju ili u oba. Raspoloženje i tjeskoba kažu blago,
+        osjetno ili teško, za zadnja dva tjedna. Test reakcije mjeri dodir i zaustavljanje.
       </p>
       <ul className="flex flex-col gap-2 text-[15px] leading-[1.45] text-ink">
         <li>
@@ -31,8 +31,8 @@ export function ScoreGuide() {
       </ul>
       <p className="text-[15px] leading-[1.45] text-ink">
         Primjer za pažnju i impulzivnost. Najviše je {max} bodova. Do {bounds.lowUntil} je slabo,
-        od {bounds.midFrom} do {bounds.midUntil} umjereno, od {bounds.highFrom} izraženo. Drugi
-        dijelovi imaju drugi maksimum, a pojas se računa istim udjelom.
+        od {bounds.midFrom} do {bounds.midUntil} umjereno, od {bounds.highFrom} izraženo. Ostali
+        dijelovi imaju svoj maksimum i svoje riječi, napisane uz svaki zbroj.
       </p>
       <p className="text-[15px] leading-[1.45] text-ink">
         Test reakcije broji 40 pokušaja. Kvadrata je 30 i njih treba dodirnuti. Znakova koje treba

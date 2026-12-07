@@ -1,8 +1,10 @@
 import { jsPDF } from "jspdf";
 import { moduleMeasure, moodQuestionnaires, questionnaires, reactionModule } from "./instruments";
+import type { Questionnaire } from "./instruments";
+import { moduleReading } from "./parameters";
 import { isParentReport, profileSummary } from "./profile";
 import { reactionNotes } from "./reactionCopy";
-import { affectBandLabel, affectProReading, affectReading, bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "./scoring";
+import { scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 import { countedLines, overviewLines, visitSentences } from "./visitCopy";
 
@@ -135,7 +137,7 @@ export async function downloadReport(session: Session) {
   }
   y += 2;
 
-  for (const questionnaire of questionnaires) {
+  function writeModule(questionnaire: Questionnaire, forParent: boolean) {
     const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
     need(28);
     doc.setDrawColor(...line);
@@ -143,39 +145,50 @@ export async function downloadReport(session: Session) {
     doc.line(margin, y, margin + width, y);
     y += 6;
     paragraph(questionnaire.name, 13, ink, "bold");
-    paragraph(moduleMeasure(questionnaire.slug, parent), 10.5, muted);
+    paragraph(moduleMeasure(questionnaire.slug, forParent), 10.5, muted);
     if (score.answered === 0) {
       paragraph("Modul nije započet.", 10.5, muted);
     } else if (!score.complete) {
       paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
     } else {
-      paragraph(`${score.points} od ${score.max} bodova. ${bandLabel(score.band)}.`, 11, ink, "bold");
-      paragraph(`Obično. ${layReading(score.points, score.max, score.band, parent)}`, 10.5, ink);
-      paragraph(`Stručno. ${proReading(score.points, score.max, parent)}`, 10, muted);
-      if (questionnaire.slug === "tijek") {
-        paragraph(courseReading(session.answers.tijek, parent), 10.5, ink);
-      }
-      y += 1;
-      for (const domain of score.domains) {
-        need(8);
+      const reading = moduleReading(questionnaire, score, forParent);
+      paragraph(`Zbroj ${score.points} od ${score.max}. ${reading.label}.`, 12, accent, "bold");
+      paragraph(reading.summary, 10.5, ink);
+      for (const parameter of reading.parameters) {
+        need(18);
+        doc.setFont("Inter", "bold");
+        doc.setFontSize(11);
+        const labelWidth = doc.getTextWidth(parameter.label);
+        const nameWidth = doc.getTextWidth(parameter.name);
+        doc.setTextColor(...ink);
+        doc.text(parameter.name, margin, y);
+        doc.setTextColor(...accent);
+        if (nameWidth + labelWidth > width - 6) {
+          y += 5;
+          doc.text(parameter.label, margin, y);
+        } else {
+          doc.text(parameter.label, margin + width, y, { align: "right" });
+        }
+        y += 5;
         doc.setFont("Inter", "normal");
         doc.setFontSize(10);
-        doc.setTextColor(...ink);
-        doc.text(domain.domain, margin, y + 3);
         doc.setTextColor(...muted);
-        doc.text(`${domain.points}/${domain.max}`, margin + width, y + 3, { align: "right" });
-        const barX = margin + 36;
-        const barW = width - 52;
-        const ratio = domain.max === 0 ? 0 : domain.points / domain.max;
+        doc.text(`${parameter.points} od ${parameter.max}`, margin, y);
+        y += 4;
+        const barW = width;
+        const ratio = parameter.ratio;
         doc.setFillColor(...line);
-        doc.roundedRect(barX, y + 0.8, barW, 2.2, 1, 1, "F");
+        doc.roundedRect(margin, y, barW, 1.6, 0.8, 0.8, "F");
         doc.setFillColor(...accent);
-        if (ratio > 0) doc.roundedRect(barX, y + 0.8, Math.max(2, barW * ratio), 2.2, 1, 1, "F");
-        y += 7;
+        if (ratio > 0) doc.roundedRect(margin, y, Math.max(1.6, barW * ratio), 1.6, 0.8, 0.8, "F");
+        y += 5;
+        paragraph(parameter.sentence, 10.5, ink);
       }
     }
     y += 2;
   }
+
+  for (const questionnaire of questionnaires) writeModule(questionnaire, parent);
 
   if (parent) {
     need(24);
@@ -186,26 +199,7 @@ export async function downloadReport(session: Session) {
       muted,
     );
   } else {
-    for (const questionnaire of moodQuestionnaires) {
-      const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
-      need(28);
-      doc.setDrawColor(...line);
-      doc.setLineWidth(0.2);
-      doc.line(margin, y, margin + width, y);
-      y += 6;
-      paragraph(questionnaire.name, 13, ink, "bold");
-      paragraph(moduleMeasure(questionnaire.slug), 10.5, muted);
-      if (score.answered === 0) {
-        paragraph("Modul nije započet.", 10.5, muted);
-      } else if (!score.complete) {
-        paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
-      } else {
-        paragraph(`${score.points} od ${score.max} bodova. ${affectBandLabel(score.band)}.`, 11, ink, "bold");
-        paragraph(`Obično. ${affectReading(questionnaire.slug, score.points, score.max, score.band)}`, 10.5, ink);
-        paragraph(`Stručno. ${affectProReading(score.points, score.max)}`, 10, muted);
-      }
-      y += 2;
-    }
+    for (const questionnaire of moodQuestionnaires) writeModule(questionnaire, false);
   }
 
   need(36);
@@ -237,9 +231,8 @@ export async function downloadReport(session: Session) {
     }
     y += 1;
     for (const note of reactionNotes(reaction)) {
-      paragraph(note.title, 11, ink, "bold");
-      paragraph(`Obično. ${note.lay}`, 10.5, ink);
-      paragraph(`Stručno. ${note.pro}`, 10, muted);
+      paragraph(note.title, 11, accent, "bold");
+      paragraph(note.lay, 10.5, ink);
     }
     paragraph("Brojke opisuju ovaj prolaz. Nisu dijagnoza.", 10.5, muted);
   }
@@ -247,11 +240,11 @@ export async function downloadReport(session: Session) {
   y += 4;
   need(42);
   paragraph("Kako čitati sažetak", 13, ink, "bold");
-  paragraph("Udio je zbroj podijeljen s najvećim mogućim zbrojem tog dijela.", 10.5, ink);
-  paragraph("Slabo izraženo. Udio ispod 0,35. Situacije se javljaju rijetko.", 10.5, ink);
-  paragraph("Umjereno izraženo. Udio od 0,35 do ispod 0,60. Situacije se javljaju povremeno.", 10.5, ink);
-  paragraph("Izraženo. Udio 0,60 i više. Situacije se javljaju često.", 10.5, ink);
-  paragraph("Ti pojasevi vrijede za pažnju i sadašnje obrasce. Raspoloženje i tjeskoba u zadnja dva tjedna čitaju se kao blago, osjetno ili teško, istim udjelom, i nisu dijagnoza.", 10.5, ink);
+  paragraph("Svaki dio ima svoje riječi. Broj uz riječ kaže koliko je od mogućeg zbroja tog područja.", 10.5, ink);
+  paragraph("Pažnja. Slabo izraženo, umjereno izraženo ili izraženo. Govori koliko se često javlja.", 10.5, ink);
+  paragraph("Trenutni obrasci. Slabo opisuje, dijelom opisuje ili jako opisuje. Govori koliko rečenica pristaje.", 10.5, ink);
+  paragraph("Obrasci kroz život. Uglavnom nije vrijedilo, u jednom razdoblju, ili i ranije i sada.", 10.5, ink);
+  paragraph("Raspoloženje i tjeskoba. Blago, osjetno ili teško. Govori o zadnja dva tjedna. Nije dijagnoza.", 10.5, ink);
   paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
   paragraph("Ovi pojasevi su način na koji Probir prevodi broj u rečenicu. Nisu norme iz priručnika niti granica za dijagnozu.", 10.5, muted);
   y += 2;

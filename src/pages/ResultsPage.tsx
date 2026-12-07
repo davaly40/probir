@@ -8,7 +8,9 @@ import { profileSummary } from "../lib/profile";
 import { reactionNotes } from "../lib/reactionCopy";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { ScoreGuide } from "../components/ScoreGuide";
-import { affectBandLabel, affectProReading, affectReading, bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
+import { moduleReading } from "../lib/parameters";
+import type { ModuleReading } from "../lib/parameters";
+import { scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 import { isParentReport } from "../lib/profile";
@@ -49,8 +51,9 @@ export function ResultsPage() {
         <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
           <button
             type="button"
-            className={primaryActionClass}
+            className={`${primaryActionClass} disabled:!bg-accent disabled:!text-white`}
             disabled={pdfState === "busy"}
+            aria-busy={pdfState === "busy"}
             onClick={() => {
               setPdfState("busy");
               import("../lib/reportPdf")
@@ -59,7 +62,17 @@ export function ResultsPage() {
                 .catch(() => setPdfState("error"));
             }}
           >
-            {pdfState === "busy" ? "Spremam PDF" : "Preuzmi PDF"}
+            {pdfState === "busy" ? (
+              <>
+                <span
+                  className="mr-2 inline-block size-4 animate-spin rounded-full border-2 border-current border-t-transparent"
+                  aria-hidden="true"
+                />
+                Spremam PDF
+              </>
+            ) : (
+              "Preuzmi PDF"
+            )}
           </button>
           {pdfState === "error" ? (
             <p className="text-[14px] text-note">PDF se nije spremio. Pokušajte ponovo.</p>
@@ -91,13 +104,14 @@ export function ResultsPage() {
             const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
             const parent = isParentReport(session.profile);
             const blocked = parent && isMoodSlug(questionnaire.slug);
+            const reading = score.complete && !blocked ? moduleReading(questionnaire, score, parent) : null;
             return (
               <section key={questionnaire.slug} className="sheet px-4 py-4">
                 <p className="text-[13px] text-muted">{questionnaire.code}</p>
                 <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-ink">
                   {questionnaire.name}
                 </h2>
-                {score.complete && !blocked ? (
+                {reading ? (
                   <p className="mt-3">
                     <span className="text-[13px] uppercase tracking-[0.04em] text-muted">Zbroj</span>
                     <span className="mt-0.5 block whitespace-nowrap">
@@ -106,9 +120,7 @@ export function ResultsPage() {
                       </span>
                       <span className="text-[17px] text-muted"> od {score.max}</span>
                     </span>
-                    <span className="mt-1 block text-[15px] font-semibold text-ink">
-                      {isMoodSlug(questionnaire.slug) ? affectBandLabel(score.band) : bandLabel(score.band)}
-                    </span>
+                    <span className="mt-1 block text-[15px] font-semibold text-accent">{reading.label}</span>
                   </p>
                 ) : null}
                 <p className="mt-3 text-[15px] leading-[1.45] text-muted">
@@ -120,49 +132,8 @@ export function ResultsPage() {
                   </p>
                 ) : score.answered === 0 ? (
                   <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
-                ) : score.complete ? (
-                  <>
-                    <PlainAndPro
-                      lay={
-                        isMoodSlug(questionnaire.slug)
-                          ? affectReading(questionnaire.slug, score.points, score.max, score.band)
-                          : layReading(score.points, score.max, score.band, parent)
-                      }
-                      pro={
-                        isMoodSlug(questionnaire.slug)
-                          ? affectProReading(score.points, score.max)
-                          : proReading(score.points, score.max, parent)
-                      }
-                    />
-                    {questionnaire.slug === "tijek" ? (
-                      <p className="mt-3 text-[15px] leading-[1.45] text-ink">
-                        {courseReading(session.answers.tijek, parent)}
-                      </p>
-                    ) : null}
-                    <div className="mt-4">
-                      <p className="text-[13px] uppercase tracking-[0.04em] text-muted">Područja ovog dijela</p>
-                      <dl className="mt-1">
-                        {score.domains.map((domain) => (
-                          <div key={domain.domain} className="border-b border-line py-2.5 last:border-b-0">
-                            <div className="flex items-baseline justify-between gap-3">
-                              <dt className="text-[15px] text-ink">{domain.domain}</dt>
-                              <dd className="shrink-0 whitespace-nowrap text-[15px] tabular-nums text-muted">
-                                {domain.points} od {domain.max}
-                              </dd>
-                            </div>
-                            <dd className="mt-2 h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true">
-                              <div
-                                className="h-full rounded-full bg-accent"
-                                style={{
-                                  width: `${domain.max === 0 ? 0 : Math.round((domain.points / domain.max) * 100)}%`,
-                                }}
-                              />
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    </div>
-                  </>
+                ) : reading ? (
+                  <ModuleParameters reading={reading} />
                 ) : (
                   <p className="mt-3 text-[15px] text-muted">
                     Djelomičan unos, {score.answered} od {score.total}
@@ -290,6 +261,37 @@ function Overview({ session }: { session: Session }) {
         </>
       ) : null}
     </section>
+  );
+}
+
+function ModuleParameters({ reading }: { reading: ModuleReading }) {
+  return (
+    <>
+      <p className="mt-3 text-[15px] leading-[1.45] text-ink">{reading.summary}</p>
+      <div className="mt-4">
+        <p className="text-[13px] uppercase tracking-[0.04em] text-muted">Područja ovog dijela</p>
+        <dl className="mt-1">
+          {reading.parameters.map((parameter) => (
+            <div key={parameter.name} className="border-b border-line py-3 last:border-b-0">
+              <div className="flex items-baseline justify-between gap-3">
+                <dt className="text-[17px] font-semibold text-ink">{parameter.name}</dt>
+                <dd className="shrink-0 whitespace-nowrap text-[15px] tabular-nums text-muted">
+                  {parameter.points} od {parameter.max}
+                </dd>
+              </div>
+              <p className="mt-0.5 text-[15px] font-semibold text-accent">{parameter.label}</p>
+              <p className="mt-1 text-[15px] leading-[1.45] text-ink">{parameter.sentence}</p>
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true">
+                <div
+                  className="h-full rounded-full bg-accent"
+                  style={{ width: `${Math.round(parameter.ratio * 100)}%` }}
+                />
+              </div>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </>
   );
 }
 

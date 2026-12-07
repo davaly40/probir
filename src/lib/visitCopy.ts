@@ -1,6 +1,7 @@
 import { moodQuestionnaires, questionnaires } from "./instruments";
+import { parameterLabel, readingKind } from "./parameters";
 import { isParentReport } from "./profile";
-import { affectBandLabel, bandLabel, scoreQuestionnaire } from "./scoring";
+import { scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 
 export type OverviewLine = {
@@ -11,10 +12,15 @@ export type OverviewLine = {
 };
 
 export function overviewLines(session: Session): OverviewLine[] {
+  const parent = isParentReport(session.profile);
   const lines: OverviewLine[] = questionnaires.map((questionnaire) => {
     const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
     if (score.complete) {
-      return { name: questionnaire.name, status: bandLabel(score.band), done: true };
+      return {
+        name: questionnaire.name,
+        status: parameterLabel(readingKind(questionnaire.slug), score.band, parent),
+        done: true,
+      };
     }
     if (score.answered === 0) {
       return { name: questionnaire.name, status: "Nije započeto", done: false };
@@ -25,7 +31,6 @@ export function overviewLines(session: Session): OverviewLine[] {
       done: false,
     };
   });
-  const parent = isParentReport(session.profile);
   lines.push({
     name: "Test reakcije",
     status: session.reaction ? "Napravljen" : parent ? "Nije za ovu dob" : "Nije napravljen",
@@ -46,7 +51,7 @@ export function overviewLines(session: Session): OverviewLine[] {
     if (score.complete) {
       lines.push({
         name: questionnaire.name,
-        status: affectBandLabel(score.band),
+        status: parameterLabel(readingKind(questionnaire.slug), score.band, false),
         done: true,
         inCount: false,
       });
