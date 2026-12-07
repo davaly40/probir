@@ -53,15 +53,21 @@ export function ProfilePage() {
     <div className="flex min-h-screen flex-col">
       <SiteHeader links={[{ label: "Početna", to: "/" }]} />
       <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-accent">Prije pitanja</p>
-        <h1 className="mt-2 max-w-[22rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink">
+        <h1 className="max-w-[22rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink">
           {parent ? "Godina djeteta" : "Godina i svakodnevica"}
         </h1>
-        <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-ink">
-          {parent
-            ? "Upitnike ispunjavate vi, o djetetu. Ime djeteta, vaše ime i adresa ne trebaju. Od godine ovise primjeri. Test reakcije u ovoj dobi nije predviđen."
-            : "Tražimo samo godinu rođenja i što vam je sada bliže. Ime, prezime i adresa ne trebaju. Od četvrte godine upitnike ispunjava roditelj ili skrbnik. Od desete godine odgovarate o sebi."}
-        </p>
+        <div className="mt-4 flex max-w-[40rem] flex-col gap-3 text-[17px] leading-[1.5] text-ink">
+          <p>
+            Godinu rođenja tražimo samo zato da se pitanja i primjeri prilagode dobi. Ime, prezime i
+            adresa ne trebaju.
+          </p>
+          <p>
+            {parent
+              ? "Za ovu dob upitnike ispunjavate vi, o djetetu. Rečenice govore o djetetu, a primjeri su iz vrtića, škole ili kuće. Test reakcije u ovoj dobi nije predviđen. Raspoloženje, tjeskobu i osobnost osoba ispunjava o sebi od desete godine."
+              : "Do desete godine upitnik ispunjava roditelj ili skrbnik, o djetetu, s primjerima iz vrtića, škole ili kuće. Od desete godine odgovarate o sebi. Primjeri tada prate školu, posao ili svakodnevicu, ovisno o tome što odaberete. Od šesnaeste godine dolazi i dio o traumi. Test reakcije dijete radi samo, otprilike od desete godine, i ima dječju i odraslu inačicu."}
+          </p>
+          <p>Odabir škole, posla ili svakodnevice mijenja primjere. Pitanje ostaje isto.</p>
+        </div>
 
         <div className="mt-6">
           <label htmlFor="godina" className="text-[15px] font-semibold text-ink">

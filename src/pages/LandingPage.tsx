@@ -14,6 +14,9 @@ import type { Session } from "../lib/session";
 
 const pageTitle = "Besplatni test za ADHD, autizam, anksioznost i depresiju | Probir";
 
+const sectionTitle =
+  "pb-3 font-sans text-[22px] font-normal italic leading-[1.25] text-ink md:text-[26px]";
+
 const pageDescription =
   "Besplatni test za ADHD, besplatni test za autizam, tjeskobu, raspoloženje i osobnost. Rješavanje i rezultat su besplatni, bez prijave i bez naknade. Nije dijagnoza.";
 
@@ -202,11 +205,11 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="obuhvat" className="scroll-mt-20 pb-8" aria-labelledby="obuhvat-naslov">
-            <h2 id="obuhvat-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="obuhvat" className="scroll-mt-20 pb-12" aria-labelledby="obuhvat-naslov">
+            <h2 id="obuhvat-naslov" className={sectionTitle}>
               Što se ovdje provjerava
             </h2>
-            <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
+            <div className="flex flex-col gap-3 text-[17px] leading-[1.5] text-ink">
               <p>
                 Procjena ima više dijelova. Možete ih rješavati redom ili otvoriti samo onaj koji
                 vas zanima. Pažnja i impulzivnost gledaju zadnjih šest mjeseci: koliko se često
@@ -229,51 +232,49 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="instrumenti" className="scroll-mt-20 pb-8" aria-labelledby="instrumenti-naslov">
-            <h2 id="instrumenti-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="instrumenti" className="scroll-mt-20 pb-12" aria-labelledby="instrumenti-naslov">
+            <h2 id="instrumenti-naslov" className={sectionTitle}>
               Četiri dijela
             </h2>
-            <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
+            <p className="mb-3 text-[15px] leading-[1.45] text-muted">
               Idu redom. Svaki se može otvoriti i zasebno. Plava riječ kaže je li dio na početku, na pola ili gotov.
             </p>
             <InstrumentList rows={rows} />
           </section>
 
-          <section id="raspolozenje" className="scroll-mt-20 pb-8" aria-labelledby="raspolozenje-naslov">
-            <h2 id="raspolozenje-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="raspolozenje" className="scroll-mt-20 pb-12" aria-labelledby="raspolozenje-naslov">
+            <h2 id="raspolozenje-naslov" className={sectionTitle}>
               Raspoloženje
             </h2>
-            <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
+            <p className="mb-3 text-[15px] leading-[1.45] text-muted">
               Zasebno od pažnje. Za osobu koja odgovara o sebi, zadnja dva tjedna. Nije dijagnoza.
             </p>
             <InstrumentList rows={moodRows} />
           </section>
 
-          <section id="uz-paznju" className="scroll-mt-20 pb-8" aria-labelledby="uz-paznju-naslov">
-            <h2 id="uz-paznju-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="uz-paznju" className="scroll-mt-20 pb-12" aria-labelledby="uz-paznju-naslov">
+            <h2 id="uz-paznju-naslov" className={sectionTitle}>
               Uz pažnju, iskustvo i osobnost
             </h2>
-            <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
+            <p className="mb-3 text-[15px] leading-[1.45] text-muted">
               Zasebno od četiri dijela. Loš san može povisiti rezultat pažnje. Trauma je od šesnaeste godine.
               Osobnost opisuje pet crta. Nema dobrog ni lošeg rezultata.
             </p>
             <InstrumentList rows={sideRows} />
           </section>
 
-          <section id="granice" className="scroll-mt-20 pb-8" aria-labelledby="granice-naslov">
-            <h2 id="granice-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="granice" className="scroll-mt-20 pb-12" aria-labelledby="granice-naslov">
+            <h2 id="granice-naslov" className={sectionTitle}>
               Kako se čita zbroj
             </h2>
-            <div className="sheet px-4 py-4">
-              <ScoreGuide />
-            </div>
+            <ScoreGuide />
           </section>
 
-          <section id="zasto" className="scroll-mt-20 pb-8" aria-labelledby="zasto-naslov">
-            <h2 id="zasto-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="zasto" className="scroll-mt-20 pb-12" aria-labelledby="zasto-naslov">
+            <h2 id="zasto-naslov" className={sectionTitle}>
               Zašto je besplatno
             </h2>
-            <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
+            <div className="flex flex-col gap-3 text-[17px] leading-[1.5] text-ink">
               <p>
                 Mnogi slični testovi puste rješavanje bez naknade, a rezultat ostave iza plaćanja.
                 Probir smo pokrenuli da sažetak bude dio procjene, a ne proizvod na kraju. Rješavanje
@@ -314,11 +315,11 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="podloga" className="scroll-mt-20 pb-8" aria-labelledby="podloga-naslov">
-            <h2 id="podloga-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="podloga" className="scroll-mt-20 pb-12" aria-labelledby="podloga-naslov">
+            <h2 id="podloga-naslov" className={sectionTitle}>
               Na čemu se pitanja temelje
             </h2>
-            <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
+            <div className="flex flex-col gap-3 text-[17px] leading-[1.5] text-ink">
               <p>
                 Pitanja nisu sastavljena nasumično. Svaki dio prati područja iz kliničkog opisa ili
                 iz modela koji se u struci koristi. Rečenice su napisane za Probir, na hrvatskom,
@@ -350,19 +351,19 @@ export function LandingPage() {
           </section>
 
           <section id="pitanja" className="scroll-mt-20 pb-6" aria-labelledby="pitanja-naslov">
-            <h2 id="pitanja-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+            <h2 id="pitanja-naslov" className={sectionTitle}>
               Česta pitanja
             </h2>
-            <div className="sheet overflow-hidden">
+            <div>
               {questions.map((item) => (
                 <details key={item.q} className="group border-b border-line last:border-b-0">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 text-[17px] text-ink [&::-webkit-details-marker]:hidden">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 py-4 text-[17px] text-ink [&::-webkit-details-marker]:hidden">
                     {item.q}
                     <span className="text-[20px] leading-none text-muted transition-transform group-open:rotate-45">
                       +
                     </span>
                   </summary>
-                  <p className="px-4 pb-4 text-[15px] leading-[1.45] text-muted">{item.a}</p>
+                  <p className="pb-4 text-[15px] leading-[1.45] text-muted">{item.a}</p>
                 </details>
               ))}
             </div>
@@ -390,12 +391,12 @@ function InstrumentList({
   }>;
 }) {
   return (
-    <ul className="sheet overflow-hidden">
+    <ul>
       {rows.map((row) => {
         const width = row.total === 0 ? 0 : Math.round((row.done / row.total) * 100);
         return (
           <li key={row.key} className="border-b border-line last:border-b-0">
-            <Link to={row.href} className="flex items-center gap-3 px-4 py-3.5 active:bg-canvas">
+            <Link to={row.href} className="flex items-center gap-3 py-3.5">
               <div className="min-w-0 flex-1">
                 <p className="text-[17px] leading-snug text-ink">{row.name}</p>
                 <p className="mt-0.5 text-[13px] leading-snug text-muted">{row.gloss}</p>
