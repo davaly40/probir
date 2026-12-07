@@ -47,6 +47,42 @@ export function bandReading(band: Band) {
   return "Ovaj obrazac javlja se često. Sažetak je dobar povod za razgovor sa stručnjakom.";
 }
 
+export function ratioLabel(ratio: number) {
+  return ratio.toFixed(2).replace(".", ",");
+}
+
+export function bandBounds(max: number) {
+  let lowUntil = 0;
+  let midUntil = 0;
+  for (let points = 0; points <= max; points += 1) {
+    const band = bandFor(max === 0 ? 0 : points / max);
+    if (band === "low") lowUntil = points;
+    if (band === "mid") midUntil = points;
+  }
+  return {
+    lowUntil,
+    midFrom: lowUntil + 1,
+    midUntil,
+    highFrom: midUntil + 1,
+  };
+}
+
+export function layReading(points: number, max: number, band: Band) {
+  const bounds = bandBounds(max);
+  if (band === "low") {
+    return `Od ${max} mogućih bodova imate ${points}. Slabo izraženo na Probiru ide do ${bounds.lowUntil}. U vašim odgovorima te se situacije javljaju rijetko.`;
+  }
+  if (band === "mid") {
+    return `Od ${max} mogućih bodova imate ${points}. Umjereno izraženo je od ${bounds.midFrom} do ${bounds.midUntil}. Situacije se javljaju povremeno i vrijedi ih spomenuti na pregledu.`;
+  }
+  return `Od ${max} mogućih bodova imate ${points}. Izraženo na Probiru počinje na ${bounds.highFrom}. Iznad te granice opisane situacije u odgovorima javljaju se često.`;
+}
+
+export function proReading(points: number, max: number) {
+  const ratio = max === 0 ? 0 : points / max;
+  return `Udio je ${ratioLabel(ratio)}, zbroj podijeljen s najvećim mogućim zbrojem. Slabo je ispod 0,35, umjereno od 0,35 do ispod 0,60, izraženo od 0,60. To su pojasevi čitanja na Probiru, a ne prag dijagnoze.`;
+}
+
 export function scoreQuestionnaire(
   questionnaire: Questionnaire,
   answers: Record<string, string> | undefined,

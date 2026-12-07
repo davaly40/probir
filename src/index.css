@@ -207,6 +207,72 @@
   fill: #007aff;
 }
 
+@property --wave {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.brain-quiet svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.brain-overlay svg,
+.brain-edge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.brain-quiet svg path,
+.brain-overlay svg path,
+.brain-edge svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.brain-quiet svg path {
+  stroke-width: 16;
+}
+
+.brain-overlay svg path {
+  stroke-width: 26;
+}
+
+.brain-edge svg path {
+  stroke-width: 22;
+}
+
+.brain-edge {
+  animation: brain-wave 9s linear infinite;
+  mask-image: conic-gradient(
+    from var(--wave) at 50% 46%,
+    transparent 0 84%,
+    rgba(0, 0, 0, 0.45) 89%,
+    #000 92%,
+    #000 97%,
+    transparent 100%
+  );
+  -webkit-mask-image: conic-gradient(
+    from var(--wave) at 50% 46%,
+    transparent 0 84%,
+    rgba(0, 0, 0, 0.45) 89%,
+    #000 92%,
+    #000 97%,
+    transparent 100%
+  );
+}
+
+@keyframes brain-wave {
+  to {
+    --wave: 360deg;
+  }
+}
+
 @keyframes brain-draw {
   to {
     stroke-dashoffset: 0;
@@ -239,6 +305,10 @@
 
   .brain-fill {
     opacity: 1;
+  }
+
+  .brain-edge {
+    animation: none;
   }
 }
 

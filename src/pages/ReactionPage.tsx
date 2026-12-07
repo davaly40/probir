@@ -4,7 +4,8 @@ import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
 import { ageFrom } from "../lib/profile";
-import { reactionReading } from "../lib/reactionCopy";
+import { PlainAndPro } from "../components/PlainAndPro";
+import { reactionNotes } from "../lib/reactionCopy";
 import { loadSession, saveSession } from "../lib/session";
 import type { ReactionResult, ReactionVariant } from "../lib/session";
 
@@ -347,7 +348,17 @@ export function ReactionPage() {
                 value={result.meanRtMs === null ? "nema pogodaka" : `${result.meanRtMs} ms`}
               />
             </dl>
-            <p className="mt-4 max-w-[36rem] text-[15px] leading-[1.45] text-muted">{reactionReading(variant)}</p>
+            <div className="mt-4 max-w-[36rem]">
+              {reactionNotes(result).map((note) => (
+                <div key={note.title} className="mt-4">
+                  <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-muted">{note.title}</p>
+                  <PlainAndPro lay={note.lay} pro={note.pro} />
+                </div>
+              ))}
+              <p className="mt-4 text-[13px] leading-[1.45] text-muted">
+                Brojke opisuju ovaj prolaz. Nisu dijagnoza.
+              </p>
+            </div>
             <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
               <Link className={primaryActionClass} to="/rezultat">
                 Otvori sažetak

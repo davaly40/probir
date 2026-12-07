@@ -5,8 +5,10 @@ import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
 import { profileSummary } from "../lib/profile";
-import { reactionReading, reactionVariant } from "../lib/reactionCopy";
-import { bandLabel, bandReading, scoreQuestionnaire } from "../lib/scoring";
+import { reactionNotes } from "../lib/reactionCopy";
+import { PlainAndPro } from "../components/PlainAndPro";
+import { ScoreGuide } from "../components/ScoreGuide";
+import { bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 import { overviewLines, visitSentences } from "../lib/visitCopy";
@@ -83,15 +85,9 @@ export function ResultsPage() {
 
         <section className="sheet mt-6 px-4 py-4">
           <h2 className="text-[17px] font-semibold text-ink">Kako čitati brojke</h2>
-          <p className="mt-2 text-[15px] leading-[1.45] text-muted">
-            Slabo izraženo znači da se obrazac javlja rijetko. Umjereno izraženo znači da
-            se javlja povremeno i vrijedi ga spomenuti. Izraženo znači da se javlja često.
-          </p>
-          <p className="mt-2 text-[15px] leading-[1.45] text-muted">
-            {session.reaction
-              ? reactionReading(reactionVariant(session.reaction))
-              : "U testu reakcije pogodak je dodir na kvadrat. Znak koji nije kvadrat se preskače. Djeca preskaču krug, odrasli krug i trokut. Vrijeme je sredina uspjelih dodira, u milisekundama."}
-          </p>
+          <div className="mt-3">
+            <ScoreGuide />
+          </div>
         </section>
 
         <div className="mt-8 flex flex-col gap-3">
@@ -120,7 +116,10 @@ export function ResultsPage() {
                 ) : score.complete ? (
                   <>
                     <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(score.band)}</p>
-                    <p className="mt-1 text-[15px] leading-[1.45] text-muted">{bandReading(score.band)}</p>
+                    <PlainAndPro
+                      lay={layReading(score.points, score.max, score.band)}
+                      pro={proReading(score.points, score.max)}
+                    />
                     <dl className="mt-4">
                       {score.domains.map((domain) => (
                         <div key={domain.domain} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 py-1.5">
@@ -188,6 +187,16 @@ export function ResultsPage() {
                 />
               </dl>
             )}
+            {session.reaction ? (
+              <div className="mt-2">
+                {reactionNotes(session.reaction).map((note) => (
+                  <div key={note.title} className="mt-3">
+                    <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-muted">{note.title}</p>
+                    <PlainAndPro lay={note.lay} pro={note.pro} />
+                  </div>
+                ))}
+              </div>
+            ) : null}
             <p className="no-print mt-3">
               <Link className="text-[17px] font-semibold text-accent" to="/procjena/reakcija">
                 {session.reaction ? "Ponovi test" : "Započni test"}

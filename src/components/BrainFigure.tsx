@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
 import brainSvg from "../assets/brain-lateral.svg?raw";
 
+const drawing = brainSvg
+  .replace('role="img"', 'role="presentation"')
+  .replace('aria-label="Bočni prikaz ljudskog mozga"', 'aria-hidden="true"');
+
 const notes = [
   { title: "Pažnja", text: "Ostajete li na jednoj stvari dok nije gotova.", x: "27%", y: "40%" },
   { title: "Nemir", text: "Može li tijelo mirovati kad treba sjediti.", x: "52%", y: "24%" },
@@ -29,26 +33,24 @@ export function BrainFigure() {
   }, [alive]);
 
   const note = notes[active] ?? notes[0];
+  const region = `radial-gradient(circle at ${note.x} ${note.y}, #000 0 24%, transparent 32%)`;
 
   return (
     <figure className="mx-auto w-full max-w-[280px]">
       <div className="relative">
-        {notes.map((item, index) => (
-          <span
-            key={item.title}
-            aria-hidden="true"
-            className="pointer-events-none absolute size-28 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/30 blur-2xl transition-opacity duration-700"
-            style={{
-              left: item.x,
-              top: item.y,
-              opacity: !alive ? (index === 0 ? 0.45 : 0) : index === active ? 1 : 0,
-            }}
-          />
-        ))}
+        <div className="brain-quiet text-[#aeaeb2]" dangerouslySetInnerHTML={{ __html: drawing }} />
         <div
-          className="relative text-[#0b63d6] drop-shadow-[0_10px_18px_rgba(0,122,255,0.16)]"
-          dangerouslySetInnerHTML={{ __html: brainSvg }}
+          className="brain-overlay pointer-events-none absolute inset-0 text-accent"
+          style={{ maskImage: region, WebkitMaskImage: region }}
+          dangerouslySetInnerHTML={{ __html: drawing }}
         />
+        {alive ? (
+          <div
+            className="brain-edge pointer-events-none absolute inset-0 text-accent"
+            aria-hidden="true"
+            dangerouslySetInnerHTML={{ __html: drawing }}
+          />
+        ) : null}
       </div>
       <figcaption className="mt-2 min-h-[4.5rem] text-center" aria-live="polite">
         <p key={note.title} className="question-in text-[15px] leading-snug text-ink">

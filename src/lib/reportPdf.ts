@@ -1,8 +1,8 @@
 import { jsPDF } from "jspdf";
 import { questionnaires, reactionModule } from "./instruments";
 import { profileSummary } from "./profile";
-import { reactionReading, reactionVariant } from "./reactionCopy";
-import { bandLabel, bandReading, scoreQuestionnaire } from "./scoring";
+import { reactionNotes } from "./reactionCopy";
+import { bandLabel, layReading, proReading, scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 import { overviewLines, visitSentences } from "./visitCopy";
 
@@ -10,6 +10,22 @@ const ink: [number, number, number] = [28, 28, 30];
 const muted: [number, number, number] = [90, 96, 104];
 const accent: [number, number, number] = [0, 122, 255];
 const line: [number, number, number] = [210, 216, 222];
+
+async function logoJpeg() {
+  const blob = await fetch("/logo.png").then((response) => response.blob());
+  const bitmap = await createImageBitmap(blob);
+  const height = 160;
+  const width = Math.round(height * (bitmap.width / bitmap.height));
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (!context) return "";
+  context.fillStyle = "#ffffff";
+  context.fillRect(0, 0, width, height);
+  context.drawImage(bitmap, 0, 0, width, height);
+  return canvas.toDataURL("image/jpeg", 0.86);
+}
 
 async function fontBase64(url: string) {
   const buffer = await fetch(url).then((response) => response.arrayBuffer());
@@ -35,29 +51,38 @@ export async function downloadReport(session: Session) {
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 16;
   const width = pageWidth - margin * 2;
-  let y = 24;
+  let y = 28;
+  const logo = await logoJpeg();
+  const logoH = 12;
+  const logoW = logoH * (1219 / 323);
 
   const stamped = new Intl.DateTimeFormat("hr-HR", {
     dateStyle: "long",
     timeZone: "Europe/Zagreb",
   }).format(new Date());
 
-  function header() {
-    doc.setFillColor(...accent);
-    doc.rect(0, 0, pageWidth, 14, "F");
+  function header(withLogo: boolean) {
+    if (withLogo) {
+      doc.addImage(logo, "JPEG", margin, 14, logoW, logoH);
+      y = 14 + logoH + 8;
+      return;
+    }
     doc.setFont("Inter", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(255, 255, 255);
-    doc.text("Probir", margin, 9);
+    doc.setFontSize(10);
+    doc.setTextColor(...ink);
+    doc.text("Probir", margin, 12);
     doc.setFont("Inter", "normal");
-    doc.setFontSize(9);
-    doc.text("Sažetak samoprocjene", pageWidth - margin, 9, { align: "right" });
+    doc.setTextColor(...muted);
+    doc.text("Sažetak samoprocjene", pageWidth - margin, 12, { align: "right" });
+    doc.setDrawColor(...line);
+    doc.setLineWidth(0.2);
+    doc.line(margin, 15, margin + width, 15);
+    y = 22;
   }
 
   function newPage() {
     doc.addPage();
-    header();
-    y = 24;
+    header(false);
   }
 
   function need(height: number) {
@@ -75,7 +100,7 @@ export async function downloadReport(session: Session) {
     y += lines.length * lineHeight + 2;
   }
 
-  header();
+  header(true);
   paragraph("Sažetak samoprocjene", 18, ink, "bold");
   paragraph(stamped, 10, muted);
   y += 1;
@@ -115,7 +140,8 @@ export async function downloadReport(session: Session) {
       paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
     } else {
       paragraph(`${score.points} od ${score.max} bodova. ${bandLabel(score.band)}.`, 11, ink, "bold");
-      paragraph(bandReading(score.band), 10.5, ink);
+      paragraph(`Obično. ${layReading(score.points, score.max, score.band)}`, 10.5, ink);
+      paragraph(`Stručno. ${proReading(score.points, score.max)}`, 10, muted);
       y += 1;
       for (const domain of score.domains) {
         need(8);
@@ -165,19 +191,23 @@ export async function downloadReport(session: Session) {
       y += 6;
     }
     y += 1;
-    paragraph(
-      reactionReading(reactionVariant(reaction)),
-      10.5,
-      ink,
-    );
+    for (const note of reactionNotes(reaction)) {
+      paragraph(note.title, 11, ink, "bold");
+      paragraph(`Obično. ${note.lay}`, 10.5, ink);
+      paragraph(`Stručno. ${note.pro}`, 10, muted);
+    }
+    paragraph("Brojke opisuju ovaj prolaz. Nisu dijagnoza.", 10.5, muted);
   }
 
   y += 4;
   need(42);
   paragraph("Kako čitati sažetak", 13, ink, "bold");
-  paragraph("Slabo izraženo. Obrazac se javlja rijetko.", 10.5, ink);
-  paragraph("Umjereno izraženo. Obrazac se javlja povremeno i vrijedi ga spomenuti u razgovoru.", 10.5, ink);
-  paragraph("Izraženo. Obrazac se javlja često. Sažetak je dobar povod za razgovor sa stručnjakom.", 10.5, ink);
+  paragraph("Udio je zbroj podijeljen s najvećim mogućim zbrojem tog dijela.", 10.5, ink);
+  paragraph("Slabo izraženo. Udio ispod 0,35. Situacije se javljaju rijetko.", 10.5, ink);
+  paragraph("Umjereno izraženo. Udio od 0,35 do ispod 0,60. Situacije se javljaju povremeno.", 10.5, ink);
+  paragraph("Izraženo. Udio 0,60 i više. Situacije se javljaju često.", 10.5, ink);
+  paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
+  paragraph("Ovi pojasevi su način na koji Probir prevodi broj u rečenicu. Nisu norme iz priručnika niti granica za dijagnozu.", 10.5, muted);
   y += 2;
   paragraph("Napomena", 13, ink, "bold");
   paragraph(

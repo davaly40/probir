@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BrainFigure } from "../components/BrainFigure";
+import { ScoreGuide } from "../components/ScoreGuide";
 import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -30,7 +31,7 @@ const questions = [
   },
   {
     q: "Što dobijem kao sažetak za liječnika?",
-    a: "PDF u kojem su odgovori složeni po područjima, s rečenicom o tome javlja li se obrazac rijetko, povremeno ili često, i s rezultatom testa reakcije ako ste ga napravili. Liječnik i dalje procjenjuje što to znači za vas.",
+    a: "PDF u kojem su odgovori složeni po područjima, s običnom i stručnom rečenicom te s granicom pojasa, i s rezultatom testa reakcije ako ste ga napravili. Liječnik i dalje procjenjuje što to znači za vas.",
   },
   {
     q: "Je li isti test za djecu i odrasle?",
@@ -41,8 +42,12 @@ const questions = [
     a: "Ime i prezime se ne skupljaju. Odgovori ostaju u pregledniku na ovom telefonu ili računalu. Ne šalju se na poslužitelj. Istraživačka baza nije uključena. Ako unos u sažetku obrišete, nestaje s ovog uređaja. Svrha projekta je vaš sažetak, a kasnije i istraživanje obrazaca bez prepoznavanja osobe.",
   },
   {
+    q: "Što znače brojke i gdje su granice?",
+    a: "Udio je zbroj podijeljen s najvećim mogućim zbrojem tog dijela. Ispod 0,35 je slabo izraženo, od 0,35 do ispod 0,60 umjereno, od 0,60 izraženo. Za pažnju je to do 25, od 26 do 43 i od 44 boda od 72. Test reakcije posebno čita zaustavljanje, propuštene kvadrate i vrijeme dodira. To su pojasevi čitanja na Probiru, a ne prag dijagnoze.",
+  },
+  {
     q: "Znači li visok rezultat da imam ADHD kod odraslih?",
-    a: "Ne znači. Viši zbroj kaže samo da se pažnja, nemir ili impulzivnost u vašim odgovorima javljaju često. Ako vas zanima ADHD kod odraslih, o tom zbroju razgovarajte sa stručnjakom. Brojka u sažetku nije potvrda.",
+    a: "Ne znači. Udio od 0,60 naviše kaže samo da se pažnja, nemir ili impulzivnost u vašim odgovorima javljaju često. Ako vas zanima ADHD kod odraslih, o tom zbroju razgovarajte sa stručnjakom. Brojka u sažetku nije potvrda.",
   },
   {
     q: "Što u upitniku znače impulzivnost i autistična obilježja?",
@@ -189,9 +194,9 @@ export function LandingPage() {
                 pitaju je li isto vrijedilo u djetinjstvu i mladosti.
               </p>
               <p className="mt-3 text-[17px] leading-[1.5] text-muted">
-                Go/No-Go je kratka proba reakcije: kvadrat se dodirne, krug se preskoči.
-                Zbroj kaže javlja li se opisano rijetko, povremeno ili često, pa razgovor sa
-                stručnjakom ima odakle krenuti.
+                Go/No-Go je kratka proba reakcije: kvadrat se dodirne, krug se preskoči, a
+                odrasli preskaču i trokut. Nakon toga brojka nije ostavljena sama. Uz nju stoji
+                pojas i rečenica što taj pojas znači.
               </p>
             </div>
           </section>
@@ -214,7 +219,7 @@ export function LandingPage() {
               <Step
                 n="3"
                 title="Sažetak za vas"
-                text="Vidite zbroj po područjima i rečenicu što taj zbroj znači. Možete preuzeti PDF, ispisati ga ili obrisati unos."
+                text="Uz zbroj piše granica: do koje je brojke slabo, odakle umjereno i odakle izraženo. Isto dobiva i test reakcije. Sažetak se može preuzeti ili obrisati."
               />
             </ol>
           </section>
@@ -259,6 +264,15 @@ export function LandingPage() {
                 );
               })}
             </ul>
+          </section>
+
+          <section id="granice" className="scroll-mt-20 pb-8" aria-labelledby="granice-naslov">
+            <h2 id="granice-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Kako se čita zbroj
+            </h2>
+            <div className="sheet px-4 py-4">
+              <ScoreGuide />
+            </div>
           </section>
 
           <section id="pitanja" className="scroll-mt-20 pb-6" aria-labelledby="pitanja-naslov">

@@ -8,7 +8,8 @@ import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { exampleFor, guideFor } from "../lib/examples";
 import type { Profile } from "../lib/session";
-import { optionFor, scoreQuestionnaire } from "../lib/scoring";
+import { PlainAndPro } from "../components/PlainAndPro";
+import { optionFor, bandFor, bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
 export function AssessmentPage() {
@@ -486,6 +487,7 @@ function Complete({
   nextSlug: string | undefined;
   onReview: () => void;
 }) {
+  const band = bandFor(max === 0 ? 0 : points / max);
   return (
     <div className="question-in mt-8">
       <h1
@@ -501,9 +503,8 @@ function Complete({
           {points}
           <span className="text-[20px] font-medium text-muted"> / {max}</span>
         </p>
-        <p className="mt-2 text-[15px] leading-snug text-muted">
-          Viši zbroj znači da su opisani obrasci češći. Tumačenje stoji u sažetku.
-        </p>
+        <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(band)}</p>
+        <PlainAndPro lay={layReading(points, max, band)} pro={proReading(points, max)} />
       </div>
       <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
         <Link className={primaryActionClass} to="/rezultat">
