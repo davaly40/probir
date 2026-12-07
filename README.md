@@ -1,8 +1,8 @@
 # Probir
 
-Lokalni alat za samoprocjenu ADHD-a i autističnih obilježja. Sučelje je na hrvatskom. Obrada je u pregledniku: nema poslužitelja, prijave ni baze.
+Lokalni alat za samoprocjenu pažnje, impulzivnosti i autističnih obilježja. Sučelje je na hrvatskom. Obrada je u pregledniku: nema poslužitelja, prijave ni baze.
 
-Ovaj korak donosi dizajn-sustav, naslovnicu i praznu ljusku procjene (jedna stavka po zaslonu, trak napretka, kontrole s tipkovnice). Baza pitanja, bodovanje i PDF sažetak još nisu uključeni.
+Tri izvorna upitnika (PAZ, OBR, TIJ), Go/No-Go test i sažetak za ispis. Odgovori ostaju u `localStorage` dok ih korisnik ne obriše. Stavke nisu službeni upitnici ASRS, AQ ni RAADS-R.
 
 ## Pokretanje
 
@@ -24,4 +24,6 @@ npm run build
 
 Repozitorij je javan: [github.com/davaly40/probir](https://github.com/davaly40/probir).
 
-Na telefonu otvori [Render deploy](https://render.com/deploy?repo=https://github.com/davaly40/probir), potvrdi statički site i pričekaj adresu. Ta se adresa otvara u pregledniku mobitela. `render.yaml` gradi `dist` i preusmjerava nepoznate putanje na `index.html`, pa rute poput `/procjena/asrs` rade i kad se stranica osvježi.
+Na telefonu otvori [Render deploy](https://render.com/deploy?repo=https://github.com/davaly40/probir), potvrdi statički site i pričekaj adresu. Ta se adresa otvara u pregledniku mobitela. `render.yaml` gradi `dist` i preusmjerava nepoznate putanje na `index.html`, pa rute poput `/procjena/paznja` i `/rezultat` rade i kad se stranica osvježi.
+
+Nakon nove inačice na GitHubu, na Renderu pokreni ručni deploy ako se site ne osvježi sam.

@@ -6,7 +6,7 @@ import { primaryActionClass, textLinkClass } from "../lib/classes";
 
 export function MissingPage() {
   useEffect(() => {
-    document.title = "Stranica ne postoji — Probir";
+    document.title = "Stranica ne postoji: Probir";
   }, []);
 
   return (
