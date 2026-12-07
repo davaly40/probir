@@ -9,7 +9,7 @@ import { loadSession, saveSession } from "../lib/session";
 import type { ReactionResult, ReactionVariant } from "../lib/session";
 
 type Shape = "square" | "circle" | "triangle";
-type Phase = "intro" | "ready" | "practice" | "test" | "between" | "done";
+type Phase = "intro" | "ready" | "fixation" | "practice" | "test" | "between" | "done";
 
 type Trial = { shape: Shape };
 
@@ -36,6 +36,7 @@ const PRACTICE_ADULT: Trial[] = [
 const STIMULUS_MS = 800;
 const PRACTICE_MS = 1200;
 const GAP_MS = 350;
+const FIXATION_MS = 400;
 
 function nowMs() {
   return performance.now();
@@ -167,8 +168,16 @@ export function ReactionPage() {
       return;
     }
     responded.current = false;
-    started.current = nowMs();
     setIndex(nextIndex);
+    setShape(null);
+    setFeedback(null);
+    setPhase("fixation");
+    later(FIXATION_MS, () => presentStimulus(nextIndex, list, trial, isPractice));
+  }
+
+  function presentStimulus(nextIndex: number, list: Trial[], trial: Trial, isPractice: boolean) {
+    responded.current = false;
+    started.current = nowMs();
     setShape(trial.shape);
     setFeedback(null);
     setPhase(isPractice ? "practice" : "test");
@@ -245,7 +254,7 @@ export function ReactionPage() {
     showTrial(0, list, nextPractice);
   }
 
-  const active = phase === "practice" || phase === "test";
+  const active = phase === "practice" || phase === "test" || phase === "fixation";
 
   return (
     <div className="min-h-screen">
@@ -284,6 +293,9 @@ export function ReactionPage() {
               {adult
                 ? "Na zaslonu se pojavljuje jedan znak. Dodirnite samo kvadrat, čim ga vidite. Krug i trokut ne dodirujte."
                 : "Na zaslonu se pojavljuje jedan znak. Kvadrat dodirnite čim ga vidite. Krug ne dodirujte, ruka ostaje mirna."}
+            </p>
+            <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
+              Prije svakog znaka na sredini stoji križić. Gledajte u njega, pa odgovorite čim se znak pojavi.
             </p>
             <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
               {adult
@@ -354,7 +366,10 @@ export function ReactionPage() {
             }}
             className="sheet mt-6 flex min-h-[52vh] w-full touch-none flex-col items-center justify-center text-center"
           >
-            <span className="sr-only">{shapeLabel(shape)}</span>
+            <span className="sr-only">
+              {phase === "fixation" ? "Križić, gledajte u sredinu" : shapeLabel(shape)}
+            </span>
+            {phase === "fixation" ? <Fixation /> : null}
             {shape ? <ShapeMark shape={shape} adult={adult} large /> : null}
             {feedback ? <span className="max-w-[16rem] text-[17px] text-ink">{feedback}</span> : null}
             {active ? (
@@ -366,6 +381,15 @@ export function ReactionPage() {
         )}
       </main>
     </div>
+  );
+}
+
+function Fixation() {
+  return (
+    <span className="relative size-8" aria-hidden="true">
+      <span className="absolute top-1/2 left-0 h-[3px] w-full -translate-y-1/2 rounded-full bg-ink" />
+      <span className="absolute top-0 left-1/2 h-full w-[3px] -translate-x-1/2 rounded-full bg-ink" />
+    </span>
   );
 }
 

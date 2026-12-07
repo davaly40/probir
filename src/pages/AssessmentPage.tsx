@@ -8,7 +8,7 @@ import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { exampleFor, guideFor } from "../lib/examples";
 import type { Profile } from "../lib/session";
-import { scoreQuestionnaire } from "../lib/scoring";
+import { optionFor, scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
 export function AssessmentPage() {
@@ -80,6 +80,12 @@ function QuestionnaireRun({
     const stored = loadSession().answers[questionnaire.slug] ?? {};
     return Object.keys(stored).length === 0;
   });
+  const [closed, setClosed] = useState(() => {
+    if (new URLSearchParams(window.location.search).get("pregled") === "1") return false;
+    const stored = loadSession().answers[questionnaire.slug] ?? {};
+    return questionnaire.items.every((entry) => stored[entry.id]);
+  });
+  const [fromReview, setFromReview] = useState(false);
 
   const total = questionnaire.items.length;
   const done = step >= total;
@@ -93,6 +99,11 @@ function QuestionnaireRun({
       if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (!done || closed) return;
+    headingRef.current?.focus();
+  }, [done, closed]);
 
   useEffect(() => {
     if (previousStep.current === null) {
@@ -124,6 +135,11 @@ function QuestionnaireRun({
     const next = { ...answers, [current.id]: option.key };
     setAnswers(next);
     persist(next);
+    if (advance && fromReview) {
+      setFromReview(false);
+      setStep(total);
+      return;
+    }
     if (advance) {
       queueAdvance(step);
       return;
@@ -131,7 +147,19 @@ function QuestionnaireRun({
     optionRefs.current[index]?.focus();
   }
 
+  function backToReview() {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    setFromReview(false);
+    setStep(total);
+  }
+
   function goNext() {
+    if (fromReview) {
+      const current = questionnaire.items[step];
+      if (!current || !answers[current.id]) return;
+      backToReview();
+      return;
+    }
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     const current = questionnaire.items[step];
     if (!current || !answers[current.id]) return;
@@ -139,6 +167,10 @@ function QuestionnaireRun({
   }
 
   function goPrev() {
+    if (fromReview) {
+      backToReview();
+      return;
+    }
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     if (step === 0) {
       setShowIntro(true);
@@ -160,6 +192,11 @@ function QuestionnaireRun({
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
+        if (fromReview) {
+          setFromReview(false);
+          setStep(total);
+          return;
+        }
         if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
         if (step === 0) {
           setShowIntro(true);
@@ -170,6 +207,13 @@ function QuestionnaireRun({
       }
       if (event.key === "Enter" || event.key === "ArrowRight") {
         event.preventDefault();
+        if (fromReview) {
+          const current = questionnaire.items[step];
+          if (!current || !answers[current.id]) return;
+          setFromReview(false);
+          setStep(total);
+          return;
+        }
         if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
         const current = questionnaire.items[step];
         if (!current || !answers[current.id]) return;
@@ -224,7 +268,7 @@ function QuestionnaireRun({
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-[15px] font-semibold text-ink">{questionnaire.name}</p>
           <p className="text-[15px] tabular-nums text-muted">
-            {showIntro ? "Uvod" : `${done ? total : step + 1} od ${total}`}
+            {showIntro ? "Uvod" : done && !closed ? "Pregled" : `${done ? total : step + 1} od ${total}`}
           </p>
         </div>
         <div
@@ -250,6 +294,17 @@ function QuestionnaireRun({
             guide={guideFor(questionnaire.slug, profile)}
             onStart={() => setShowIntro(false)}
           />
+        ) : done && !closed ? (
+          <Review
+            headingRef={headingRef}
+            questionnaire={questionnaire}
+            answers={answers}
+            onEdit={(index) => {
+              setFromReview(true);
+              setStep(index);
+            }}
+            onClose={() => setClosed(true)}
+          />
         ) : done ? (
           <Complete
             headingRef={headingRef}
@@ -257,7 +312,7 @@ function QuestionnaireRun({
             points={score.points}
             max={score.max}
             nextSlug={nextSlug}
-            onReview={() => setStep(0)}
+            onReview={() => setClosed(false)}
           />
         ) : item ? (
           <div key={item.id} className="question-in">
@@ -276,9 +331,8 @@ function QuestionnaireRun({
               Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo.
             </p>
             {exampleFor(item.id, profile.stage) ? (
-              <p className="mt-4 rounded-[14px] bg-paper px-4 py-3 text-[15px] leading-[1.45] text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
-                <span className="font-semibold">Primjer. </span>
-                <span className="text-muted">{exampleFor(item.id, profile.stage)}</span>
+              <p className="mt-3 max-w-[36rem] text-[13px] leading-[1.45] text-muted">
+                Primjer. {exampleFor(item.id, profile.stage)}
               </p>
             ) : null}
             <div role="radiogroup" aria-labelledby={headingId} className="mt-6 flex flex-col gap-2">
@@ -321,7 +375,7 @@ function QuestionnaireRun({
         <div className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-black/5 bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto flex w-full max-w-3xl gap-3">
             <button type="button" onClick={goPrev} className={secondaryActionClass}>
-              Natrag
+              {fromReview ? "Pregled" : "Natrag"}
             </button>
             <button
               type="button"
@@ -329,7 +383,7 @@ function QuestionnaireRun({
               disabled={!selectedKey}
               className={`${primaryActionClass} flex-1`}
             >
-              {step === total - 1 ? "Završi" : "Dalje"}
+              {fromReview ? "Spremi" : step === total - 1 ? "Završi" : "Dalje"}
             </button>
           </div>
         </div>
@@ -365,6 +419,53 @@ function Intro({
       </div>
       <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={onStart}>
         Kreni s pitanjima
+      </button>
+    </div>
+  );
+}
+
+function Review({
+  headingRef,
+  questionnaire,
+  answers,
+  onEdit,
+  onClose,
+}: {
+  headingRef: RefObject<HTMLHeadingElement | null>;
+  questionnaire: Questionnaire;
+  answers: Record<string, string>;
+  onEdit: (index: number) => void;
+  onClose: () => void;
+}) {
+  return (
+    <div className="question-in mt-8">
+      <h1
+        ref={headingRef}
+        tabIndex={-1}
+        className="shell-heading text-[34px] font-semibold tracking-[-0.03em] text-ink"
+      >
+        Pregled odgovora
+      </h1>
+      <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
+        Provjerite što ste odabrali. Dodirnite red koji želite promijeniti, zatim zaključite modul.
+      </p>
+      <ul className="sheet mt-6 overflow-hidden">
+        {questionnaire.items.map((entry, index) => {
+          const label = optionFor(questionnaire.scale, answers[entry.id])?.label ?? "Nema odgovora";
+          return (
+            <li key={entry.id} className="border-b border-line last:border-b-0">
+              <button type="button" onClick={() => onEdit(index)} className="flex w-full flex-col items-start gap-1 px-4 py-3 text-left">
+                <span className="text-[15px] leading-snug text-ink">
+                  {index + 1}. {entry.text}
+                </span>
+                <span className="text-[13px] font-semibold text-accent">{label}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+      <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={onClose}>
+        Zaključi modul
       </button>
     </div>
   );

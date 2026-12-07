@@ -3,21 +3,13 @@ import { questionnaires, reactionModule } from "./instruments";
 import { profileSummary } from "./profile";
 import { reactionReading, reactionVariant } from "./reactionCopy";
 import { bandLabel, bandReading, scoreQuestionnaire } from "./scoring";
-import type { Band } from "./scoring";
 import type { Session } from "./session";
+import { overviewLines, visitSentences } from "./visitCopy";
 
 const ink: [number, number, number] = [28, 28, 30];
 const muted: [number, number, number] = [90, 96, 104];
 const accent: [number, number, number] = [0, 122, 255];
 const line: [number, number, number] = [210, 216, 222];
-const good: [number, number, number] = [27, 127, 58];
-const note: [number, number, number] = [160, 78, 12];
-
-function bandColor(band: Band): [number, number, number] {
-  if (band === "low") return good;
-  if (band === "high") return note;
-  return ink;
-}
 
 async function fontBase64(url: string) {
   const buffer = await fetch(url).then((response) => response.arrayBuffer());
@@ -95,6 +87,20 @@ export async function downloadReport(session: Session) {
   paragraph(profileSummary(session.profile), 10.5, ink);
   y += 2;
 
+  const lines = overviewLines(session);
+  const doneCount = lines.filter((entry) => entry.done).length;
+  paragraph("Što je gotovo", 13, ink, "bold");
+  paragraph(`${doneCount} od ${lines.length} dijelova`, 11, ink, "bold");
+  for (const entry of lines) {
+    paragraph(`${entry.name}: ${entry.status}.`, 10.5, ink);
+  }
+  y += 2;
+  paragraph("Za razgovor sa stručnjakom", 13, ink, "bold");
+  for (const sentence of visitSentences(session)) {
+    paragraph(sentence, 10.5, ink);
+  }
+  y += 2;
+
   for (const questionnaire of questionnaires) {
     const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
     need(28);
@@ -108,7 +114,7 @@ export async function downloadReport(session: Session) {
     } else if (!score.complete) {
       paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
     } else {
-      paragraph(`${score.points} od ${score.max} bodova. ${bandLabel(score.band)}.`, 11, bandColor(score.band), "bold");
+      paragraph(`${score.points} od ${score.max} bodova. ${bandLabel(score.band)}.`, 11, ink, "bold");
       paragraph(bandReading(score.band), 10.5, ink);
       y += 1;
       for (const domain of score.domains) {

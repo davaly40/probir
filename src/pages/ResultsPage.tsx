@@ -7,15 +7,9 @@ import { questionnaires, reactionModule } from "../lib/instruments";
 import { profileSummary } from "../lib/profile";
 import { reactionReading, reactionVariant } from "../lib/reactionCopy";
 import { bandLabel, bandReading, scoreQuestionnaire } from "../lib/scoring";
-import type { Band } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
-
-function tone(band: Band) {
-  if (band === "low") return "text-good";
-  if (band === "high") return "text-note";
-  return "text-ink";
-}
+import { overviewLines, visitSentences } from "../lib/visitCopy";
 
 export function ResultsPage() {
   const [session, setSession] = useState<Session>(() => loadSession());
@@ -51,7 +45,33 @@ export function ResultsPage() {
           stručnjakom konkretan početak.
         </p>
 
-        <section className="sheet mt-6 px-4 py-4">
+        <Overview session={session} />
+        <Visit session={session} />
+
+        <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
+          <button
+            type="button"
+            className={primaryActionClass}
+            disabled={pdfState === "busy"}
+            onClick={() => {
+              setPdfState("busy");
+              import("../lib/reportPdf")
+                .then((module) => module.downloadReport(session))
+                .then(() => setPdfState("idle"))
+                .catch(() => setPdfState("error"));
+            }}
+          >
+            {pdfState === "busy" ? "Spremam PDF" : "Preuzmi PDF"}
+          </button>
+          {pdfState === "error" ? (
+            <p className="text-[14px] text-note">PDF se nije spremio. Pokušajte ponovo.</p>
+          ) : null}
+          <button type="button" className={secondaryActionClass} onClick={() => window.print()}>
+            Ispiši sažetak
+          </button>
+        </div>
+
+        <section className="sheet mt-8 px-4 py-4">
           <h2 className="text-[17px] font-semibold text-ink">O vama</h2>
           <p className="mt-2 text-[15px] leading-[1.45] text-muted">{profileSummary(session.profile)}</p>
           <p className="no-print mt-3">
@@ -99,9 +119,7 @@ export function ResultsPage() {
                   <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
                 ) : score.complete ? (
                   <>
-                    <p className={`mt-2 text-[15px] font-semibold ${tone(score.band)}`}>
-                      {bandLabel(score.band)}
-                    </p>
+                    <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(score.band)}</p>
                     <p className="mt-1 text-[15px] leading-[1.45] text-muted">{bandReading(score.band)}</p>
                     <dl className="mt-4">
                       {score.domains.map((domain) => (
@@ -128,7 +146,14 @@ export function ResultsPage() {
                   </p>
                 )}
                 <p className="no-print mt-3">
-                  <Link className="text-[17px] font-semibold text-accent" to={`/procjena/${questionnaire.slug}`}>
+                  <Link
+                    className="text-[17px] font-semibold text-accent"
+                    to={
+                      score.complete
+                        ? `/procjena/${questionnaire.slug}?pregled=1`
+                        : `/procjena/${questionnaire.slug}`
+                    }
+                  >
                     {score.complete ? "Pregledaj odgovore" : score.answered ? "Nastavi" : "Započni"}
                   </Link>
                 </p>
@@ -177,26 +202,6 @@ export function ResultsPage() {
         </p>
 
         <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
-          <button
-            type="button"
-            className={primaryActionClass}
-            disabled={pdfState === "busy"}
-            onClick={() => {
-              setPdfState("busy");
-              import("../lib/reportPdf")
-                .then((module) => module.downloadReport(session))
-                .then(() => setPdfState("idle"))
-                .catch(() => setPdfState("error"));
-            }}
-          >
-            {pdfState === "busy" ? "Spremam PDF" : "Preuzmi PDF"}
-          </button>
-          {pdfState === "error" ? (
-            <p className="text-[14px] text-note">PDF se nije spremio. Pokušajte ponovo.</p>
-          ) : null}
-          <button type="button" className={secondaryActionClass} onClick={() => window.print()}>
-            Ispiši sažetak
-          </button>
           {confirmClear ? (
             <>
               <button
@@ -225,6 +230,44 @@ export function ResultsPage() {
         <SiteFooter />
       </div>
     </div>
+  );
+}
+
+function Overview({ session }: { session: Session }) {
+  const lines = overviewLines(session);
+  const done = lines.filter((line) => line.done).length;
+  return (
+    <section className="sheet mt-6 px-4 py-4">
+      <h2 className="text-[17px] font-semibold text-ink">Što je gotovo</h2>
+      <p className="mt-1 text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
+        {done}
+        <span className="text-[17px] font-medium text-muted"> od {lines.length} dijelova</span>
+      </p>
+      <ul className="mt-3">
+        {lines.map((line) => (
+          <li key={line.name} className="border-b border-line py-3 last:border-b-0">
+            <p className="text-[13px] text-muted">{line.name}</p>
+            <p className={line.done ? "text-[17px] font-semibold text-ink" : "text-[17px] text-muted"}>{line.status}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Visit({ session }: { session: Session }) {
+  return (
+    <section className="sheet mt-6 px-4 py-4">
+      <h2 className="text-[17px] font-semibold text-ink">Za razgovor sa stručnjakom</h2>
+      <p className="mt-1 text-[15px] leading-[1.45] text-muted">Ove rečenice možete pročitati na pregledu.</p>
+      <ol className="mt-3 flex flex-col gap-3">
+        {visitSentences(session).map((sentence) => (
+          <li key={sentence} className="text-[15px] leading-[1.45] text-ink">
+            {sentence}
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 
