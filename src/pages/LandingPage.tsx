@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { BrainFigure } from "../components/BrainFigure";
 import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
@@ -70,30 +71,67 @@ export function LandingPage() {
       />
       <main id="sadrzaj" className="flex-1">
         <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
-          <section className="pb-8 pt-8 md:pb-12 md:pt-14">
-            <h1 className="max-w-[20rem] text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:max-w-[36rem] sm:text-[44px]">
-              Samoprocjena pažnje i autističnih obilježja
-            </h1>
-            <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-              Tri upitnika i kratki test reakcije. Odgovor se sprema na ovom uređaju,
-              a sažetak možete ispisati za razgovor sa stručnjakom.
-            </p>
-            <Link
-              className={`${primaryActionClass} mt-8 w-full sm:w-auto sm:min-w-56`}
-              to={continueSlug ? `/procjena/${continueSlug}` : "/rezultat"}
-            >
-              {continueSlug
-                ? hasAnyProgress(session)
-                  ? "Nastavi procjenu"
-                  : "Započni procjenu"
-                : "Otvori sažetak"}
-            </Link>
+          <section className="grid items-center gap-1 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-8 md:pb-10 md:pt-12">
+            <div className="order-1 md:order-2">
+              <BrainFigure />
+            </div>
+            <div className="order-2 md:order-1">
+              <h1 className="max-w-[22rem] text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:max-w-none sm:text-[42px]">
+                Pažnja, impulzivnost i obrasci koji se vraćaju
+              </h1>
+              <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.5] text-ink">
+                Ako vam je teško ostati na jednoj stvari, ako vas nemir potjera dalje prije
+                nego završite, ili ako vas društvo, promjena plana i buka brzo iscrpe, ovdje
+                to možete složiti na jedno mjesto.
+              </p>
+              <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-muted">
+                Tri upitnika i kratki test reakcije. Oko 25 minuta ako prođete sve odjednom.
+                Sažetak možete ispisati i ponijeti na razgovor sa stručnjakom. Ime, račun i
+                adresa nisu potrebni.
+              </p>
+              <Link
+                className={`${primaryActionClass} mt-7 w-full sm:w-auto sm:min-w-56`}
+                to={continueSlug ? `/procjena/${continueSlug}` : "/rezultat"}
+              >
+                {continueSlug
+                  ? hasAnyProgress(session)
+                    ? "Nastavi procjenu"
+                    : "Započni procjenu"
+                  : "Otvori sažetak"}
+              </Link>
+            </div>
+          </section>
+
+          <section className="pb-8">
+            <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Kako to ide
+            </h2>
+            <ol className="sheet overflow-hidden">
+              <Step
+                n="1"
+                title="Odgovarate redom"
+                text="Na svako pitanje dodirnete jedan odgovor. Sljedeće dođe samo. Možete stati i vratiti se kasnije."
+              />
+              <Step
+                n="2"
+                title="Kratki test reakcije"
+                text="Kvadrat dodirnete, krug preskočite. Prvo ide vježba, zatim sama proba. Traje oko tri minute."
+              />
+              <Step
+                n="3"
+                title="Sažetak za vas"
+                text="Vidite zbroj po područjima. Možete ga ispisati, ponijeti na razgovor ili obrisati s uređaja."
+              />
+            </ol>
           </section>
 
           <section id="instrumenti" className="scroll-mt-20 pb-6">
             <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
               Instrumenti
             </h2>
+            <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
+              Četiri dijela, svaki za sebe. Ako stanete, unos ostaje na ovom uređaju.
+            </p>
             <ul className="sheet overflow-hidden">
               {rows.map((row) => {
                 const width = row.total === 0 ? 0 : Math.round((row.done / row.total) * 100);
@@ -136,16 +174,16 @@ export function LandingPage() {
               <div className="border-b border-line px-4 py-4">
                 <h3 className="text-[17px] text-ink">Privatnost</h3>
                 <p className="mt-1 text-[15px] leading-[1.45] text-muted">
-                  Odgovori ostaju samo u ovom pregledniku. Ne šalju se na poslužitelj.
-                  Brisanjem u sažetku nestaju s uređaja.
+                  Odgovori se zapisuju samo u pregledniku na ovom telefonu ili računalu.
+                  Ne šalju se nikamo. Ako ih obrišete u sažetku, nestaju s ovog uređaja.
                 </p>
               </div>
               <div className="px-4 py-4">
                 <h3 className="text-[17px] text-ink">Klinička granica</h3>
                 <p className="mt-1 text-[15px] leading-[1.45] text-muted">
-                  Probir je alat za samoprocjenu. Stavke su sastavljene za ovaj alat i
-                  nisu službeni upitnici ASRS, AQ ni RAADS-R. Rezultat ne utvrđuje
-                  dijagnozu.
+                  Ovo je samoprocjena, a ne pregled i ne dijagnoza. Pitanja su sastavljena
+                  za Probir i nisu službeni upitnici ASRS, AQ ni RAADS-R. Sažetak je
+                  podsjetnik za razgovor, ako ga odlučite potražiti.
                 </p>
               </div>
             </div>
@@ -154,6 +192,20 @@ export function LandingPage() {
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+function Step({ n, title, text }: { n: string; title: string; text: string }) {
+  return (
+    <li className="flex gap-3 border-b border-line px-4 py-4 last:border-b-0">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-canvas text-[13px] font-semibold text-accent">
+        {n}
+      </span>
+      <div>
+        <p className="text-[17px] text-ink">{title}</p>
+        <p className="mt-0.5 text-[15px] leading-[1.45] text-muted">{text}</p>
+      </div>
+    </li>
   );
 }
 
