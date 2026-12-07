@@ -231,8 +231,8 @@ export function ReactionPage() {
               Kvadrat dodirnite. Krug preskočite.
             </h1>
             <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-              Prvo ide kratka vježba. Zatim slijedi {reactionModule.trials} pokušaja. Mjeri se
-              brzina i broj pogrešnih dodira.
+              Prvo ide kratka vježba. Zatim slijedi {reactionModule.trials} pokušaja. Na primjer:
+              pojavi se kvadrat, dodirnete. Pojavi se krug, ruka ostane mirna.
             </p>
             <div className="sheet mt-6 flex gap-8 px-5 py-5">
               <figure>

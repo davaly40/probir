@@ -4,7 +4,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
-import { bandLabel, scoreQuestionnaire } from "../lib/scoring";
+import { bandLabel, bandReading, scoreQuestionnaire } from "../lib/scoring";
 import type { Band } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
@@ -18,6 +18,7 @@ function tone(band: Band) {
 export function ResultsPage() {
   const [session, setSession] = useState<Session>(() => loadSession());
   const [confirmClear, setConfirmClear] = useState(false);
+  const [pdfState, setPdfState] = useState<"idle" | "busy" | "error">("idle");
   const [stamped] = useState(() =>
     new Intl.DateTimeFormat("hr-HR", {
       dateStyle: "long",
@@ -44,9 +45,21 @@ export function ResultsPage() {
         <p className="text-[13px] uppercase tracking-[0.04em] text-muted">{stamped}</p>
         <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.035em] text-ink">Sažetak</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-          Viši zbroj znači da su opisani obrasci češći. Brojke služe razgovoru sa
+          Viši zbroj znači da se opisani obrazac javlja češće. Brojke služe razgovoru sa
           stručnjakom i ne postavljaju dijagnozu.
         </p>
+
+        <section className="sheet mt-6 px-4 py-4">
+          <h2 className="text-[17px] font-semibold text-ink">Kako čitati brojke</h2>
+          <p className="mt-2 text-[15px] leading-[1.45] text-muted">
+            Slabo izraženo znači da se obrazac javlja rijetko. Umjereno izraženo znači da
+            se javlja povremeno i vrijedi ga spomenuti. Izraženo znači da se javlja često.
+          </p>
+          <p className="mt-2 text-[15px] leading-[1.45] text-muted">
+            U testu reakcije pogodak je dodir na kvadrat. Dodir na krug znači da se pokret
+            nije zaustavio. Vrijeme je sredina uspjelih dodira, u milisekundama.
+          </p>
+        </section>
 
         <div className="mt-8 flex flex-col gap-3">
           {questionnaires.map((questionnaire) => {
@@ -76,6 +89,7 @@ export function ResultsPage() {
                     <p className={`mt-2 text-[15px] font-semibold ${tone(score.band)}`}>
                       {bandLabel(score.band)}
                     </p>
+                    <p className="mt-1 text-[15px] leading-[1.45] text-muted">{bandReading(score.band)}</p>
                     <dl className="mt-4">
                       {score.domains.map((domain) => (
                         <div key={domain.domain} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 py-1.5">
@@ -146,7 +160,24 @@ export function ResultsPage() {
         </p>
 
         <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
-          <button type="button" className={primaryActionClass} onClick={() => window.print()}>
+          <button
+            type="button"
+            className={primaryActionClass}
+            disabled={pdfState === "busy"}
+            onClick={() => {
+              setPdfState("busy");
+              import("../lib/reportPdf")
+                .then((module) => module.downloadReport(session))
+                .then(() => setPdfState("idle"))
+                .catch(() => setPdfState("error"));
+            }}
+          >
+            {pdfState === "busy" ? "Spremam PDF" : "Preuzmi PDF"}
+          </button>
+          {pdfState === "error" ? (
+            <p className="text-[14px] text-note">PDF se nije spremio. Pokušajte ponovo.</p>
+          ) : null}
+          <button type="button" className={secondaryActionClass} onClick={() => window.print()}>
             Ispiši sažetak
           </button>
           {confirmClear ? (

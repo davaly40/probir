@@ -110,7 +110,7 @@ export function LandingPage() {
               <Step
                 n="1"
                 title="Odgovarate redom"
-                text="Na svako pitanje dodirnete jedan odgovor. Sljedeće dođe samo. Možete stati i vratiti se kasnije."
+                text="Na svako pitanje dodirnete jedan odgovor. Ispod pitanja stoji primjer, da bude jasno što se pita. Možete stati i vratiti se."
               />
               <Step
                 n="2"
@@ -120,7 +120,7 @@ export function LandingPage() {
               <Step
                 n="3"
                 title="Sažetak za vas"
-                text="Vidite zbroj po područjima. Možete ga ispisati, ponijeti na razgovor ili obrisati s uređaja."
+                text="Vidite zbroj po područjima i rečenicu što taj zbroj znači. Možete preuzeti PDF, ispisati ga ili obrisati unos."
               />
             </ol>
           </section>

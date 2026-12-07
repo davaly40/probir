@@ -6,6 +6,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
+import { examples, guides } from "../lib/examples";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
@@ -61,13 +62,17 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
     const firstOpen = questionnaire.items.findIndex((entry) => !stored[entry.id]);
     return firstOpen === -1 ? questionnaire.items.length : firstOpen;
   });
+  const [showIntro, setShowIntro] = useState(() => {
+    const stored = loadSession().answers[questionnaire.slug] ?? {};
+    return Object.keys(stored).length === 0;
+  });
 
   const total = questionnaire.items.length;
   const done = step >= total;
   const item = questionnaire.items[step];
   const selectedKey = item ? answers[item.id] : undefined;
   const selectedIndex = questionnaire.scale.findIndex((option) => option.key === selectedKey);
-  const progress = done ? 100 : Math.round(((step + 1) / total) * 100);
+  const progress = showIntro ? 0 : done ? 100 : Math.round(((step + 1) / total) * 100);
 
   useEffect(() => {
     return () => {
@@ -121,11 +126,15 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
 
   function goPrev() {
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    if (step === 0) {
+      setShowIntro(true);
+      return;
+    }
     setStep((value) => Math.max(0, value - 1));
   }
 
   useEffect(() => {
-    if (done) return;
+    if (done || showIntro) return;
 
     function onKey(event: KeyboardEvent) {
       if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -138,6 +147,10 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
       if (event.key === "ArrowLeft") {
         event.preventDefault();
         if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+        if (step === 0) {
+          setShowIntro(true);
+          return;
+        }
         setStep((value) => Math.max(0, value - 1));
         return;
       }
@@ -197,7 +210,7 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-[15px] font-semibold text-ink">{questionnaire.name}</p>
           <p className="text-[15px] tabular-nums text-muted">
-            {done ? total : step + 1} od {total}
+            {showIntro ? "Uvod" : `${done ? total : step + 1} od ${total}`}
           </p>
         </div>
         <div
@@ -215,7 +228,15 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
           />
         </div>
 
-        {done ? (
+        {showIntro ? (
+          <Intro
+            name={questionnaire.name}
+            minutes={questionnaire.minutes}
+            count={total}
+            guide={guides[questionnaire.slug]}
+            onStart={() => setShowIntro(false)}
+          />
+        ) : done ? (
           <Complete
             headingRef={headingRef}
             name={questionnaire.name}
@@ -237,7 +258,15 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
             >
               {item.text}
             </h1>
-            <p className="mt-3 text-[15px] text-muted">Dodirnite odgovor. Sljedeće pitanje dolazi samo.</p>
+            <p className="mt-3 text-[15px] leading-[1.45] text-muted">
+              Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo.
+            </p>
+            {examples[item.id] ? (
+              <p className="mt-4 rounded-[14px] bg-paper px-4 py-3 text-[15px] leading-[1.45] text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                <span className="font-semibold">Primjer. </span>
+                <span className="text-muted">{examples[item.id]}</span>
+              </p>
+            ) : null}
             <div role="radiogroup" aria-labelledby={headingId} className="mt-6 flex flex-col gap-2">
               {questionnaire.scale.map((option, index) => {
                 const selected = option.key === selectedKey;
@@ -274,15 +303,10 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
         ) : null}
       </main>
 
-      {!done ? (
+      {!done && !showIntro ? (
         <div className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-black/5 bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="mx-auto flex w-full max-w-3xl gap-3">
-            <button
-              type="button"
-              onClick={goPrev}
-              disabled={step === 0}
-              className={secondaryActionClass}
-            >
+            <button type="button" onClick={goPrev} className={secondaryActionClass}>
               Natrag
             </button>
             <button
@@ -296,6 +320,38 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
           </div>
         </div>
       ) : null}
+    </div>
+  );
+}
+
+function Intro({
+  name,
+  minutes,
+  count,
+  guide,
+  onStart,
+}: {
+  name: string;
+  minutes: number;
+  count: number;
+  guide: { lead: string; scale: string } | undefined;
+  onStart: () => void;
+}) {
+  return (
+    <div className="question-in mt-8">
+      <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-accent">Prije pitanja</p>
+      <h1 className="mt-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">{name}</h1>
+      <p className="mt-4 text-[17px] leading-[1.5] text-ink">
+        {guide?.lead} Traje oko {minutes} minuta, {count} pitanja. Ispod svakog pitanja stoji primjer iz
+        svakodnevice.
+      </p>
+      <div className="sheet mt-5 px-4 py-4">
+        <p className="text-[15px] font-semibold text-ink">Kako odgovoriti</p>
+        <p className="mt-1 text-[15px] leading-[1.45] text-muted">{guide?.scale}</p>
+      </div>
+      <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={onStart}>
+        Kreni s pitanjima
+      </button>
     </div>
   );
 }

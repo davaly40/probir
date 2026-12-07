@@ -39,6 +39,14 @@ export function bandLabel(band: Band) {
   return "Izraženo";
 }
 
+export function bandReading(band: Band) {
+  if (band === "low") return "Ovaj obrazac javlja se rijetko.";
+  if (band === "mid") {
+    return "Ovaj obrazac javlja se povremeno. Vrijedi ga spomenuti u razgovoru.";
+  }
+  return "Ovaj obrazac javlja se često. Sažetak je dobar povod za razgovor sa stručnjakom.";
+}
+
 export function scoreQuestionnaire(
   questionnaire: Questionnaire,
   answers: Record<string, string> | undefined,
