@@ -12,7 +12,7 @@ import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 
-const pageTitle = "Besplatni test za ADHD, autizam, anksioznost i depresiju | Probir";
+const pageTitle = "Probir | Potpuno besplatni testovi za ADHD i autizam";
 
 const sectionTitle =
   "pb-4 font-sans text-[22px] font-normal italic leading-[1.25] text-ink md:text-[26px]";
@@ -22,7 +22,7 @@ const sectionBlock = "scroll-mt-20 border-t border-line pt-8 pb-10 md:pt-10 md:p
 const prose = "flex flex-col gap-5 text-[17px] leading-[1.65] text-ink";
 
 const pageDescription =
-  "Besplatni test za ADHD, besplatni test za autizam, tjeskobu, raspoloženje i osobnost. Rješavanje i rezultat su besplatni, bez prijave i bez naknade. Nije dijagnoza.";
+  "Potpuno besplatni testovi za ADHD, autizam, tjeskobu, raspoloženje, san, traumu i osobnost. Rezultat odmah, bez plaćanja i bez prijave. Nije dijagnoza.";
 
 const questions = [
   {
@@ -43,7 +43,7 @@ const questions = [
   },
   {
     q: "Moram li platiti da vidim rezultat?",
-    a: "Ne. Rješavanje testa je besplatno. Rezultat i sažetak dobivate bez plaćanja i bez prijave. Na kraju nema naknade.",
+    a: "Ne. Potpuno je besplatno. Rješavanje i rezultat dobivate bez plaćanja i bez prijave. Na kraju nema naknade.",
   },
 ];
 
@@ -153,7 +153,7 @@ export function LandingPage() {
           "@type": "Offer",
           price: "0",
           priceCurrency: "EUR",
-          description: "Rješavanje testa i dobivanje rezultata su besplatni.",
+          description: "Rješavanje testa i dobivanje rezultata potpuno su besplatni.",
         },
       },
       {
