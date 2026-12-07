@@ -12,10 +12,10 @@ import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 
-const pageTitle = "Probir: besplatna samoprocjena pažnje i autističnih obilježja";
+const pageTitle = "Besplatni test za ADHD i autizam | Probir";
 
 const pageDescription =
-  "Besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja. Test pažnje bez prijave, u pregledniku. PDF je sažetak za liječnika. Nije dijagnoza.";
+  "Besplatni test za ADHD i besplatni test za autizam. Rješavanje je besplatno, a rezultat i sažetak dobivate bez plaćanja i bez prijave. Nije dijagnoza.";
 
 const questions = [
   {
@@ -35,8 +35,8 @@ const questions = [
     a: "Od četvrte godine roditelj ili skrbnik, o djetetu, bez imena. Od desete godine osoba odgovara o sebi. Test reakcije dijete radi samo, otprilike od desete godine.",
   },
   {
-    q: "Jesu li raspoloženje i tjeskoba dio procjene pažnje?",
-    a: "Nisu. To je zasebna skupina, za osobu koja odgovara o sebi, i gleda zadnja dva tjedna. Viši zbroj tu znači teže raspoloženje ili jaču tjeskobu. Nije dijagnoza depresije ni anksioznog poremećaja.",
+    q: "Moram li platiti da vidim rezultat?",
+    a: "Ne. Rješavanje testa je besplatno. Rezultat i sažetak dobivate bez plaćanja i bez prijave. Na kraju nema naknade.",
   },
 ];
 
@@ -117,7 +117,12 @@ export function LandingPage() {
         inLanguage: "hr",
         isAccessibleForFree: true,
         description: pageDescription,
-        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "EUR",
+          description: "Rješavanje testa i dobivanje rezultata su besplatni.",
+        },
       },
       {
         "@type": "FAQPage",
@@ -142,15 +147,17 @@ export function LandingPage() {
       />
       <main id="sadrzaj" className="flex-1">
         <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
-          <section className="grid items-center gap-8 pb-4 pt-8 md:grid-cols-[minmax(0,1fr)_220px] md:gap-10 md:pt-14">
-            <div>
-              <h1 className="max-w-[20rem] text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:max-w-none sm:text-[42px]">
-                Pažnja, impulzivnost i obrasci koji se vraćaju
-              </h1>
+          <section className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-center gap-x-3 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-x-10 md:pt-14">
+            <h1 className="col-start-1 row-start-1 self-center text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[42px]">
+              Besplatni test za ADHD i autizam
+            </h1>
+            <div className="col-start-2 row-start-1 self-center md:row-span-2">
+              <BrainFigure />
+            </div>
+            <div className="col-span-2 col-start-1 row-start-2 md:col-span-1">
               <p className="mt-4 max-w-[34rem] text-[17px] leading-[1.45] text-ink">
-                Tri upitnika i kratki test reakcije. Raspoloženje i tjeskoba idu zasebno, za osobu
-                koja odgovara o sebi. Na kraju je sažetak za razgovor sa stručnjakom. Sažetak nije
-                dijagnoza.
+                Rješavanje je potpuno besplatno. Rezultat i sažetak dobivate bez plaćanja i bez
+                prijave. Sažetak nije dijagnoza.
               </p>
               <Link
                 className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`}
@@ -163,10 +170,9 @@ export function LandingPage() {
                   : "Otvori sažetak"}
               </Link>
               <p className="mt-3 max-w-[34rem] text-[15px] leading-[1.45] text-muted">
-                Besplatno i bez prijave. Ime se ne traži. Možete stati nakon svakog pitanja.
+                Ime se ne traži. Možete stati nakon svakog pitanja.
               </p>
             </div>
-            <BrainFigure />
           </section>
 
           <section id="instrumenti" className="scroll-mt-20 pb-8" aria-labelledby="instrumenti-naslov">

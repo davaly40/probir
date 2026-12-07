@@ -69,7 +69,7 @@ export function SiteFooter() {
             </Link>
           </p>
           <p>Probir priprema sažetak za razgovor sa stručnjakom, koji postavlja dijagnozu.</p>
-          <p>Korištenje je besplatno, a sažetak nema vrijednost kliničkog nalaza.</p>
+          <p>Rješavanje i rezultat su besplatni. Sažetak nema vrijednost kliničkog nalaza.</p>
         </div>
       </div>
     </footer>

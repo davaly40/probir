@@ -25,7 +25,8 @@ export function TermsPage() {
     <Frame title="Uvjeti korištenja">
       <p>
         Probir je besplatan alat u pregledniku za samoprocjenu pažnje, impulzivnosti i autističnih
-        obilježja. Čine ga tri upitnika i kratki test reakcije. Osoba koja odgovara o sebi može
+        obilježja. Rješavanje i dobivanje rezultata su besplatni, bez prijave i bez naknade na kraju.
+        Čine ga tri upitnika i kratki test reakcije. Osoba koja odgovara o sebi može
         zasebno ispuniti i kratke dijelove o raspoloženju i tjeskobi u zadnja dva tjedna. Na kraju dobivate sažetak koji možete
         čitati na zaslonu, preuzeti kao PDF ili ponijeti na razgovor sa stručnjakom.
       </p>

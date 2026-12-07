@@ -15,7 +15,7 @@ export function BrainFigure() {
           dangerouslySetInnerHTML={{ __html: drawing }}
         />
       </div>
-      <figcaption className="mt-2 text-center text-[15px] leading-snug text-muted">
+      <figcaption className="mt-2 hidden text-center text-[15px] leading-snug text-muted md:block">
         Pažnja, nemir, osjetila i društvo.
       </figcaption>
     </figure>
