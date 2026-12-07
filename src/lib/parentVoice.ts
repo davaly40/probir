@@ -53,6 +53,10 @@ const texts: Record<string, string> = {
   t14: "Premještanje djetetovih stvari bez najave uznemiri.",
   t15: "Uski interesi znaju dijete zaokupiti satima.",
   t16: "Neočekivan posjet ili poziv pokvari djetetu dan.",
+  s1: "Noć djeteta je kratka ili se prekine i kad dijete želi spavati.",
+  s2: "Dijete dugo ne zaspe, i kad je dan već gotov.",
+  s3: "Jutro krene kao da odmora nije bilo.",
+  s4: "Kroz dan dijete ostane teško jer noć nije odradila svoje.",
 };
 
 const examples: Record<string, string> = {
@@ -110,6 +114,10 @@ const examples: Record<string, string> = {
   t14: "Ako netko premjesti stvari bez pitanja, dan krene krivo.",
   t15: "Jedna igra ili tema drži satima bez pauze.",
   t16: "Nenajavljen gost ili poziv pokvari ono što je bilo planirano.",
+  s1: "Dijete se budi usred noći i teško se vrati u san.",
+  s2: "Dijete dugo leži budno iako je vrijeme za san.",
+  s3: "Ujutro dijete ustane, a odmor se ne vidi.",
+  s4: "Kroz dan dijete ostane teško i razdražljivo jer noć nije odradila svoje.",
 };
 
 const schoolExamples: Record<string, string> = {

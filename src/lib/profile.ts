@@ -8,6 +8,7 @@ export function currentYear() {
 
 export const youngestAge = 4;
 export const selfReportAge = 10;
+export const traumaAge = 16;
 
 export function isPlausibleYear(value: number, year = currentYear()) {
   return Number.isInteger(value) && value >= year - 100 && value <= year - youngestAge;

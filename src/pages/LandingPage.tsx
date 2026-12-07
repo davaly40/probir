@@ -6,8 +6,8 @@ import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass } from "../lib/classes";
-import { moduleOrder, moodQuestionnaires, questionnaires, reactionModule } from "../lib/instruments";
-import { isParentReport } from "../lib/profile";
+import { moduleOrder, moodQuestionnaires, questionnaires, reactionModule, sideQuestionnaires } from "../lib/instruments";
+import { ageFrom, isParentReport, selfReportAge, traumaAge } from "../lib/profile";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
@@ -91,6 +91,31 @@ export function LandingPage() {
   ];
 
   const parent = isParentReport(session.profile);
+  const age = session.profile ? ageFrom(session.profile) : null;
+  const sideRows = sideQuestionnaires.map((instrument) => {
+    const done = answeredCount(session, instrument.slug);
+    const total = instrument.items.length;
+    const closed =
+      instrument.slug === "trauma"
+        ? age !== null && age < traumaAge
+        : instrument.slug === "stil"
+          ? age !== null && age < selfReportAge
+          : false;
+    return {
+      key: instrument.slug,
+      href: `/procjena/${instrument.slug}`,
+      name: instrument.name,
+      gloss: closed
+        ? instrument.slug === "trauma"
+          ? "Od šesnaeste godine. Osoba odgovara o sebi."
+          : "Od desete godine. Osoba odgovara o sebi."
+        : instrument.gloss,
+      meta: closed ? "kasnije" : `${instrument.minutes} min`,
+      done: closed ? 0 : done,
+      total,
+      action: closed ? "Nije za dob" : done === 0 ? "Započni" : done === total ? "Pregledaj" : "Nastavi",
+    };
+  });
   const moodRows = moodQuestionnaires.map((instrument) => {
     const done = answeredCount(session, instrument.slug);
     const total = instrument.items.length;
@@ -193,6 +218,17 @@ export function LandingPage() {
               Zasebno od pažnje. Za osobu koja odgovara o sebi, zadnja dva tjedna. Nije dijagnoza.
             </p>
             <InstrumentList rows={moodRows} />
+          </section>
+
+          <section id="uz-paznju" className="scroll-mt-20 pb-8" aria-labelledby="uz-paznju-naslov">
+            <h2 id="uz-paznju-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Uz pažnju, iskustvo i stil
+            </h2>
+            <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
+              Zasebno od četiri dijela. San može dignuti zbroj pažnje. Trauma je od šesnaeste godine.
+              Stil opisuje pet crta i nijedan kraj nije bolji.
+            </p>
+            <InstrumentList rows={sideRows} />
           </section>
 
           <section id="granice" className="scroll-mt-20 pb-8" aria-labelledby="granice-naslov">

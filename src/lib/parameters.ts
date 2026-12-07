@@ -2,7 +2,7 @@ import type { Questionnaire } from "./instruments";
 import type { Band, ModuleScore } from "./scoring";
 import { bandFor } from "./scoring";
 
-export type ReadingKind = "paznja" | "obrasci" | "tijek" | "raspolozenje" | "tjeskoba";
+export type ReadingKind = "paznja" | "obrasci" | "tijek" | "raspolozenje" | "tjeskoba" | "san" | "trauma";
 
 export type ParameterView = {
   name: string;
@@ -97,6 +97,26 @@ const selfLines: Record<string, Trio> = {
     mid: "Tijelo je ostajalo osjetno napeto: čeljust, trzaj, dah ili srce.",
     high: "Tijelo je bilo teško napeto i kad opasnosti nema.",
   },
+  "san:Noć": {
+    low: "Noć je u zadnja dva tjedna uglavnom držala.",
+    mid: "Noć je bila osjetno kraća ili isprekidana.",
+    high: "Noć je bila teška: kratka, isprekidana ili teško je zaspati.",
+  },
+  "san:Jutro": {
+    low: "Jutro je uglavnom donijelo odmor.",
+    mid: "Jutro je ostajalo osjetno teško i dan se vukao.",
+    high: "Jutro nije odmorilo. Glava ostane teška kroz dan.",
+  },
+  "trauma:Tijelo": {
+    low: "Tijelo se u zadnjem mjesecu uglavnom nije dizalo na podsjetnik.",
+    mid: "Tijelo je bilo prisutno na oprezu: trzaj, noć ili oprez bez nove opasnosti.",
+    high: "Tijelo je bilo jako prisutno. Podsjetnik uđe i kad je dan miran.",
+  },
+  "trauma:Sadašnjost": {
+    low: "Sadašnjost je u zadnjem mjesecu uglavnom držala.",
+    mid: "Podsjetnik je bio prisutan: izbjegavanje ili osjećaj da se nešto vraća.",
+    high: "Sadašnjost je bila jako teška. Podsjetnik izbaci iz ovog trenutka.",
+  },
 };
 
 const parentLines: Record<string, Trio> = {
@@ -155,14 +175,43 @@ const parentLines: Record<string, Trio> = {
     mid: "Dio rečenica o rutinama vrijedi uglavnom sada ili dok je dijete bilo mlađe.",
     high: "Rečenice o rasporedu i prekidu držale su i prije i sada.",
   },
+  "san:Noć": {
+    low: "Noć djeteta u zadnja dva tjedna uglavnom je držala.",
+    mid: "Noć je bila osjetno kraća ili isprekidana.",
+    high: "Noć je bila teška: kratka, isprekidana ili dijete teško zaspe.",
+  },
+  "san:Jutro": {
+    low: "Jutro je uglavnom donijelo odmor.",
+    mid: "Jutro ostane osjetno teško i dan se vuče.",
+    high: "Jutro nije odmorilo dijete. Glava ostane teška kroz dan.",
+  },
 };
 
 export function readingKind(slug: string): ReadingKind {
-  if (slug === "obrasci" || slug === "tijek" || slug === "raspolozenje" || slug === "tjeskoba") return slug;
+  if (
+    slug === "obrasci" ||
+    slug === "tijek" ||
+    slug === "raspolozenje" ||
+    slug === "tjeskoba" ||
+    slug === "san" ||
+    slug === "trauma"
+  ) {
+    return slug;
+  }
   return "paznja";
 }
 
 export function parameterLabel(kind: ReadingKind, band: Band, parent = false) {
+  if (kind === "san") {
+    if (band === "low") return "Lako";
+    if (band === "mid") return "Isprekidano";
+    return "Teško";
+  }
+  if (kind === "trauma") {
+    if (band === "low") return "Malo prisutno";
+    if (band === "mid") return "Prisutno";
+    return "Jako prisutno";
+  }
   if (kind === "raspolozenje" || kind === "tjeskoba") {
     if (band === "low") return "Blago";
     if (band === "mid") return "Osjetno";
@@ -212,10 +261,30 @@ function summaryFor(kind: ReadingKind, parameters: ParameterView[], parent: bool
       ? "Rečenice uglavnom nisu viđene ni prije ni sada."
       : "Rečenice uglavnom nisu vrijedile ni ranije ni sada.";
   }
+  if (kind === "san") {
+    const who = parent ? "San djeteta" : "San";
+    if (high.length) return `${who} je u zadnja dva tjedna bio težak. To zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.`;
+    if (mid.length) return `${who} je u zadnja dva tjedna bio isprekidan. To zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.`;
+    return parent
+      ? "San djeteta u zadnja dva tjedna uglavnom je držao. Nije dijagnoza poremećaja spavanja."
+      : "San u zadnja dva tjedna uglavnom je držao. Nije dijagnoza poremećaja spavanja.";
+  }
+  if (kind === "trauma") {
+    if (high.length) return `U zadnjem mjesecu jako je prisutno: ${named(high)}. Ovo nije dijagnoza traume.`;
+    if (mid.length) return `U zadnjem mjesecu prisutno je: ${named(mid)}. Ovo nije dijagnoza traume.`;
+    return "U zadnjem mjesecu podsjetnik je malo prisutan. Ovo nije dijagnoza traume.";
+  }
   const caveat = kind === "raspolozenje" ? " Ovo nije dijagnoza depresije." : " Ovo nije dijagnoza anksioznog poremećaja.";
   if (high.length) return `U zadnja dva tjedna teže je bilo ovdje: ${named(high)}.${caveat}`;
   if (mid.length) return `Osjetno je bilo ovdje: ${named(mid)}.${caveat}`;
   return `U zadnja dva tjedna nijedno područje nije bilo teško.${caveat}`;
+}
+
+export function sleepBesideAttention(band: Band, parent = false) {
+  if (band === "low") return "";
+  const who = parent ? "San djeteta" : "San";
+  const how = band === "high" ? "bio težak" : "bio isprekidan";
+  return `${who} je u zadnja dva tjedna ${how}. To zna podići zbroj pažnje.`;
 }
 
 export function moduleReading(questionnaire: Questionnaire, score: ModuleScore, parent = false): ModuleReading {

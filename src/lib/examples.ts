@@ -73,6 +73,36 @@ export const examples: Record<string, string> = {
   z6: "Večer je mirna, a tijelo i dalje drži stražu.",
   z7: "Zvono, poruka ili korak u hodniku dignu vas iz stolice.",
   z8: "U mirnoj sobi dah postane kratak ili srce ubrza, bez vijesti koja bi to objasnila.",
+  s1: "Legnete na vrijeme, a budite se u tri i više ne zaspete.",
+  s2: "Svjetlo je ugašeno, a misli i dalje drže oči otvorene.",
+  s3: "Ustanete nakon noći u krevetu, a glava je teška kao navečer.",
+  s4: "Do podneva kava ne digne dan jer noć nije odradila svoje.",
+  x1: "Mirna kuhinja, a tijelo se i dalje digne kao da nešto dolazi.",
+  x2: "Zaspali ste, a trzaj ili slika probude vas bez buke u stanu.",
+  x3: "Sjedite među ljudima koje znate, a pogled i dalje traži izlaz.",
+  x4: "Ulicu, miris ili razgovor zaobiđete iako je dan običan.",
+  x5: "Netko spomene sličnu stvar, a vi više niste u sobi u kojoj sjedite.",
+  x6: "Znate da je gotovo, a tijelo i dalje reagira kao da traje.",
+  f1: "Novi recept, alat ili tema zadrže vas dulje od onoga što već znate.",
+  f2: "Jelovnik, ruta i posao ostanu isti i kad postoji drugi način.",
+  f3: "Na sastanku prvi pitate što ako se krene drugim putem.",
+  f4: "Nakon jedne nove ideje treba pauza, ne još jedna.",
+  f5: "Poruka, račun ili zadatak zatvorite prije nego što otvorite sljedeće.",
+  f6: "Lista ostane u glavi, a stvar krene kad se nađete pokraj nje.",
+  f7: "Ključevi, rok i stol imaju svoje mjesto i vrate se tamo.",
+  f8: "Počnete, a sredite kasnije, jer red uspori početak.",
+  f9: "Nakon dugog dana društvo vas digne, ne isprazni.",
+  f10: "Nakon večere s ljudima trebate sat tišine da se vratite.",
+  f11: "Tišina u sobi brže postane prazna nego razgovor.",
+  f12: "Posao koji možete zatvoriti sami lakši je od posla među ljudima.",
+  f13: "U sporu prvo spustite glas, pa onda dođete do stvari.",
+  f14: "Rečenica izađe točno, i kad bi mekša prošla bez svađe.",
+  f15: "Tuđi loš dan uspori vaš, iako vas se stvar ne tiče izravno.",
+  f16: "U sporu ostanete hladni da se stvar zatvori, bez duljeg razgovora.",
+  f17: "Vijest pokvari jutro, a do ručka dah je opet ravan.",
+  f18: "Sitna poruka ostane u tijelu i satima nakon odgovora.",
+  f19: "Kritika zaboli, a sljedeći zadatak ipak krene.",
+  f20: "Odgovor je poslan, a prsa i dalje drže onu brigu.",
 };
 
 const schoolExamples: Record<string, string> = {
@@ -132,6 +162,12 @@ export function guideFor(slug: string, profile: Profile) {
         scale: "Uglavnom sada znači da ranije to niste viđali. Dok je bilo mlađe znači da je bilo prije, a danas manje. I prije i sada broji se više jer obrazac traje kroz oba razdoblja. Uglavnom sada i dok je bilo mlađe broje se jednako.",
       };
     }
+    if (slug === "san") {
+      return {
+        lead: "Ovaj dio ispunjavate vi, o djetetu, za zadnja dva tjedna. Pita kako je išao san. Težak san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.",
+        scale: "Nije bilo tako znači da to niste viđali. Skoro stalno znači da je držalo većinu noći ili jutara.",
+      };
+    }
   }
   if (slug === "paznja") {
     const place =
@@ -186,5 +222,17 @@ export const guides: Record<string, { lead: string; scale: string }> = {
   tjeskoba: {
     lead: "Ovaj dio gleda zadnja dva tjedna i samo vas. Pita koliko je tjeskoba bila jaka. Ne pita je li riječ o anksioznom poremećaju i ne ulazi u procjenu pažnje.",
     scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
+  },
+  san: {
+    lead: "Ovaj dio gleda zadnja dva tjedna. Pita kako je išao san, jer težak san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu noći ili jutara. Ako niste sigurni, uzmite bliže.",
+  },
+  trauma: {
+    lead: "Ovaj dio gleda zadnji mjesec i samo vas, od šesnaeste godine. Ne pita što se dogodilo i ne traži priču. Ako vas rečenica ne opisuje, uzmite da nije bilo tako. Nije dijagnoza traume.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala taj mjesec. Skoro stalno znači da je to držalo većinu dana. Ako niste sigurni, uzmite bliže.",
+  },
+  stil: {
+    lead: "Ovaj dio opisuje stil, ne poremećaj. Pet crta, i nijedan kraj nije bolji. Odgovarate o sebi, od desete godine.",
+    scale: "Nije o meni znači da rečenica ne pristaje. Da, to sam ja znači da vas dobro drži. Ako niste sigurni, uzmite bliže.",
   },
 };

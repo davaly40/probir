@@ -176,6 +176,89 @@ export function isMoodSlug(slug: string | undefined) {
   return moodOrder.includes(slug ?? "");
 }
 
+const monthScale: ScaleOption[] = [
+  { key: "0", label: "Nije bilo tako", points: 0 },
+  { key: "1", label: "Bilo je koji dan", points: 1 },
+  { key: "2", label: "Bilo je većinu dana", points: 2 },
+  { key: "3", label: "Bilo je skoro stalno", points: 3 },
+];
+
+const styleScale: ScaleOption[] = [
+  { key: "0", label: "Nije o meni", points: 0 },
+  { key: "1", label: "Dijelom", points: 1 },
+  { key: "2", label: "Uglavnom", points: 2 },
+  { key: "3", label: "Da, to sam ja", points: 3 },
+];
+
+export const sleepQuestionnaire: Questionnaire = {
+  slug: "san",
+  code: "SAN",
+  name: "San",
+  gloss: "Zadnja dva tjedna. Može dignuti zbroj pažnje.",
+  minutes: 2,
+  scale: twoWeekScale,
+  items: [
+    { id: "s1", domain: "Noć", text: "Noć je kratka ili se prekine i kad tijelo želi spavati." },
+    { id: "s2", domain: "Noć", text: "Zaspati traje, i kad je dan već gotov." },
+    { id: "s3", domain: "Jutro", text: "Jutro krene kao da odmora nije bilo." },
+    { id: "s4", domain: "Jutro", text: "Kroz dan glava ostane teška jer noć nije odradila svoje." },
+  ],
+};
+
+export const traumaQuestionnaire: Questionnaire = {
+  slug: "trauma",
+  code: "TRM",
+  name: "Trauma",
+  gloss: "Zadnji mjesec, osoba o sebi od šesnaeste godine.",
+  minutes: 3,
+  scale: monthScale,
+  items: [
+    { id: "x1", domain: "Tijelo", text: "Nešto što me jako pogodilo i dalje mi uđe u tijelo, i kad je dan miran." },
+    { id: "x2", domain: "Tijelo", text: "Noć se prekine slikom ili trzajem, bez novog razloga." },
+    { id: "x3", domain: "Tijelo", text: "Na oprezu sam i kad znam da opasnosti nema." },
+    { id: "x4", domain: "Sadašnjost", text: "Izbjegavam mjesto, miris ili razgovor koji to prizovu." },
+    { id: "x5", domain: "Sadašnjost", text: "Teško ostanem u ovom trenutku kad me nešto podsjeti." },
+    { id: "x6", domain: "Sadašnjost", text: "Osjećaj da se to događa opet dođe iako sam na sigurnom." },
+  ],
+};
+
+export const styleQuestionnaire: Questionnaire = {
+  slug: "stil",
+  code: "STL",
+  name: "Stil",
+  gloss: "Pet crta. Nijedan kraj nije bolji.",
+  minutes: 5,
+  scale: styleScale,
+  items: [
+    { id: "f1", domain: "Otvorenost", text: "Nova tema me povuče prije puta koji već znam." },
+    { id: "f2", domain: "Otvorenost", text: "Držim se poznatog i kad je novo nadohvat.", reverse: true },
+    { id: "f3", domain: "Otvorenost", text: "Volim pitati kako bi se stvar mogla drugačije." },
+    { id: "f4", domain: "Otvorenost", text: "Mašta i nove ideje brzo me umore.", reverse: true },
+    { id: "f5", domain: "Red", text: "Zadatak dovedem do kraja i kad me usput nešto zove." },
+    { id: "f6", domain: "Red", text: "Stvari krenu kad se sjetim, bez liste.", reverse: true },
+    { id: "f7", domain: "Red", text: "Stol, rok i stvari imaju svoje mjesto." },
+    { id: "f8", domain: "Red", text: "Red mi je tijesan. Radije krenem pa sredim.", reverse: true },
+    { id: "f9", domain: "Druženje", text: "Društvo me napuni i kad dan već ima obaveze." },
+    { id: "f10", domain: "Druženje", text: "Nakon društva trebam tišinu da se vratim sebi.", reverse: true },
+    { id: "f11", domain: "Druženje", text: "Razgovor s ljudima mi je lakši od dulje tišine." },
+    { id: "f12", domain: "Druženje", text: "Sam rad mi više odgovara od rada među ljudima.", reverse: true },
+    { id: "f13", domain: "Toplina", text: "Ljudima priđem mekše i kad je stvar sporna." },
+    { id: "f14", domain: "Toplina", text: "Kažem kako jest, i kad bi mekši ton prošao lakše.", reverse: true },
+    { id: "f15", domain: "Toplina", text: "Tuđi neugodni dan me dotakne i usporim." },
+    { id: "f16", domain: "Toplina", text: "U sporu ostanem hladan da stvar bude gotova.", reverse: true },
+    { id: "f17", domain: "Mirnoća", text: "Kad dan krene krivo, tijelo se vrati u mir prije nego što sve riješim." },
+    { id: "f18", domain: "Mirnoća", text: "Mala stvar me drži u uzbuni i kad je već prošla.", reverse: true },
+    { id: "f19", domain: "Mirnoća", text: "Kritika me dotakne, a dah se brzo vrati." },
+    { id: "f20", domain: "Mirnoća", text: "Briga ostane u tijelu i kad je odgovor već dan.", reverse: true },
+  ],
+};
+
+export const sideQuestionnaires = [sleepQuestionnaire, traumaQuestionnaire, styleQuestionnaire];
+
+export function isStyleSlug(slug: string | undefined) {
+  return slug === "stil";
+}
+
 export const reactionModule = {
   slug: "reakcija",
   code: "GNG",
@@ -191,7 +274,11 @@ export const moduleOrder = [
 ];
 
 export function getQuestionnaire(slug: string | undefined): Questionnaire | undefined {
-  return questionnaires.find((item) => item.slug === slug) ?? moodQuestionnaires.find((item) => item.slug === slug);
+  return (
+    questionnaires.find((item) => item.slug === slug) ??
+    moodQuestionnaires.find((item) => item.slug === slug) ??
+    sideQuestionnaires.find((item) => item.slug === slug)
+  );
 }
 
 export function moduleMeasure(slug: string, parent = false) {
@@ -215,6 +302,17 @@ export function moduleMeasure(slug: string, parent = false) {
   }
   if (slug === "tjeskoba") {
     return "Mjeri koliko je tjeskoba bila jaka u zadnja dva tjedna. Viši zbroj znači jaču tjeskobu. Nije dijagnoza anksioznog poremećaja.";
+  }
+  if (slug === "san") {
+    return parent
+      ? "Gleda san djeteta u zadnja dva tjedna. Teži san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja."
+      : "Gleda san u zadnja dva tjedna. Teži san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja.";
+  }
+  if (slug === "trauma") {
+    return "Gleda zadnji mjesec, bez priče o događaju. Viši zbroj znači da je podsjetnik prisutniji. Nije dijagnoza traume.";
+  }
+  if (slug === "stil") {
+    return "Opisuje stil u pet crta. Nijedan kraj nije bolji i ovo nije poremećaj.";
   }
   return "Mjeri brzinu dodira i može li se odgovor zaustaviti. Nije zbroj kao u upitniku.";
 }

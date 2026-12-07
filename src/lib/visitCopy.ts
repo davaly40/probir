@@ -1,6 +1,6 @@
-import { moodQuestionnaires, questionnaires } from "./instruments";
+import { moodQuestionnaires, questionnaires, sleepQuestionnaire, styleQuestionnaire, traumaQuestionnaire } from "./instruments";
 import { parameterLabel, readingKind } from "./parameters";
-import { isParentReport } from "./profile";
+import { ageFrom, isParentReport, selfReportAge, traumaAge } from "./profile";
 import { scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 
@@ -62,6 +62,37 @@ export function overviewLines(session: Session): OverviewLine[] {
         done: false,
         inCount: false,
       });
+    } else {
+      lines.push({
+        name: questionnaire.name,
+        status: `Djelomično, ${score.answered} od ${score.total}`,
+        done: false,
+        inCount: false,
+      });
+    }
+  }
+  const age = session.profile ? ageFrom(session.profile) : null;
+  for (const questionnaire of [sleepQuestionnaire, traumaQuestionnaire, styleQuestionnaire]) {
+    const tooYoung =
+      questionnaire.slug === "trauma"
+        ? age !== null && age < traumaAge
+        : questionnaire.slug === "stil"
+          ? age !== null && age < selfReportAge
+          : false;
+    if (tooYoung) {
+      lines.push({ name: questionnaire.name, status: "Nije za ovu dob", done: false, inCount: false });
+      continue;
+    }
+    const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
+    if (score.complete) {
+      lines.push({
+        name: questionnaire.name,
+        status: questionnaire.slug === "stil" ? "Opisano" : parameterLabel(readingKind(questionnaire.slug), score.band, parent),
+        done: true,
+        inCount: false,
+      });
+    } else if (score.answered === 0) {
+      lines.push({ name: questionnaire.name, status: "Nije započeto", done: false, inCount: false });
     } else {
       lines.push({
         name: questionnaire.name,

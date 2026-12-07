@@ -3,17 +3,18 @@ import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass, secondaryActionClass } from "../lib/classes";
-import { isMoodSlug, moduleMeasure, moodQuestionnaires, questionnaires, reactionModule } from "../lib/instruments";
-import { profileSummary } from "../lib/profile";
+import { closedCopy } from "../lib/access";
+import { moduleMeasure, moodQuestionnaires, questionnaires, reactionModule, sleepQuestionnaire, styleQuestionnaire, traumaQuestionnaire } from "../lib/instruments";
+import { isParentReport, profileSummary } from "../lib/profile";
 import { reactionNotes } from "../lib/reactionCopy";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { ScoreGuide } from "../components/ScoreGuide";
-import { moduleReading } from "../lib/parameters";
+import { moduleReading, sleepBesideAttention } from "../lib/parameters";
 import type { ModuleReading } from "../lib/parameters";
+import { styleLines } from "../lib/style";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
-import { isParentReport } from "../lib/profile";
 import { countedLines, overviewLines, visitSentences } from "../lib/visitCopy";
 
 export function ResultsPage() {
@@ -100,11 +101,21 @@ export function ResultsPage() {
         </section>
 
         <div className="mt-8 flex flex-col gap-3">
-          {[...questionnaires, ...moodQuestionnaires].map((questionnaire) => {
+          {[
+            questionnaires[0],
+            sleepQuestionnaire,
+            ...questionnaires.slice(1),
+            ...moodQuestionnaires,
+            traumaQuestionnaire,
+          ].map((questionnaire) => {
             const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
             const parent = isParentReport(session.profile);
-            const blocked = parent && isMoodSlug(questionnaire.slug);
-            const reading = score.complete && !blocked ? moduleReading(questionnaire, score, parent) : null;
+            const closed = session.profile ? closedCopy(questionnaire.slug, session.profile) : "";
+            const reading = score.complete && !closed ? moduleReading(questionnaire, score, parent) : null;
+            const sleepLine =
+              questionnaire.slug === "paznja" && scoreQuestionnaire(sleepQuestionnaire, session.answers.san).complete
+                ? sleepBesideAttention(scoreQuestionnaire(sleepQuestionnaire, session.answers.san).band, parent)
+                : "";
             return (
               <section key={questionnaire.slug} className="sheet px-4 py-4">
                 <p className="text-[13px] text-muted">{questionnaire.code}</p>
@@ -126,14 +137,12 @@ export function ResultsPage() {
                 <p className="mt-3 text-[15px] leading-[1.45] text-muted">
                   {moduleMeasure(questionnaire.slug, parent)}
                 </p>
-                {blocked ? (
-                  <p className="mt-3 text-[15px] leading-[1.45] text-muted">
-                    Nije za ovu dob. Osoba ovo ispunjava o sebi od desete godine.
-                  </p>
+                {closed ? (
+                  <p className="mt-3 text-[15px] leading-[1.45] text-muted">{closed}</p>
                 ) : score.answered === 0 ? (
                   <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
                 ) : reading ? (
-                  <ModuleParameters reading={reading} />
+                  <ModuleParameters reading={reading} note={sleepLine} />
                 ) : (
                   <p className="mt-3 text-[15px] text-muted">
                     Djelomičan unos, {score.answered} od {score.total}
@@ -143,17 +152,19 @@ export function ResultsPage() {
                   <Link
                     className="text-[17px] font-semibold text-accent"
                     to={
-                      !blocked && score.complete
+                      !closed && score.complete
                         ? `/procjena/${questionnaire.slug}?pregled=1`
                         : `/procjena/${questionnaire.slug}`
                     }
                   >
-                    {blocked ? "Zašto nije u ovoj dobi" : score.complete ? "Pregledaj odgovore" : score.answered ? "Nastavi" : "Započni"}
+                    {closed ? "Zašto nije u ovoj dobi" : score.complete ? "Pregledaj odgovore" : score.answered ? "Nastavi" : "Započni"}
                   </Link>
                 </p>
               </section>
             );
           })}
+
+          <StyleCard session={session} />
 
           <section className="sheet px-4 py-4">
             <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
@@ -264,34 +275,67 @@ function Overview({ session }: { session: Session }) {
   );
 }
 
-function ModuleParameters({ reading }: { reading: ModuleReading }) {
+function ModuleParameters({ reading, note }: { reading: ModuleReading; note?: string }) {
   return (
     <>
       <p className="mt-3 text-[15px] leading-[1.45] text-ink">{reading.summary}</p>
-      <div className="mt-4">
-        <p className="text-[13px] uppercase tracking-[0.04em] text-muted">Područja ovog dijela</p>
-        <dl className="mt-1">
-          {reading.parameters.map((parameter) => (
-            <div key={parameter.name} className="border-b border-line py-3 last:border-b-0">
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-[17px] font-semibold text-ink">{parameter.name}</dt>
-                <dd className="shrink-0 whitespace-nowrap text-[15px] tabular-nums text-muted">
-                  {parameter.points} od {parameter.max}
-                </dd>
-              </div>
-              <p className="mt-0.5 text-[15px] font-semibold text-accent">{parameter.label}</p>
-              <p className="mt-1 text-[15px] leading-[1.45] text-ink">{parameter.sentence}</p>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true">
-                <div
-                  className="h-full rounded-full bg-accent"
-                  style={{ width: `${Math.round(parameter.ratio * 100)}%` }}
-                />
-              </div>
+      {note ? <p className="mt-2 text-[15px] leading-[1.45] text-ink">{note}</p> : null}
+      <dl className="mt-3">
+        {reading.parameters.map((parameter) => (
+          <div key={parameter.name} className="border-b border-line py-2.5 last:border-b-0">
+            <div className="flex items-baseline justify-between gap-3">
+              <dt className="min-w-0 text-[15px] text-ink">
+                <span className="font-semibold">{parameter.name}</span>
+                <span className="mt-0.5 block font-semibold text-accent">{parameter.label}</span>
+              </dt>
+              <dd className="shrink-0 whitespace-nowrap text-[15px] tabular-nums text-muted">
+                {parameter.points} od {parameter.max}
+              </dd>
             </div>
-          ))}
-        </dl>
-      </div>
+            {parameter.ratio >= 0.6 ? (
+              <p className="mt-1 text-[15px] leading-[1.45] text-ink">{parameter.sentence}</p>
+            ) : null}
+          </div>
+        ))}
+      </dl>
     </>
+  );
+}
+
+function StyleCard({ session }: { session: Session }) {
+  const closed = session.profile ? closedCopy(styleQuestionnaire.slug, session.profile) : "";
+  const lines = closed ? null : styleLines(styleQuestionnaire, session);
+  const answered = Object.keys(session.answers.stil ?? {}).length;
+  return (
+    <section className="sheet px-4 py-4">
+      <p className="text-[13px] text-muted">{styleQuestionnaire.code}</p>
+      <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-ink">{styleQuestionnaire.name}</h2>
+      <p className="mt-3 text-[15px] leading-[1.45] text-muted">{moduleMeasure(styleQuestionnaire.slug)}</p>
+      {closed ? (
+        <p className="mt-3 text-[15px] leading-[1.45] text-muted">{closed}</p>
+      ) : lines ? (
+        <>
+          <dl className="mt-3">
+            {lines.map((line) => (
+              <div key={line.name} className="border-b border-line py-2.5 last:border-b-0">
+                <dt className="text-[15px] font-semibold text-ink">{line.name}</dt>
+                <dd className="mt-0.5 text-[15px] font-semibold text-accent">{line.word}</dd>
+                <dd className="mt-1 text-[15px] leading-[1.45] text-ink">{line.sentence}</dd>
+              </div>
+            ))}
+          </dl>
+        </>
+      ) : (
+        <p className="mt-3 text-[15px] text-muted">
+          {answered === 0 ? "Modul još nije započet." : `Djelomičan unos, ${answered} od ${styleQuestionnaire.items.length}`}
+        </p>
+      )}
+      <p className="no-print mt-3">
+        <Link className="text-[17px] font-semibold text-accent" to="/procjena/stil">
+          {closed ? "Zašto nije u ovoj dobi" : lines ? "Pregledaj odgovore" : answered ? "Nastavi" : "Započni"}
+        </Link>
+      </p>
+    </section>
   );
 }
 

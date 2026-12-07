@@ -4,6 +4,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { Check } from "../components/Icons";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
+import { closedCopy } from "../lib/access";
 import { getQuestionnaire, isMoodSlug, moduleOrder, moodOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { exampleFor, guideFor } from "../lib/examples";
@@ -11,6 +12,7 @@ import { parentLifetimeLabel, parentText } from "../lib/parentVoice";
 import { isParentReport } from "../lib/profile";
 import type { Profile } from "../lib/session";
 import { PlainAndPro } from "../components/PlainAndPro";
+import { parameterLabel } from "../lib/parameters";
 import { optionFor, affectBandLabel, affectProReading, affectReading, bandFor, bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
@@ -50,7 +52,8 @@ export function AssessmentPage() {
     );
   }
 
-  if (isMoodSlug(questionnaire.slug) && isParentReport(profile)) {
+  const closed = closedCopy(questionnaire.slug, profile);
+  if (closed) {
     return (
       <div className="flex min-h-screen flex-col">
         <SiteHeader
@@ -63,11 +66,7 @@ export function AssessmentPage() {
           <h1 className="max-w-[24rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink">
             {questionnaire.name} nije za ovu dob
           </h1>
-          <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-ink">
-            Upitnike o djetetu mlađem od deset godina ispunjava roditelj ili skrbnik, i to dijelove
-            o pažnji i obrascima. Raspoloženje i tjeskobu osoba ispunjava o sebi, od desete godine.
-            Isti opisi ne pristaju malom djetetu.
-          </p>
+          <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-ink">{closed}</p>
           <Link className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} to="/rezultat">
             Otvori sažetak
           </Link>
@@ -272,8 +271,8 @@ function QuestionnaireRun({
   const score = scoreQuestionnaire(questionnaire, answers);
   const parent = isParentReport(profile);
   const moodIndex = moodOrder.indexOf(questionnaire.slug);
-  const following =
-    moodIndex >= 0 ? moodOrder[moodIndex + 1] : moduleOrder[moduleOrder.indexOf(questionnaire.slug) + 1];
+  const coreIndex = moduleOrder.indexOf(questionnaire.slug);
+  const following = moodIndex >= 0 ? moodOrder[moodIndex + 1] : coreIndex >= 0 ? moduleOrder[coreIndex + 1] : undefined;
   const nextSlug = following === "reakcija" && parent ? undefined : following;
 
   return (
@@ -356,8 +355,14 @@ function QuestionnaireRun({
                 ? parent
                   ? "Odgovarate o djetetu. Odaberite razdoblje, ne koliko često se to događa."
                   : "Odaberite razdoblje u kojem je rečenica točna. Ne pita se koliko često."
-                : isMoodSlug(questionnaire.slug)
+                : questionnaire.slug === "san"
                   ? "Zadnja dva tjedna. Odaberite koliko je rečenica držala."
+                  : questionnaire.slug === "trauma"
+                    ? "Zadnji mjesec. Ako vas rečenica ne opisuje, uzmite da nije bilo tako."
+                    : questionnaire.slug === "stil"
+                      ? "Odaberite koliko rečenica opisuje vas. Nijedan kraj nije bolji."
+                      : isMoodSlug(questionnaire.slug)
+                        ? "Zadnja dva tjedna. Odaberite koliko je rečenica držala."
                   : parent
                     ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
                     : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
@@ -530,6 +535,7 @@ function Complete({
 }) {
   const band = bandFor(max === 0 ? 0 : points / max);
   const affect = isMoodSlug(slug);
+  const style = slug === "stil";
   return (
     <div className="question-in mt-8">
       <h1
@@ -541,15 +547,36 @@ function Complete({
       </h1>
       <div className="sheet mt-6 px-5 py-6">
         <p className="text-[15px] text-muted">{name}</p>
-        <p className="mt-1 text-[40px] font-semibold tabular-nums tracking-[-0.04em] text-ink">
-          {points}
-          <span className="text-[20px] font-medium text-muted"> / {max}</span>
-        </p>
-        <p className="mt-2 text-[15px] font-semibold text-ink">{affect ? affectBandLabel(band) : bandLabel(band)}</p>
-        <PlainAndPro
-          lay={affect ? affectReading(slug, points, max, band) : layReading(points, max, band, parent)}
-          pro={affect ? affectProReading(points, max) : proReading(points, max, parent)}
-        />
+        {style ? (
+          <p className="mt-3 text-[17px] leading-[1.45] text-ink">
+            Pet crta je opisano. Nijedan kraj nije bolji. Sažetak slaže svaku crtu u rečenicu.
+          </p>
+        ) : slug === "san" || slug === "trauma" ? (
+          <>
+            <p className="mt-1 text-[40px] font-semibold tabular-nums tracking-[-0.04em] text-ink">
+              {points}
+              <span className="text-[20px] font-medium text-muted"> / {max}</span>
+            </p>
+            <p className="mt-2 text-[15px] font-semibold text-accent">{parameterLabel(slug, band, parent)}</p>
+            <p className="mt-3 text-[15px] leading-[1.45] text-ink">
+              {slug === "san"
+                ? "Ovo gleda zadnja dva tjedna. Teži san zna podići zbroj pažnje. Nije dijagnoza poremećaja spavanja."
+                : "Ovo gleda zadnji mjesec, bez priče o događaju. Nije dijagnoza traume."}
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="mt-1 text-[40px] font-semibold tabular-nums tracking-[-0.04em] text-ink">
+              {points}
+              <span className="text-[20px] font-medium text-muted"> / {max}</span>
+            </p>
+            <p className="mt-2 text-[15px] font-semibold text-ink">{affect ? affectBandLabel(band) : bandLabel(band)}</p>
+            <PlainAndPro
+              lay={affect ? affectReading(slug, points, max, band) : layReading(points, max, band, parent)}
+              pro={affect ? affectProReading(points, max) : proReading(points, max, parent)}
+            />
+          </>
+        )}
       </div>
       <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
         <Link className={primaryActionClass} to="/rezultat">

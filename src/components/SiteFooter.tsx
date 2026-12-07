@@ -11,6 +11,9 @@ const columns = [
       { label: "Go/No-Go", to: "/procjena/reakcija" },
       { label: "Raspoloženje", to: "/procjena/raspolozenje" },
       { label: "Tjeskoba", to: "/procjena/tjeskoba" },
+      { label: "San", to: "/procjena/san" },
+      { label: "Trauma", to: "/procjena/trauma" },
+      { label: "Stil", to: "/procjena/stil" },
     ],
   },
   {

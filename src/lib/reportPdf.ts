@@ -1,8 +1,9 @@
 import { jsPDF } from "jspdf";
-import { moduleMeasure, moodQuestionnaires, questionnaires, reactionModule } from "./instruments";
+import { moduleMeasure, moodQuestionnaires, questionnaires, reactionModule, sleepQuestionnaire, styleQuestionnaire, traumaQuestionnaire } from "./instruments";
 import type { Questionnaire } from "./instruments";
-import { moduleReading } from "./parameters";
-import { isParentReport, profileSummary } from "./profile";
+import { moduleReading, sleepBesideAttention } from "./parameters";
+import { ageFrom, isParentReport, profileSummary, selfReportAge, traumaAge } from "./profile";
+import { styleLines } from "./style";
 import { reactionNotes } from "./reactionCopy";
 import { scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
@@ -174,21 +175,21 @@ export async function downloadReport(session: Session) {
         doc.setFontSize(10);
         doc.setTextColor(...muted);
         doc.text(`${parameter.points} od ${parameter.max}`, margin, y);
-        y += 4;
-        const barW = width;
-        const ratio = parameter.ratio;
-        doc.setFillColor(...line);
-        doc.roundedRect(margin, y, barW, 1.6, 0.8, 0.8, "F");
-        doc.setFillColor(...accent);
-        if (ratio > 0) doc.roundedRect(margin, y, Math.max(1.6, barW * ratio), 1.6, 0.8, 0.8, "F");
         y += 5;
-        paragraph(parameter.sentence, 10.5, ink);
+        if (parameter.ratio >= 0.6) paragraph(parameter.sentence, 10.5, ink);
       }
     }
     y += 2;
   }
 
-  for (const questionnaire of questionnaires) writeModule(questionnaire, parent);
+  writeModule(questionnaires[0], parent);
+  const sleepScore = scoreQuestionnaire(sleepQuestionnaire, session.answers.san);
+  if (sleepScore.complete) {
+    const note = sleepBesideAttention(sleepScore.band, parent);
+    if (note) paragraph(note, 10.5, ink);
+  }
+  writeModule(sleepQuestionnaire, parent);
+  for (const questionnaire of questionnaires.slice(1)) writeModule(questionnaire, parent);
 
   if (parent) {
     need(24);
@@ -200,6 +201,43 @@ export async function downloadReport(session: Session) {
     );
   } else {
     for (const questionnaire of moodQuestionnaires) writeModule(questionnaire, false);
+  }
+
+  const age = session.profile ? ageFrom(session.profile) : selfReportAge;
+  if (age < traumaAge) {
+    need(24);
+    paragraph("Trauma", 13, ink, "bold");
+    paragraph(
+      "Nije predviđena za ovu dob. Osoba je ispunjava o sebi od šesnaeste godine, bez priče o događaju.",
+      10.5,
+      muted,
+    );
+  } else {
+    writeModule(traumaQuestionnaire, false);
+  }
+
+  need(24);
+  paragraph(styleQuestionnaire.name, 13, ink, "bold");
+  paragraph(moduleMeasure(styleQuestionnaire.slug), 10.5, muted);
+  if (age < selfReportAge) {
+    paragraph("Nije predviđen za ovu dob. Osoba ga ispunjava o sebi od desete godine. Nijedan kraj nije bolji.", 10.5, muted);
+  } else {
+    const lines = styleLines(styleQuestionnaire, session);
+    if (!lines) {
+      paragraph("Modul nije dovršen.", 10.5, muted);
+    } else {
+      for (const trait of lines) {
+        need(12);
+        doc.setFont("Inter", "bold");
+        doc.setFontSize(11);
+        doc.setTextColor(...ink);
+        doc.text(trait.name, margin, y);
+        doc.setTextColor(...accent);
+        doc.text(trait.word, margin + width, y, { align: "right" });
+        y += 5;
+        paragraph(trait.sentence, 10.5, ink);
+      }
+    }
   }
 
   need(36);
@@ -245,6 +283,9 @@ export async function downloadReport(session: Session) {
   paragraph("Trenutni obrasci. Slabo opisuje, dijelom opisuje ili jako opisuje. Govori koliko rečenica pristaje.", 10.5, ink);
   paragraph("Obrasci kroz život. Uglavnom nije vrijedilo, u jednom razdoblju, ili i ranije i sada.", 10.5, ink);
   paragraph("Raspoloženje i tjeskoba. Blago, osjetno ili teško. Govori o zadnja dva tjedna. Nije dijagnoza.", 10.5, ink);
+  paragraph("San. Lako, isprekidano ili teško. Teži san zna podići zbroj pažnje.", 10.5, ink);
+  paragraph("Trauma. Malo prisutno, prisutno ili jako prisutno. Zadnji mjesec, od šesnaeste godine. Nije dijagnoza.", 10.5, ink);
+  paragraph("Stil. Pet crta s vlastitom riječi. Nijedan kraj nije bolji i nije poremećaj.", 10.5, ink);
   paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
   paragraph("Ovi pojasevi su način na koji Probir prevodi broj u rečenicu. Nisu norme iz priručnika niti granica za dijagnozu.", 10.5, muted);
   y += 2;
