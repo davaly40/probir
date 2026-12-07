@@ -19,3 +19,9 @@ Aplikacija sluša na [http://localhost:4731](http://localhost:4731).
 npm run lint
 npm run build
 ```
+
+## Proba na telefonu
+
+Repozitorij je javan: [github.com/davaly40/probir](https://github.com/davaly40/probir).
+
+Na telefonu otvori [Render deploy](https://render.com/deploy?repo=https://github.com/davaly40/probir), potvrdi statički site i pričekaj adresu. Ta se adresa otvara u pregledniku mobitela. `render.yaml` gradi `dist` i preusmjerava nepoznate putanje na `index.html`, pa rute poput `/procjena/asrs` rade i kad se stranica osvježi.
