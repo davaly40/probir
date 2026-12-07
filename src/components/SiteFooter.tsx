@@ -32,7 +32,7 @@ const columns = [
 export function SiteFooter() {
   return (
     <footer className="no-print mt-8 border-t border-black/[0.06] bg-paper">
-      <div className="mx-auto w-full max-w-3xl px-5 py-10 md:px-8 md:py-12">
+      <div className="mx-auto w-full max-w-6xl px-5 py-10 md:px-8 md:py-12">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-[16rem]">
             <LogoLockup className="h-9" alt="Probir" />

@@ -37,7 +37,7 @@ export function ResultsPage() {
       <div className="no-print">
         <SiteHeader links={[{ label: "Početna", to: "/" }]} />
       </div>
-      <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
+      <main id="sadrzaj" className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 md:px-8">
         <p className="text-[13px] uppercase tracking-[0.04em] text-muted">{stamped}</p>
         <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.035em] text-ink">Sažetak</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
@@ -46,8 +46,10 @@ export function ResultsPage() {
           stručnjakom konkretan početak.
         </p>
 
-        <Overview session={session} />
-        <Visit session={session} />
+        <div className="mt-8 grid grid-cols-1 items-stretch gap-3 lg:grid-cols-2 print:grid-cols-1">
+          <Overview session={session} />
+          <Visit session={session} />
+        </div>
 
         <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
           <button
@@ -83,9 +85,9 @@ export function ResultsPage() {
           </button>
         </div>
 
-        <StoodOut session={session} />
-
-        <section className="sheet mt-8 px-4 py-4">
+        <div className="mt-6 grid grid-cols-1 items-stretch gap-3 lg:grid-cols-2 print:grid-cols-1">
+          <StoodOut session={session} />
+          <section className="sheet h-full px-4 py-4">
           <h2 className="text-[17px] font-semibold text-ink">O vama</h2>
           <p className="mt-2 text-[15px] leading-[1.45] text-muted">{profileSummary(session.profile)}</p>
           <p className="no-print mt-3">
@@ -94,8 +96,9 @@ export function ResultsPage() {
             </Link>
           </p>
         </section>
+        </div>
 
-        <div className="mt-8 flex flex-col gap-3">
+        <div className="mt-8 grid grid-cols-1 items-start gap-3 lg:grid-cols-2 print:grid-cols-1">
           {[
             questionnaires[0],
             sleepQuestionnaire,
@@ -257,7 +260,7 @@ export function ResultsPage() {
 
 function StoodOut({ session }: { session: Session }) {
   return (
-    <section className="sheet mt-6 px-4 py-4">
+    <section className="sheet h-full px-4 py-4">
       <h2 className="text-[17px] font-semibold text-ink">Što se izdvojilo</h2>
       <ul className="mt-3 flex flex-col gap-3">
         {stoodOutLines(session).map((line) => (
@@ -275,7 +278,7 @@ function Overview({ session }: { session: Session }) {
   const counted = countedLines(lines);
   const done = counted.filter((line) => line.done).length;
   return (
-    <section className="sheet mt-6 px-4 py-4">
+    <section className="sheet h-full px-4 py-4">
       <h2 className="text-[17px] font-semibold text-ink">Što je gotovo</h2>
       <p className="mt-1 text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
         {done}
@@ -373,7 +376,7 @@ function OverviewList({ lines }: { lines: ReturnType<typeof overviewLines> }) {
 
 function Visit({ session }: { session: Session }) {
   return (
-    <section className="sheet mt-6 px-4 py-4">
+    <section className="sheet h-full px-4 py-4">
       <h2 className="text-[17px] font-semibold text-ink">Za razgovor sa stručnjakom</h2>
       <p className="mt-1 text-[15px] leading-[1.45] text-muted">Ove rečenice možete pročitati na pregledu.</p>
       <ol className="mt-3 flex flex-col gap-3">

@@ -51,7 +51,7 @@ export function SiteHeader({ links }: { links: HeaderLink[] }) {
       <a className="skip-link" href="#sadrzaj">
         Preskoči na sadržaj
       </a>
-      <div className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between gap-4 px-5 md:px-8">
+      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
         <Link to="/" aria-label="Probir, početna" className="shrink-0">
           <LogoLockup />
         </Link>

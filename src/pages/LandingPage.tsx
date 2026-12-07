@@ -172,7 +172,7 @@ export function LandingPage() {
         ]}
       />
       <main id="sadrzaj" className="flex-1">
-        <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
+        <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
           <section className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-center gap-x-3 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-x-10 md:pt-14">
             <h1 className="col-start-1 row-start-1 self-center text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[42px]">
               Besplatni testovi za pažnju, autizam i raspoloženje
