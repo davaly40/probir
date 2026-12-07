@@ -1,5 +1,6 @@
-import { ageFrom } from "./profile";
-import type { Profile, Stage } from "./session";
+import { parentExample } from "./parentVoice";
+import { ageFrom, isParentReport } from "./profile";
+import type { Profile } from "./session";
 
 export const examples: Record<string, string> = {
   p1: "Izvještaj ostane otvoren, a vi ste već na drugom prozoru.",
@@ -84,9 +85,10 @@ const dailyExamples: Record<string, string> = {
   o15: "Netko vas prekine usred onoga što radite i ostatak dana više ne sjedne na mjesto.",
 };
 
-export function exampleFor(id: string, stage: Stage) {
-  if (stage === "skola") return schoolExamples[id] ?? examples[id] ?? "";
-  if (stage === "svakodnevica") return dailyExamples[id] ?? examples[id] ?? "";
+export function exampleFor(id: string, profile: Profile) {
+  if (isParentReport(profile)) return parentExample(id, profile.stage === "skola");
+  if (profile.stage === "skola") return schoolExamples[id] ?? examples[id] ?? "";
+  if (profile.stage === "svakodnevica") return dailyExamples[id] ?? examples[id] ?? "";
   return examples[id] ?? "";
 }
 
@@ -94,6 +96,27 @@ export function guideFor(slug: string, profile: Profile) {
   const age = ageFrom(profile);
   const base = guides[slug];
   if (!base) return { lead: "", scale: "" };
+  if (isParentReport(profile)) {
+    if (slug === "paznja") {
+      const place = profile.stage === "skola" ? "u vrtiću ili školi i kod kuće" : "kod kuće i u danu";
+      return {
+        lead: `Ovaj dio ispunjavate vi, o djetetu, za otprilike zadnjih šest mjeseci, ${place}. Ne odgovarate o sebi. Pita koliko su česti problemi s pažnjom, nemirom tijela i naglim odgovorima koje vidite.`,
+        scale: "Nikada znači da se to gotovo ne događa. Vrlo često znači da ulazi u većinu dana. Ako niste sigurni, uzmite ono što je bliže onome što vidite.",
+      };
+    }
+    if (slug === "obrasci") {
+      return {
+        lead: "Ovaj dio pita kako djetetu sada idu društvo, razgovor, rutine i osjetila. Slažete se s rečenicom o djetetu, ne o sebi. Neke rečenice opisuju što djetetu ide lako.",
+        scale: "Potpuno se slažem znači da rečenica dobro opisuje dijete. Potpuno se ne slažem znači da nije o djetetu.",
+      };
+    }
+    if (slug === "tijek") {
+      return {
+        lead: "Ovaj dio pita što ste kod djeteta vidjeli otkad dijete poznajete. Dok je bilo mlađe znači da je tako bilo ranije, a sada manje. Oduvijek znači otkad pamite.",
+        scale: "Oduvijek znači i prije i sada. Uglavnom sada znači da ranije to nije bilo tako. Dok je bilo mlađe znači da je to bilo prije, a danas više nije.",
+      };
+    }
+  }
   if (slug === "paznja") {
     const place =
       profile.stage === "skola"

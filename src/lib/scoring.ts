@@ -67,20 +67,22 @@ export function bandBounds(max: number) {
   };
 }
 
-export function layReading(points: number, max: number, band: Band) {
+export function layReading(points: number, max: number, band: Band, parent = false) {
   const bounds = bandBounds(max);
+  const seen = parent ? "U onome što ste kod djeteta vidjeli" : "U vašim odgovorima";
   if (band === "low") {
-    return `Od ${max} mogućih bodova imate ${points}. Slabo izraženo na Probiru ide do ${bounds.lowUntil}. U vašim odgovorima te se situacije javljaju rijetko.`;
+    return `Od ${max} mogućih bodova imate ${points}. Slabo izraženo na Probiru ide do ${bounds.lowUntil}. ${seen} te se situacije javljaju rijetko.`;
   }
   if (band === "mid") {
     return `Od ${max} mogućih bodova imate ${points}. Umjereno izraženo je od ${bounds.midFrom} do ${bounds.midUntil}. Situacije se javljaju povremeno i vrijedi ih spomenuti na pregledu.`;
   }
-  return `Od ${max} mogućih bodova imate ${points}. Izraženo na Probiru počinje na ${bounds.highFrom}. Iznad te granice opisane situacije u odgovorima javljaju se često.`;
+  return `Od ${max} mogućih bodova imate ${points}. Izraženo na Probiru počinje na ${bounds.highFrom}. Iznad te granice opisane situacije ${parent ? "kod djeteta" : "u odgovorima"} javljaju se često.`;
 }
 
-export function proReading(points: number, max: number) {
+export function proReading(points: number, max: number, parent = false) {
   const ratio = max === 0 ? 0 : points / max;
-  return `Udio je ${ratioLabel(ratio)}, zbroj podijeljen s najvećim mogućim zbrojem. Slabo je ispod 0,35, umjereno od 0,35 do ispod 0,60, izraženo od 0,60. To su pojasevi čitanja na Probiru, a ne prag dijagnoze.`;
+  const who = parent ? " Odgovore upisuje roditelj ili skrbnik, o djetetu." : "";
+  return `Udio je ${ratioLabel(ratio)}, zbroj podijeljen s najvećim mogućim zbrojem. Slabo je ispod 0,35, umjereno od 0,35 do ispod 0,60, izraženo od 0,60. To su pojasevi čitanja na Probiru, a ne prag dijagnoze.${who}`;
 }
 
 export function scoreQuestionnaire(

@@ -11,7 +11,8 @@ import { ScoreGuide } from "../components/ScoreGuide";
 import { bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
-import { overviewLines, visitSentences } from "../lib/visitCopy";
+import { isParentReport } from "../lib/profile";
+import { countedLines, overviewLines, visitSentences } from "../lib/visitCopy";
 
 export function ResultsPage() {
   const [session, setSession] = useState<Session>(() => loadSession());
@@ -117,8 +118,8 @@ export function ResultsPage() {
                   <>
                     <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(score.band)}</p>
                     <PlainAndPro
-                      lay={layReading(score.points, score.max, score.band)}
-                      pro={proReading(score.points, score.max)}
+                      lay={layReading(score.points, score.max, score.band, isParentReport(session.profile))}
+                      pro={proReading(score.points, score.max, isParentReport(session.profile))}
                     />
                     <dl className="mt-4">
                       {score.domains.map((domain) => (
@@ -166,7 +167,11 @@ export function ResultsPage() {
             </h2>
             <p className="mt-0.5 text-[13px] text-muted">{reactionModule.code}</p>
             {!session.reaction ? (
-              <p className="mt-3 text-[15px] text-muted">Test još nije napravljen.</p>
+              <p className="mt-3 text-[15px] leading-[1.45] text-muted">
+                {isParentReport(session.profile)
+                  ? "Test reakcije nije za ovu dob. Upitnike ispunjava roditelj ili skrbnik. Dijete taj test radi samo, otprilike od desete godine, jer se mjeri djetetov dodir."
+                  : "Test još nije napravljen."}
+              </p>
             ) : (
               <dl className="mt-3">
                 <Line label="Pogoci" value={`${session.reaction.hits} / ${session.reaction.goTrials}`} />
@@ -199,7 +204,7 @@ export function ResultsPage() {
             ) : null}
             <p className="no-print mt-3">
               <Link className="text-[17px] font-semibold text-accent" to="/procjena/reakcija">
-                {session.reaction ? "Ponovi test" : "Započni test"}
+                {session.reaction ? "Ponovi test" : isParentReport(session.profile) ? "Zašto nije u ovoj dobi" : "Započni test"}
               </Link>
             </p>
           </section>
@@ -244,13 +249,14 @@ export function ResultsPage() {
 
 function Overview({ session }: { session: Session }) {
   const lines = overviewLines(session);
-  const done = lines.filter((line) => line.done).length;
+  const counted = countedLines(lines);
+  const done = counted.filter((line) => line.done).length;
   return (
     <section className="sheet mt-6 px-4 py-4">
       <h2 className="text-[17px] font-semibold text-ink">Što je gotovo</h2>
       <p className="mt-1 text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
         {done}
-        <span className="text-[17px] font-medium text-muted"> od {lines.length} dijelova</span>
+        <span className="text-[17px] font-medium text-muted"> od {counted.length} dijelova</span>
       </p>
       <ul className="mt-3">
         {lines.map((line) => (

@@ -37,9 +37,10 @@ export function TermsPage() {
         čitati na zaslonu, preuzeti kao PDF ili ponijeti na razgovor sa stručnjakom.
       </p>
       <p>
-        Alat je namijenjen osobama od otprilike desete godine naviše. Prije pitanja upisujete godinu
-        rođenja i odabirete je li vam bliža škola, posao ili svakodnevica. Prema tome se mijenjaju
-        primjeri. Test reakcije ima dječju i odraslu inačicu.
+        Od četvrte godine upitnike može ispuniti roditelj ili skrbnik, o djetetu. Ime djeteta se ne
+        traži. Od desete godine osoba odgovara o sebi. Prije pitanja upisuje se godina rođenja i
+        bira vrtić, škola, posao ili svakodnevica. Prema tome se mijenjaju primjeri. Test reakcije
+        dijete radi samo, otprilike od desete godine, i ima dječju i odraslu inačicu.
       </p>
       <p>
         Pitanja su napisana za Probir, svakodnevnim hrvatskim jezikom, i uz svako stoji primjer. Nisu
@@ -88,9 +89,10 @@ export function PrivacyPage() {
         ustupaju oglašivačima.
       </p>
       <p>
-        Probir nije načinjen da prikuplja ime djeteta. Ime se ne traži ni od djece ni od odraslih.
-        Traži se godina rođenja, da primjeri i test odgovaraju dobi. Alat je za osobe od otprilike
-        desete godine naviše.
+        Probir nije načinjen da prikuplja ime djeteta. Ime se ne traži ni od djece ni od odraslih ni
+        od roditelja koji ispunjava upitnik. Traži se godina rođenja, da primjeri odgovaraju dobi.
+        Upitnike za dijete od četvrte godine ispunjava roditelj ili skrbnik. Od desete godine osoba
+        odgovara o sebi. Test reakcije u mlađoj dobi nije predviđen.
       </p>
       <p>Kontakt izdavača bit će naveden kad usluga dobije registriranog izdavača.</p>
     </Frame>

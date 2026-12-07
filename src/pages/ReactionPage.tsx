@@ -3,7 +3,7 @@ import { Link, Navigate } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
-import { ageFrom } from "../lib/profile";
+import { ageFrom, isParentReport } from "../lib/profile";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { reactionNotes } from "../lib/reactionCopy";
 import { loadSession, saveSession } from "../lib/session";
@@ -128,6 +128,39 @@ export function ReactionPage() {
   const profile = loadSession().profile;
   if (!profile) {
     return <Navigate to={`/o-vama?dalje=${encodeURIComponent("/procjena/reakcija")}`} replace />;
+  }
+  if (isParentReport(profile)) {
+    return (
+      <div className="min-h-screen">
+        <div className="no-print">
+          <SiteHeader
+            nav={
+              <>
+                <Link className={navLinkClass} to="/rezultat">
+                  Sažetak
+                </Link>
+                <Link className={navLinkClass} to="/">
+                  Početna
+                </Link>
+              </>
+            }
+          />
+        </div>
+        <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-8 md:px-8">
+          <h1 className="max-w-[24rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink">
+            Test reakcije nije za ovu dob
+          </h1>
+          <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-ink">
+            Upitnike za dijete mlađe od deset godina ispunjava roditelj ili skrbnik. Test s kvadratom
+            i krugom dijete radi samo, otprilike od desete godine. Znak traje kratko i mjeri djetetov
+            dodir, ne vaš.
+          </p>
+          <Link className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} to="/rezultat">
+            Otvori sažetak
+          </Link>
+        </main>
+      </div>
+    );
   }
   const adult = ageFrom(profile) >= 18;
   const variant: ReactionVariant = adult ? "adult" : "child";

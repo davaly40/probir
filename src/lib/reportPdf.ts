@@ -1,10 +1,10 @@
 import { jsPDF } from "jspdf";
 import { questionnaires, reactionModule } from "./instruments";
-import { profileSummary } from "./profile";
+import { isParentReport, profileSummary } from "./profile";
 import { reactionNotes } from "./reactionCopy";
 import { bandLabel, layReading, proReading, scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
-import { overviewLines, visitSentences } from "./visitCopy";
+import { countedLines, overviewLines, visitSentences } from "./visitCopy";
 
 const ink: [number, number, number] = [28, 28, 30];
 const muted: [number, number, number] = [90, 96, 104];
@@ -113,9 +113,11 @@ export async function downloadReport(session: Session) {
   y += 2;
 
   const lines = overviewLines(session);
-  const doneCount = lines.filter((entry) => entry.done).length;
+  const counted = countedLines(lines);
+  const doneCount = counted.filter((entry) => entry.done).length;
+  const parent = isParentReport(session.profile);
   paragraph("Što je gotovo", 13, ink, "bold");
-  paragraph(`${doneCount} od ${lines.length} dijelova`, 11, ink, "bold");
+  paragraph(`${doneCount} od ${counted.length} dijelova`, 11, ink, "bold");
   for (const entry of lines) {
     paragraph(`${entry.name}: ${entry.status}.`, 10.5, ink);
   }
@@ -140,8 +142,8 @@ export async function downloadReport(session: Session) {
       paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
     } else {
       paragraph(`${score.points} od ${score.max} bodova. ${bandLabel(score.band)}.`, 11, ink, "bold");
-      paragraph(`Obično. ${layReading(score.points, score.max, score.band)}`, 10.5, ink);
-      paragraph(`Stručno. ${proReading(score.points, score.max)}`, 10, muted);
+      paragraph(`Obično. ${layReading(score.points, score.max, score.band, parent)}`, 10.5, ink);
+      paragraph(`Stručno. ${proReading(score.points, score.max, parent)}`, 10, muted);
       y += 1;
       for (const domain of score.domains) {
         need(8);

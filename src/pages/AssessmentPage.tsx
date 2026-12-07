@@ -7,6 +7,8 @@ import { navLinkClass, primaryActionClass, secondaryActionClass, textLinkClass }
 import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { exampleFor, guideFor } from "../lib/examples";
+import { parentLifetimeLabel, parentText } from "../lib/parentVoice";
+import { isParentReport } from "../lib/profile";
 import type { Profile } from "../lib/session";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { optionFor, bandFor, bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
@@ -248,7 +250,9 @@ function QuestionnaireRun({
   });
 
   const score = scoreQuestionnaire(questionnaire, answers);
-  const nextSlug = moduleOrder[moduleOrder.indexOf(questionnaire.slug) + 1];
+  const parent = isParentReport(profile);
+  const following = moduleOrder[moduleOrder.indexOf(questionnaire.slug) + 1];
+  const nextSlug = following === "reakcija" && parent ? undefined : following;
 
   return (
     <div className="min-h-screen">
@@ -305,6 +309,7 @@ function QuestionnaireRun({
               setStep(index);
             }}
             onClose={() => setClosed(true)}
+            parent={parent}
           />
         ) : done ? (
           <Complete
@@ -314,6 +319,7 @@ function QuestionnaireRun({
             max={score.max}
             nextSlug={nextSlug}
             onReview={() => setClosed(false)}
+            parent={parent}
           />
         ) : item ? (
           <div key={item.id} className="question-in">
@@ -326,14 +332,16 @@ function QuestionnaireRun({
               tabIndex={-1}
               className="shell-heading mt-2 text-[28px] font-semibold leading-[1.2] tracking-[-0.03em] text-ink"
             >
-              {item.text}
+              {parent ? parentText(item.id) : item.text}
             </h1>
             <p className="mt-3 text-[15px] leading-[1.45] text-muted">
-              Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo.
+              {parent
+                ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
+                : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
             </p>
-            {exampleFor(item.id, profile.stage) ? (
+            {exampleFor(item.id, profile) ? (
               <p className="mt-3 max-w-[36rem] text-[13px] leading-[1.45] text-muted">
-                Primjer. {exampleFor(item.id, profile.stage)}
+                Primjer. {exampleFor(item.id, profile)}
               </p>
             ) : null}
             <div role="radiogroup" aria-labelledby={headingId} className="mt-6 flex flex-col gap-2">
@@ -362,7 +370,9 @@ function QuestionnaireRun({
                     >
                       {index + 1}
                     </span>
-                    <span className="flex-1 text-[17px] leading-snug">{option.label}</span>
+                    <span className="flex-1 text-[17px] leading-snug">
+                      {(parent && parentLifetimeLabel(option.key)) || option.label}
+                    </span>
                     {selected ? <Check /> : <span className="size-[18px] shrink-0" aria-hidden="true" />}
                   </button>
                 );
@@ -431,12 +441,14 @@ function Review({
   answers,
   onEdit,
   onClose,
+  parent,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
   questionnaire: Questionnaire;
   answers: Record<string, string>;
   onEdit: (index: number) => void;
   onClose: () => void;
+  parent: boolean;
 }) {
   return (
     <div className="question-in mt-8">
@@ -452,12 +464,14 @@ function Review({
       </p>
       <ul className="sheet mt-6 overflow-hidden">
         {questionnaire.items.map((entry, index) => {
-          const label = optionFor(questionnaire.scale, answers[entry.id])?.label ?? "Nema odgovora";
+          const picked = optionFor(questionnaire.scale, answers[entry.id]);
+          const label =
+            (parent && picked && parentLifetimeLabel(picked.key)) || picked?.label || "Nema odgovora";
           return (
             <li key={entry.id} className="border-b border-line last:border-b-0">
               <button type="button" onClick={() => onEdit(index)} className="flex w-full flex-col items-start gap-1 px-4 py-3 text-left">
                 <span className="text-[15px] leading-snug text-ink">
-                  {index + 1}. {entry.text}
+                  {index + 1}. {parent ? parentText(entry.id) : entry.text}
                 </span>
                 <span className="text-[13px] font-semibold text-accent">{label}</span>
               </button>
@@ -479,6 +493,7 @@ function Complete({
   max,
   nextSlug,
   onReview,
+  parent,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
   name: string;
@@ -486,6 +501,7 @@ function Complete({
   max: number;
   nextSlug: string | undefined;
   onReview: () => void;
+  parent: boolean;
 }) {
   const band = bandFor(max === 0 ? 0 : points / max);
   return (
@@ -504,7 +520,7 @@ function Complete({
           <span className="text-[20px] font-medium text-muted"> / {max}</span>
         </p>
         <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(band)}</p>
-        <PlainAndPro lay={layReading(points, max, band)} pro={proReading(points, max)} />
+        <PlainAndPro lay={layReading(points, max, band, parent)} pro={proReading(points, max, parent)} />
       </div>
       <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
         <Link className={primaryActionClass} to="/rezultat">

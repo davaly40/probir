@@ -26,7 +26,7 @@ export const questionnaires: Questionnaire[] = [
     slug: "paznja",
     code: "PAZ",
     name: "Pažnja i impulzivnost",
-    gloss: "Usredotočenost, nemir i nagli odgovori u odrasloj dobi",
+    gloss: "Usredotočenost, nemir i nagli odgovori",
     minutes: 6,
     scale: [
       { key: "0", label: "Nikada", points: 0 },

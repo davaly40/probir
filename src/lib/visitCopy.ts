@@ -1,4 +1,5 @@
 import { questionnaires } from "./instruments";
+import { isParentReport } from "./profile";
 import { bandLabel, scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 
@@ -6,6 +7,7 @@ export type OverviewLine = {
   name: string;
   status: string;
   done: boolean;
+  inCount?: boolean;
 };
 
 export function overviewLines(session: Session): OverviewLine[] {
@@ -23,12 +25,18 @@ export function overviewLines(session: Session): OverviewLine[] {
       done: false,
     };
   });
+  const parent = isParentReport(session.profile);
   lines.push({
     name: "Test reakcije",
-    status: session.reaction ? "Napravljen" : "Nije napravljen",
+    status: session.reaction ? "Napravljen" : parent ? "Nije za ovu dob" : "Nije napravljen",
     done: Boolean(session.reaction),
+    inCount: !(parent && !session.reaction),
   });
   return lines;
+}
+
+export function countedLines(lines: OverviewLine[]) {
+  return lines.filter((line) => line.inCount !== false);
 }
 
 function joinList(items: string[]) {

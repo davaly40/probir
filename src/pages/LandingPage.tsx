@@ -7,6 +7,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass } from "../lib/classes";
 import { moduleOrder, questionnaires, reactionModule } from "../lib/instruments";
+import { isParentReport } from "../lib/profile";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
@@ -35,7 +36,7 @@ const questions = [
   },
   {
     q: "Je li isti test za djecu i odrasle?",
-    a: "Upitnici pokrivaju ista područja, a primjeri se mijenjaju prema školi, poslu ili svakodnevici. Djeca dodiruju kvadrat i preskaču krug. Odrasli preskaču i krug i trokut, da zaustavljanje dodira bude teže. Unos je moguć otprilike od desete godine.",
+    a: "Od četvrte godine upitnike ispunjava roditelj ili skrbnik, o djetetu, bez imena. Od desete godine dijete ili odrasla osoba odgovara o sebi. Primjeri se mijenjaju prema vrtiću, školi, poslu ili danu. Test reakcije dijete radi samo, otprilike od desete godine: kvadrat se dodirne, krug se preskoči. Odrasli preskaču i trokut.",
   },
   {
     q: "Skupljate li ime i prezime?",
@@ -67,7 +68,10 @@ export function LandingPage() {
   }, []);
 
   const continueSlug = moduleOrder.find((slug) => {
-    if (slug === reactionModule.slug) return !session.reaction;
+    if (slug === reactionModule.slug) {
+      if (isParentReport(session.profile)) return false;
+      return !session.reaction;
+    }
     const questionnaire = questionnaires.find((item) => item.slug === slug);
     if (!questionnaire) return false;
     return !scoreQuestionnaire(questionnaire, session.answers[slug]).complete;
@@ -92,11 +96,13 @@ export function LandingPage() {
       key: reactionModule.slug,
       href: "/procjena/reakcija",
       name: reactionModule.name,
-      gloss: reactionModule.gloss,
-      meta: `${reactionModule.minutes} min`,
+      gloss: isParentReport(session.profile)
+        ? "Nije za ovu dob. Dijete ga radi samo, otprilike od desete godine."
+        : reactionModule.gloss,
+      meta: isParentReport(session.profile) ? "kasnije" : `${reactionModule.minutes} min`,
       done: session.reaction ? reactionModule.trials : 0,
       total: reactionModule.trials,
-      action: session.reaction ? "Ponovi" : "Započni",
+      action: isParentReport(session.profile) ? "Nije za dob" : session.reaction ? "Ponovi" : "Započni",
     },
   ];
 
@@ -195,8 +201,9 @@ export function LandingPage() {
               </p>
               <p className="mt-3 text-[17px] leading-[1.5] text-muted">
                 Go/No-Go je kratka proba reakcije: kvadrat se dodirne, krug se preskoči, a
-                odrasli preskaču i trokut. Nakon toga brojka nije ostavljena sama. Uz nju stoji
-                pojas i rečenica što taj pojas znači.
+                odrasli preskaču i trokut. Dijete ga radi samo, otprilike od desete godine. Mlađem
+                djetetu upitnike ispunjava roditelj ili skrbnik, od četvrte godine, bez imena.
+                Uz brojku stoji pojas i rečenica što taj pojas znači.
               </p>
             </div>
           </section>
