@@ -184,7 +184,7 @@ export function ResultsPage() {
             <>
               <button
                 type="button"
-                className="control inline-flex min-h-[50px] items-center justify-center bg-white px-6 text-[17px] font-semibold text-danger"
+                className="control inline-flex min-h-14 items-center justify-center bg-white px-8 text-[17px] font-semibold text-danger"
                 onClick={() => {
                   clearSession();
                   setSession(loadSession());

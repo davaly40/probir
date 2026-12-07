@@ -282,7 +282,7 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
                     aria-checked={selected}
                     tabIndex={tabIndex}
                     onClick={() => select(index, true)}
-                    className={`control flex min-h-14 w-full items-center gap-3 px-4 text-left transition-[transform,background-color,color] duration-150 active:scale-[0.99] ${
+                    className={`control flex min-h-14 w-full items-center gap-3 px-6 text-left transition-[transform,background-color,color] duration-150 active:scale-[0.99] ${
                       selected ? "bg-accent text-white" : "bg-paper text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                     }`}
                   >

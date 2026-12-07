@@ -62,7 +62,7 @@
   }
 
   .control {
-    border-radius: 22px;
+    border-radius: 999px;
     corner-shape: squircle;
   }
 }
