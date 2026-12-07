@@ -37,22 +37,22 @@ const texts: Record<string, string> = {
   o18: "Miris ili dodir zna djetetu biti nepodnošljiv i kad je drugima blag.",
   o19: "Djetetu je teško isključiti pozadinsku buku.",
   o20: "Jak podražaj dijete izbaci iz aktivnosti na dulje vrijeme.",
-  t1: "U društvu djetetu je bilo drukčije nego vršnjacima.",
-  t2: "Druženje s drugima bilo je djetetu teže od boravka u miru.",
-  t3: "Prijateljstva su bila rijetka ili kratka.",
-  t4: "Nije bilo jasno zašto se netko ljuti na dijete.",
-  t5: "Govor su tumačili kao prenagljen ili pretih.",
-  t6: "Poslovice i preneseno značenje trebali su objašnjenje.",
-  t7: "Djetetu je bilo teško započeti razgovor s nepoznatom osobom.",
-  t8: "Često su dijete molili da dođe na stvar.",
-  t9: "Obična odjeća znala je dijete grebati ili stezati.",
-  t10: "Buka skupine brzo je dijete iscrpljivala.",
-  t11: "Jako svjetlo dijete je boljelo ili živciralo.",
-  t12: "Uzorke i detalje dijete je uočavalo prije drugih.",
-  t13: "Isti raspored dana dijete je smirivao.",
-  t14: "Premještanje djetetovih stvari bez najave uznemirivalo je.",
-  t15: "Uski interesi znali su dijete zaokupiti satima.",
-  t16: "Neočekivan posjet ili poziv kvario je djetetu dan.",
+  t1: "U društvu djetetu je drukčije nego vršnjacima.",
+  t2: "Druženje s drugima teže je djetetu od boravka u miru.",
+  t3: "Prijateljstva su rijetka ili kratka.",
+  t4: "Nije jasno zašto se netko ljuti na dijete.",
+  t5: "Govor tumače kao prenagljen ili pretih.",
+  t6: "Poslovice i preneseno značenje trebaju objašnjenje.",
+  t7: "Djetetu je teško započeti razgovor s nepoznatom osobom.",
+  t8: "Često dijete mole da dođe na stvar.",
+  t9: "Obična odjeća dijete grebe ili steže.",
+  t10: "Buka skupine brzo dijete iscrpi.",
+  t11: "Jako svjetlo dijete boli ili živcira.",
+  t12: "Uzorci i detalji djetetu upadnu u oči prije drugih.",
+  t13: "Isti raspored dana dijete smiruje.",
+  t14: "Premještanje djetetovih stvari bez najave uznemiri.",
+  t15: "Uski interesi znaju dijete zaokupiti satima.",
+  t16: "Neočekivan posjet ili poziv pokvari djetetu dan.",
 };
 
 const examples: Record<string, string> = {
@@ -94,22 +94,22 @@ const examples: Record<string, string> = {
   o18: "Blagi miris ili dodir tkanine zna boljeti ili istjerati iz prostorije.",
   o19: "Buka u pozadini ostane jednako glasna kao glas nasuprot.",
   o20: "Sirena, bljesak ili jak miris izbace iz aktivnosti i treba pauza.",
-  t1: "U skupini se činilo da druga djeca imaju pravila koja nitko nije rekao.",
-  t2: "Nakon vrtića ili druženja lakše je bilo biti u miru nego ostati s drugima.",
-  t3: "Bilo je malo djece s kojima se igra ponavljala, ili je to kratko trajalo.",
+  t1: "U skupini se čini da druga djeca imaju pravila koja nitko nije rekao.",
+  t2: "Nakon vrtića ili druženja lakše je biti u miru nego ostati s drugima.",
+  t3: "Malo je djece s kojima se igra ponavlja, ili to kratko traje.",
   t4: "Netko se naljuti, a nije vidljivo koji je korak to izazvao.",
-  t5: "Govorili su da je dijete preglasno, prebrzo ili da se jedva čuje.",
-  t6: "Izreka je trebala objašnjenje, ne šalu.",
-  t7: "Nova odgajateljica, učitelj ili dijete: teško je bilo prvo progovoriti.",
-  t8: "Često su vraćali na bit rečenicom što točno hoće reći.",
-  t9: "Etiketa, šav ili uski rukav znali su gristi cijeli dan.",
-  t10: "Buka skupine ili blagovaonice brzo je ispraznila snagu.",
-  t11: "Jako svjetlo znalo je boljeti i ljutiti.",
-  t12: "Na slici ili u buci prvo su se vidjeli ponavljanje ili sitna greška.",
-  t13: "Isti sat, isti put i ista večer smirivali su više od iznenađenja.",
+  t5: "Govor djeteta zvuči preglasno, prebrzo ili se jedva čuje.",
+  t6: "Izreka treba objašnjenje, ne šalu.",
+  t7: "S novom odgajateljicom, učiteljem ili djetetom teško je prvo progovoriti.",
+  t8: "Često treba vratiti dijete na bit rečenicom što točno hoće reći.",
+  t9: "Etiketa, šav ili uski rukav grizu cijeli dan.",
+  t10: "Buka skupine ili blagovaonice brzo isprazni snagu.",
+  t11: "Jako svjetlo boli i ljuti.",
+  t12: "Na slici ili u buci prvo se vide ponavljanje ili sitna greška.",
+  t13: "Isti sat, isti put i ista večer smiruju više od iznenađenja.",
   t14: "Ako netko premjesti stvari bez pitanja, dan krene krivo.",
-  t15: "Jedna igra ili tema znali su držati satima bez pauze.",
-  t16: "Nenajavljen gost ili poziv znao je pokvariti ono što je bilo planirano.",
+  t15: "Jedna igra ili tema drži satima bez pauze.",
+  t16: "Nenajavljen gost ili poziv pokvari ono što je bilo planirano.",
 };
 
 const schoolExamples: Record<string, string> = {
@@ -128,7 +128,9 @@ export function parentExample(id: string, school: boolean) {
 }
 
 export function parentLifetimeLabel(key: string) {
-  if (key === "now") return "Točno uglavnom sada";
-  if (key === "past") return "Točno uglavnom dok je bilo mlađe";
+  if (key === "never") return "Nikada";
+  if (key === "now") return "Uglavnom sada";
+  if (key === "past") return "Dok je bilo mlađe";
+  if (key === "always") return "I prije i sada";
   return "";
 }

@@ -41,22 +41,22 @@ export const examples: Record<string, string> = {
   o18: "Blagi parfem ili dodir rukava zna vas boljeti ili istjerati iz prostorije.",
   o19: "Razgovor u pozadini ostane jednako glasan kao glas nasuprot vama.",
   o20: "Sirena, bljesak ili jak miris izbace vas iz onoga što ste radili i treba pauza.",
-  t1: "U razredu ili na igralištu činilo se da drugi imaju pravila koja vama nitko nije rekao.",
-  t2: "Nakon škole ili druženja lakše je bilo biti u svojoj sobi nego ostati s drugima.",
-  t3: "Bilo je malo ljudi koje biste nazvali prijateljem, ili su ta prijateljstva kratko trajala.",
+  t1: "U razredu ili na igralištu drugi imaju pravila koja vama nitko nije rekao.",
+  t2: "Nakon škole ili druženja lakše je biti u svojoj sobi nego ostati s drugima.",
+  t3: "Malo je ljudi koje biste nazvali prijateljem, ili ta prijateljstva kratko traju.",
   t4: "Netko se naljuti, a vi ne vidite koji je korak to izazvao.",
-  t5: "Govorili su vam da ste preglasni, prebrzi ili da vas se jedva čuje.",
-  t6: "Izreka poput \"drži jezik za zubima\" trebala je objašnjenje, ne šalu.",
-  t7: "Novi susjed, učitelj ili blagajnik: teško je bilo prvo progovoriti.",
-  t8: "Često su vas vraćali na bit rečenicom što točno hoćete reći.",
-  t9: "Etiketa, šav ili uski rukav znali su vas gristi cijeli dan.",
-  t10: "Školsko zvono, kantina ili ured s više stolova brzo su vam ispraznili snagu.",
-  t11: "Fluorescentna rasvjeta ili sunce u oči znali su vas boljeti i ljuti.",
-  t12: "Na ploči, na fasadi ili u buci prvi ste vidjeli ponavljanje ili sitnu grešku.",
-  t13: "Isti sat buđenja, isti put i ista večer smirivali su više od iznenađenja.",
+  t5: "Kažu vam da ste preglasni, prebrzi ili da vas se jedva čuje.",
+  t6: "Izreka poput \"drži jezik za zubima\" treba objašnjenje, ne šalu.",
+  t7: "Novi susjed, učitelj ili blagajnik: teško je prvo progovoriti.",
+  t8: "Često vas vrate na bit rečenicom što točno hoćete reći.",
+  t9: "Etiketa, šav ili uski rukav grizu cijeli dan.",
+  t10: "Školsko zvono, kantina ili ured s više stolova brzo isprazne snagu.",
+  t11: "Fluorescentna rasvjeta ili sunce u oči bole i ljute.",
+  t12: "Na ploči, na fasadi ili u buci prvi vidite ponavljanje ili sitnu grešku.",
+  t13: "Isti sat buđenja, isti put i ista večer smiruju više od iznenađenja.",
   t14: "Ako netko premjesti stvari na stolu bez pitanja, dan krene krivo.",
-  t15: "Jedna tema, igra ili zanimanje znali su vas držati satima bez pauze.",
-  t16: "Nenajavljen gost ili telefonski poziv znao je pokvariti ono što ste planirali.",
+  t15: "Jedna tema, igra ili zanimanje drže satima bez pauze.",
+  t16: "Nenajavljen gost ili telefonski poziv pokvari ono što ste planirali.",
 };
 
 const schoolExamples: Record<string, string> = {
@@ -70,7 +70,7 @@ const schoolExamples: Record<string, string> = {
   o11: "Pomak sata ili druga ruta do škole prođu bez veće smetnje.",
   o14: "Knjige, pernicu i torbu slažete uvijek istim slijedom.",
   o15: "Netko vas prekine usred učenja i ostatak dana više ne sjedne na mjesto.",
-  t7: "Novi suučenik ili učitelj: teško je bilo prvo progovoriti.",
+  t7: "Novi suučenik ili učitelj: teško je prvo progovoriti.",
 };
 
 const dailyExamples: Record<string, string> = {
@@ -112,8 +112,8 @@ export function guideFor(slug: string, profile: Profile) {
     }
     if (slug === "tijek") {
       return {
-        lead: "Ovaj dio pita što ste kod djeteta vidjeli otkad dijete poznajete. Dok je bilo mlađe znači da je tako bilo ranije, a sada manje. Oduvijek znači otkad pamite.",
-        scale: "Oduvijek znači i prije i sada. Uglavnom sada znači da ranije to nije bilo tako. Dok je bilo mlađe znači da je to bilo prije, a danas više nije.",
+        lead: "Svaka rečenica opisuje obrazac kod djeteta. Vi kažete kad ste ga viđali: nikada, uglavnom sada, dok je bilo mlađe, ili i prije i sada. Ne pita se koliko puta u tjednu.",
+        scale: "Uglavnom sada znači da ranije to niste viđali. Dok je bilo mlađe znači da je bilo prije, a danas manje. I prije i sada broji se više jer obrazac traje kroz oba razdoblja. Uglavnom sada i dok je bilo mlađe broje se jednako.",
       };
     }
   }
@@ -142,9 +142,9 @@ export function guideFor(slug: string, profile: Profile) {
   }
   if (slug === "tijek" && age < 18) {
     return {
-      lead: "Ovaj dio pita je li isto vrijedilo i prije, dok ste bili mlađi, samo sada, oduvijek ili nikada. Ako sjećanje nije oštro, odaberite ono što je bilo prisutnije.",
+      lead: "Svaka rečenica opisuje obrazac. Vi kažete kad je vrijedio: nikada, samo sada, samo ranije ili i ranije i sada. Ranije znači dok ste bili mlađi nego sada. Ako sjećanje nije oštro, uzmite razdoblje koje je bilo prisutnije.",
       scale:
-        "Oduvijek znači i prije i sada. Samo sada znači da prije to nije bilo tako. Samo u djetinjstvu i mladosti znači da je to bilo prije, a danas više nije.",
+        "Samo sada znači da ranije to nije bilo tako. Samo ranije znači da je bilo prije, a danas više nije. I ranije i sada broji se više jer obrazac traje kroz oba razdoblja. Samo sada i samo ranije broje se jednako.",
     };
   }
   return base;
@@ -160,7 +160,7 @@ export const guides: Record<string, { lead: string; scale: string }> = {
     scale: "Potpuno se slažem znači da vas rečenica dobro opisuje. Potpuno se ne slažem znači da nije o vama.",
   },
   tijek: {
-    lead: "Ovaj dio pita je li isto vrijedilo u djetinjstvu i mladosti, samo sada, oduvijek ili nikada. Ako sjećanje nije oštro, odaberite ono što je bilo prisutnije.",
-    scale: "Oduvijek znači i prije i sada. Samo sada znači da u djetinjstvu to nije bilo tako. Samo u djetinjstvu i mladosti znači da danas više nije.",
+    lead: "Svaka rečenica opisuje obrazac. Vi kažete kad je vrijedio: nikada, samo sada, samo ranije ili i ranije i sada. Ranije znači djetinjstvo i mladost. Ako sjećanje nije oštro, uzmite razdoblje koje je bilo prisutnije.",
+    scale: "Samo sada znači da ranije to nije bilo tako. Samo ranije znači da je bilo prije, a danas više nije. I ranije i sada broji se više jer obrazac traje kroz oba razdoblja. Samo sada i samo ranije broje se jednako.",
   },
 };

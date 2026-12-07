@@ -323,9 +323,13 @@ function QuestionnaireRun({
               {parent ? parentText(item.id) : item.text}
             </h1>
             <p className="mt-3 text-[15px] leading-[1.45] text-muted">
-              {parent
-                ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
-                : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
+              {questionnaire.slug === "tijek"
+                ? parent
+                  ? "Odgovarate o djetetu. Odaberite razdoblje, ne koliko često se to događa."
+                  : "Odaberite razdoblje u kojem je rečenica točna. Ne pita se koliko često."
+                : parent
+                  ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
+                  : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
             </p>
             {exampleFor(item.id, profile) ? (
               <p className="mt-3 max-w-[36rem] text-[13px] leading-[1.45] text-muted">

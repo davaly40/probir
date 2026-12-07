@@ -8,7 +8,7 @@ import { profileSummary } from "../lib/profile";
 import { reactionNotes } from "../lib/reactionCopy";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { ScoreGuide } from "../components/ScoreGuide";
-import { bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
+import { bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 import { isParentReport } from "../lib/profile";
@@ -115,6 +115,11 @@ export function ResultsPage() {
                       lay={layReading(score.points, score.max, score.band, isParentReport(session.profile))}
                       pro={proReading(score.points, score.max, isParentReport(session.profile))}
                     />
+                    {questionnaire.slug === "tijek" ? (
+                      <p className="mt-3 text-[15px] leading-[1.45] text-ink">
+                        {courseReading(session.answers.tijek, isParentReport(session.profile))}
+                      </p>
+                    ) : null}
                     <dl className="mt-4">
                       {score.domains.map((domain) => (
                         <div key={domain.domain} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 py-1.5">

@@ -15,11 +15,10 @@ const columns = [
     title: "Alat",
     links: [
       { label: "Početna", to: "/" },
-      { label: "Instrumenti", to: "/#instrumenti" },
+      { label: "Dijelovi", to: "/#instrumenti" },
       { label: "Sažetak", to: "/rezultat" },
       { label: "O vama", to: "/o-vama" },
       { label: "Pitanja", to: "/#pitanja" },
-      { label: "Napomena", to: "/#napomena" },
     ],
   },
 ];

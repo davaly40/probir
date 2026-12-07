@@ -2,7 +2,7 @@ import { jsPDF } from "jspdf";
 import { questionnaires, reactionModule } from "./instruments";
 import { isParentReport, profileSummary } from "./profile";
 import { reactionNotes } from "./reactionCopy";
-import { bandLabel, layReading, proReading, scoreQuestionnaire } from "./scoring";
+import { bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 import { countedLines, overviewLines, visitSentences } from "./visitCopy";
 
@@ -144,6 +144,9 @@ export async function downloadReport(session: Session) {
       paragraph(`${score.points} od ${score.max} bodova. ${bandLabel(score.band)}.`, 11, ink, "bold");
       paragraph(`Obično. ${layReading(score.points, score.max, score.band, parent)}`, 10.5, ink);
       paragraph(`Stručno. ${proReading(score.points, score.max, parent)}`, 10, muted);
+      if (questionnaire.slug === "tijek") {
+        paragraph(courseReading(session.answers.tijek, parent), 10.5, ink);
+      }
       y += 1;
       for (const domain of score.domains) {
         need(8);

@@ -85,6 +85,20 @@ export function proReading(points: number, max: number, parent = false) {
   return `Udio je ${ratioLabel(ratio)}, zbroj podijeljen s najvećim mogućim zbrojem. Slabo je ispod 0,35, umjereno od 0,35 do ispod 0,60, izraženo od 0,60. To su pojasevi čitanja na Probiru, a ne prag dijagnoze.${who}`;
 }
 
+export function courseReading(answers: Record<string, string> | undefined, parent = false) {
+  const counts = { never: 0, now: 0, past: 0, always: 0 };
+  for (const value of Object.values(answers ?? {})) {
+    if (value === "never" || value === "now" || value === "past" || value === "always") counts[value] += 1;
+  }
+  const periods = parent
+    ? `nikada ${counts.never}, uglavnom sada ${counts.now}, dok je bilo mlađe ${counts.past}, i prije i sada ${counts.always}`
+    : `nikada ${counts.never}, samo sada ${counts.now}, samo ranije ${counts.past}, i ranije i sada ${counts.always}`;
+  const same = parent
+    ? "Uglavnom sada i dok je bilo mlađe broje se jednako."
+    : "Samo sada i samo ranije broje se jednako.";
+  return `Po razdoblju: ${periods}. Veći zbroj dolazi od rečenica koje vrijede u oba razdoblja. ${same}`;
+}
+
 export function scoreQuestionnaire(
   questionnaire: Questionnaire,
   answers: Record<string, string> | undefined,
