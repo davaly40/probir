@@ -1,5 +1,6 @@
 import { jsPDF } from "jspdf";
 import { questionnaires, reactionModule } from "./instruments";
+import { profileSummary } from "./profile";
 import { bandLabel, bandReading, scoreQuestionnaire } from "./scoring";
 import type { Band } from "./scoring";
 import type { Session } from "./session";
@@ -90,6 +91,7 @@ export async function downloadReport(session: Session) {
     10.5,
     ink,
   );
+  paragraph(profileSummary(session.profile), 10.5, ink);
   y += 2;
 
   for (const questionnaire of questionnaires) {

@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AssessmentPage } from "./pages/AssessmentPage";
 import { LandingPage } from "./pages/LandingPage";
 import { MissingPage } from "./pages/MissingPage";
+import { ProfilePage } from "./pages/ProfilePage";
 import { ReactionPage } from "./pages/ReactionPage";
 import { ResultsPage } from "./pages/ResultsPage";
 
@@ -29,6 +30,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/o-vama" element={<ProfilePage />} />
         <Route path="/rezultat" element={<ResultsPage />} />
         <Route path="/procjena/reakcija" element={<ReactionPage />} />
         <Route path="/procjena/:slug" element={<AssessmentPage />} />

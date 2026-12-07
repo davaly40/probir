@@ -29,6 +29,10 @@ const questions = [
     a: "Ne. Četiri dijela stoje zasebno. Svaki traje od tri do osam minuta. Možete stati i nastaviti kasnije na istom uređaju.",
   },
   {
+    q: "Što se pita prije testa?",
+    a: "Samo godina rođenja i je li vam bliža škola, posao ili svakodnevica. Ime i prezime se ne traže. Podatak ostaje u ovom pregledniku i služi da se uvod i primjeri prilagode vašem danu.",
+  },
+  {
     q: "Gdje ostaju odgovori?",
     a: "Samo u ovom pregledniku, na ovom telefonu ili računalu. Ne šalju se na poslužitelj i nije potrebna prijava. Brisanje u sažetku uklanja unos s ovog uređaja.",
   },
@@ -148,7 +152,8 @@ export function LandingPage() {
               <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-muted">
                 Tri upitnika i kratki test reakcije. Oko 25 minuta ako prođete sve odjednom.
                 Sažetak možete preuzeti kao PDF i ponijeti na razgovor. Ime, račun i adresa
-                nisu potrebni.
+                nisu potrebni. Prije pitanja pitamo samo godinu rođenja i je li vam bliža
+                škola, posao ili svakodnevica.
               </p>
               <Link
                 className={`${primaryActionClass} mt-7 w-full sm:w-auto sm:min-w-56`}

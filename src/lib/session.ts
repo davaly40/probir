@@ -10,10 +10,18 @@ export type ReactionResult = {
   finishedAt: string;
 };
 
+export type Stage = "skola" | "posao" | "svakodnevica";
+
+export type Profile = {
+  birthYear: number;
+  stage: Stage;
+};
+
 export type Session = {
   version: 1;
   answers: Record<string, Record<string, string>>;
   reaction: ReactionResult | null;
+  profile: Profile | null;
 };
 
 const KEY = "probir.session.v1";
@@ -22,6 +30,7 @@ const empty = (): Session => ({
   version: 1,
   answers: {},
   reaction: null,
+  profile: null,
 });
 
 export function loadSession(): Session {
@@ -30,10 +39,20 @@ export function loadSession(): Session {
     if (!raw) return empty();
     const parsed = JSON.parse(raw) as Session;
     if (parsed?.version !== 1 || typeof parsed.answers !== "object") return empty();
+    const profile = parsed.profile;
+    const stage = profile?.stage;
+    const birthYear = profile?.birthYear;
+    const stored =
+      profile &&
+      (stage === "skola" || stage === "posao" || stage === "svakodnevica") &&
+      Number.isInteger(birthYear)
+        ? { birthYear: birthYear as number, stage }
+        : null;
     return {
       version: 1,
       answers: parsed.answers ?? {},
       reaction: parsed.reaction ?? null,
+      profile: stored,
     };
   } catch {
     return empty();

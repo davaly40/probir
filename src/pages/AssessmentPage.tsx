@@ -1,12 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { RefObject } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, Navigate, useParams } from "react-router-dom";
 import { Check } from "../components/Icons";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
-import { examples, guides } from "../lib/examples";
+import { exampleFor, guideFor } from "../lib/examples";
+import type { Profile } from "../lib/session";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
@@ -45,10 +46,23 @@ export function AssessmentPage() {
     );
   }
 
-  return <QuestionnaireRun key={questionnaire.slug} questionnaire={questionnaire} />;
+  const profile = loadSession().profile;
+  if (!profile) {
+    return (
+      <Navigate to={`/o-vama?dalje=${encodeURIComponent(`/procjena/${questionnaire.slug}`)}`} replace />
+    );
+  }
+
+  return <QuestionnaireRun key={questionnaire.slug} questionnaire={questionnaire} profile={profile} />;
 }
 
-function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
+function QuestionnaireRun({
+  questionnaire,
+  profile,
+}: {
+  questionnaire: Questionnaire;
+  profile: Profile;
+}) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const advanceTimer = useRef<number | null>(null);
@@ -233,7 +247,7 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
             name={questionnaire.name}
             minutes={questionnaire.minutes}
             count={total}
-            guide={guides[questionnaire.slug]}
+            guide={guideFor(questionnaire.slug, profile)}
             onStart={() => setShowIntro(false)}
           />
         ) : done ? (
@@ -261,10 +275,10 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
             <p className="mt-3 text-[15px] leading-[1.45] text-muted">
               Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo.
             </p>
-            {examples[item.id] ? (
+            {exampleFor(item.id, profile.stage) ? (
               <p className="mt-4 rounded-[14px] bg-paper px-4 py-3 text-[15px] leading-[1.45] text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
                 <span className="font-semibold">Primjer. </span>
-                <span className="text-muted">{examples[item.id]}</span>
+                <span className="text-muted">{exampleFor(item.id, profile.stage)}</span>
               </p>
             ) : null}
             <div role="radiogroup" aria-labelledby={headingId} className="mt-6 flex flex-col gap-2">

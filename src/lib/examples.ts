@@ -1,3 +1,6 @@
+import { ageFrom } from "./profile";
+import type { Profile, Stage } from "./session";
+
 export const examples: Record<string, string> = {
   p1: "Izvještaj ostane otvoren, a vi ste već na drugom prozoru.",
   p2: "Netko vam nešto kaže, a čujete samo kraj rečenice i morate pitati ponovo.",
@@ -54,6 +57,75 @@ export const examples: Record<string, string> = {
   t15: "Jedna tema, igra ili zanimanje znali su vas držati satima bez pauze.",
   t16: "Nenajavljen gost ili telefonski poziv znao je pokvariti ono što ste planirali.",
 };
+
+const schoolExamples: Record<string, string> = {
+  p1: "Zadaća ili prezentacija ostanu otvoreni, a vi ste već na drugom prozoru.",
+  p4: "Pošaljete poruku s krivim brojem ili preskočite redak u zadaći.",
+  p6: "Zadaća ili obrazac čeka danima jer traži da uz njega sjedite dulje.",
+  p7: "Na satu se njihate, tapkate nogom ili jedva čekate ustati.",
+  p18: "Igra, serija ili učenje drže vas satima i teško je ugasiti.",
+  o2: "Uđete u nepoznatu prostoriju i brzo vidite je li red na šalu, na učenje ili na šutnju.",
+  o3: "Na odmoru ne znate treba li pitati za vikend, za školu ili šutjeti.",
+  o11: "Pomak sata ili druga ruta do škole prođu bez veće smetnje.",
+  o14: "Knjige, pernicu i torbu slažete uvijek istim slijedom.",
+  o15: "Netko vas prekine usred učenja i ostatak dana više ne sjedne na mjesto.",
+  t7: "Novi suučenik ili učitelj: teško je bilo prvo progovoriti.",
+};
+
+const dailyExamples: Record<string, string> = {
+  p1: "Poruka ili račun ostanu otvoreni, a vi ste već na nečem drugom.",
+  p6: "Obrazac ili dogovor čeka danima jer traži da uz njega sjedite dulje.",
+  p7: "Dok sjedite dulje, njihate se, tapkate nogom ili jedva čekate ustati.",
+  p18: "Igra, serija ili posao po kući drže vas satima i teško je ugasiti.",
+  o2: "Uđete u nepoznatu prostoriju i brzo vidite je li red na šalu, na razgovor ili na šutnju.",
+  o3: "U društvu ne znate treba li pitati za vikend, za obaveze ili šutjeti.",
+  o11: "Pomak dogovora ili druga ruta kroz grad prođu bez veće smetnje.",
+  o14: "Šalicu, ključeve i stvari slažete uvijek istim slijedom.",
+  o15: "Netko vas prekine usred onoga što radite i ostatak dana više ne sjedne na mjesto.",
+};
+
+export function exampleFor(id: string, stage: Stage) {
+  if (stage === "skola") return schoolExamples[id] ?? examples[id] ?? "";
+  if (stage === "svakodnevica") return dailyExamples[id] ?? examples[id] ?? "";
+  return examples[id] ?? "";
+}
+
+export function guideFor(slug: string, profile: Profile) {
+  const age = ageFrom(profile);
+  const base = guides[slug];
+  if (!base) return { lead: "", scale: "" };
+  if (slug === "paznja") {
+    const place =
+      profile.stage === "skola"
+        ? age < 18
+          ? "u školi i kod kuće"
+          : "na studiju ili u školi i u ostalom danu"
+        : profile.stage === "posao"
+          ? "na poslu i u ostalom danu"
+          : "u svakodnevici";
+    return {
+      lead: `Ovaj dio gleda otprilike zadnjih šest mjeseci, ${place}. Pita koliko su česti problemi s pažnjom, nutarnjim nemirom i naglim odgovorima.`,
+      scale: base.scale,
+    };
+  }
+  if (slug === "obrasci") {
+    const samples =
+      profile.stage === "skola"
+        ? "Primjeri ispod pitanja uzeti su iz škole i dana."
+        : profile.stage === "posao"
+          ? "Primjeri ispod pitanja uzeti su s posla i iz dana."
+          : "Primjeri ispod pitanja uzeti su iz običnog dana, bez pretpostavke da ste na poslu ili u školi.";
+    return { lead: `${base.lead} ${samples}`, scale: base.scale };
+  }
+  if (slug === "tijek" && age < 18) {
+    return {
+      lead: "Ovaj dio pita je li isto vrijedilo i prije, dok ste bili mlađi, samo sada, oduvijek ili nikada. Ako sjećanje nije oštro, odaberite ono što je bilo prisutnije.",
+      scale:
+        "Oduvijek znači i prije i sada. Samo sada znači da prije to nije bilo tako. Samo u djetinjstvu i mladosti znači da je to bilo prije, a danas više nije.",
+    };
+  }
+  return base;
+}
 
 export const guides: Record<string, { lead: string; scale: string }> = {
   paznja: {

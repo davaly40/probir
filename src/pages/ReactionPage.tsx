@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
@@ -80,6 +80,10 @@ export function ReactionPage() {
       if (timer.current) window.clearTimeout(timer.current);
     };
   }, []);
+
+  if (!loadSession().profile) {
+    return <Navigate to={`/o-vama?dalje=${encodeURIComponent("/procjena/reakcija")}`} replace />;
+  }
 
   function later(ms: number, fn: () => void) {
     if (timer.current) window.clearTimeout(timer.current);

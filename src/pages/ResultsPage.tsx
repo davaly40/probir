@@ -4,6 +4,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
+import { profileSummary } from "../lib/profile";
 import { bandLabel, bandReading, scoreQuestionnaire } from "../lib/scoring";
 import type { Band } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
@@ -48,6 +49,16 @@ export function ResultsPage() {
           Viši zbroj znači da se opisani obrazac javlja češće. Brojke daju razgovoru sa
           stručnjakom konkretan početak.
         </p>
+
+        <section className="sheet mt-6 px-4 py-4">
+          <h2 className="text-[17px] font-semibold text-ink">O vama</h2>
+          <p className="mt-2 text-[15px] leading-[1.45] text-muted">{profileSummary(session.profile)}</p>
+          <p className="no-print mt-3">
+            <Link className="text-[17px] font-semibold text-accent" to="/o-vama?dalje=/rezultat">
+              {session.profile ? "Promijeni" : "Upiši godinu"}
+            </Link>
+          </p>
+        </section>
 
         <section className="sheet mt-6 px-4 py-4">
           <h2 className="text-[17px] font-semibold text-ink">Kako čitati brojke</h2>
