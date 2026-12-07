@@ -116,8 +116,7 @@ export function ResultsPage() {
                 : "";
             return (
               <section key={questionnaire.slug} className="sheet px-4 py-4">
-                <p className="text-[13px] text-muted">{questionnaire.code}</p>
-                <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
                   {questionnaire.name}
                 </h2>
                 {reading ? (
@@ -168,7 +167,6 @@ export function ResultsPage() {
             <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
               {reactionModule.name}
             </h2>
-            <p className="mt-0.5 text-[13px] text-muted">{reactionModule.code}</p>
             <p className="mt-2 text-[15px] leading-[1.45] text-muted">{moduleMeasure(reactionModule.slug)}</p>
             {!session.reaction ? (
               <p className="mt-3 text-[15px] leading-[1.45] text-muted">
@@ -328,8 +326,7 @@ function StyleCard({ session }: { session: Session }) {
   const answered = Object.keys(session.answers.stil ?? {}).length;
   return (
     <section className="sheet px-4 py-4">
-      <p className="text-[13px] text-muted">{styleQuestionnaire.code}</p>
-      <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-ink">{styleQuestionnaire.name}</h2>
+      <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">{styleQuestionnaire.name}</h2>
       <p className="mt-3 text-[15px] leading-[1.45] text-muted">{moduleMeasure(styleQuestionnaire.slug)}</p>
       {closed ? (
         <p className="mt-3 text-[15px] leading-[1.45] text-muted">{closed}</p>
