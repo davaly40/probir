@@ -45,8 +45,8 @@ export function ResultsPage() {
         <p className="text-[13px] uppercase tracking-[0.04em] text-muted">{stamped}</p>
         <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.035em] text-ink">Sažetak</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-          Viši zbroj znači da se opisani obrazac javlja češće. Brojke služe razgovoru sa
-          stručnjakom i ne postavljaju dijagnozu.
+          Viši zbroj znači da se opisani obrazac javlja češće. Brojke daju razgovoru sa
+          stručnjakom konkretan početak.
         </p>
 
         <section className="sheet mt-6 px-4 py-4">
@@ -155,8 +155,8 @@ export function ResultsPage() {
         </div>
 
         <p className="mt-6 px-1 text-[13px] leading-[1.45] text-muted">
-          Stavke su sastavljene za ovaj alat. Nisu službeni upitnici ASRS, AQ ni RAADS-R.
-          Sažetak ne zamjenjuje klinički pregled.
+          Pitanja su pisana za Probir, običnim jezikom i s primjerom. Pokrivaju područja
+          o kojima se razgovara na pregledu. Dijagnozu postavlja stručnjak.
         </p>
 
         <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">

@@ -13,12 +13,12 @@ import type { Session } from "../lib/session";
 const pageTitle = "Probir: besplatna samoprocjena pažnje i autističnih obilježja";
 
 const pageDescription =
-  "Besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja. Primjer uz svako pitanje, test reakcije i PDF sažetak. Radi u pregledniku. Nije dijagnoza.";
+  "Besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja. Primjer uz svako pitanje, test reakcije i PDF sažetak za razgovor sa stručnjakom.";
 
 const questions = [
   {
     q: "Je li ovo dijagnoza?",
-    a: "Nije. Probir je samoprocjena. Zbroj kaže koliko se opisano javlja, a ne postavlja nalaz. Sažetak možete ponijeti na razgovor sa stručnjakom, ako ga odlučite potražiti.",
+    a: "Dijagnozu postavlja stručnjak. Probir prije toga složi vaše odgovore: koliko se pažnja, nemir, društvo, rutine i osjetila javljaju u vašem danu. Taj sažetak možete ponijeti na pregled.",
   },
   {
     q: "Moram li znati stručne nazive?",
@@ -33,8 +33,8 @@ const questions = [
     a: "Samo u ovom pregledniku, na ovom telefonu ili računalu. Ne šalju se na poslužitelj i nije potrebna prijava. Brisanje u sažetku uklanja unos s ovog uređaja.",
   },
   {
-    q: "Jesu li ovo službeni upitnici?",
-    a: "Nisu. Stavke su sastavljene za Probir i nisu službeni upitnici ASRS, AQ ni RAADS-R. Pokrivaju slična područja: pažnju, impulzivnost, društvo, komunikaciju, rutine i osjetila.",
+    q: "Zašto pitanja nisu prepisana iz poznatih obrazaca?",
+    a: "Obrasci poput ASRS, AQ i RAADS-R imaju zaštićen tekst i vežu se uz određeni postupak u ordinaciji. Probir zato ima vlastita pitanja, napisana običnim jezikom i s primjerom. Pokrivaju ista područja o kojima se na pregledu razgovara. Sažetak je uređen pregled za taj razgovor.",
   },
   {
     q: "Što znače brojke u sažetku?",
@@ -180,8 +180,8 @@ export function LandingPage() {
               </p>
               <p className="mt-3 text-[17px] leading-[1.5] text-muted">
                 Go/No-Go je kratka proba reakcije: kvadrat se dodirne, krug se preskoči.
-                Zbroj ne postavlja dijagnozu. Kaže je li se opisano javlja rijetko, povremeno
-                ili često.
+                Zbroj kaže javlja li se opisano rijetko, povremeno ili često, pa razgovor sa
+                stručnjakom ima odakle krenuti.
               </p>
             </div>
           </section>
@@ -283,11 +283,11 @@ export function LandingPage() {
                 </p>
               </div>
               <div className="px-4 py-4">
-                <h3 className="text-[17px] text-ink">Klinička granica</h3>
+                <h3 className="text-[17px] text-ink">Što sažetak jest</h3>
                 <p className="mt-1 text-[15px] leading-[1.45] text-muted">
-                  Ovo je samoprocjena, a ne pregled i ne dijagnoza. Pitanja su sastavljena
-                  za Probir i nisu službeni upitnici ASRS, AQ ni RAADS-R. Sažetak je
-                  podsjetnik za razgovor, ako ga odlučite potražiti.
+                  Sažetak slaže odgovore po područjima i kaže javlja li se obrazac rijetko,
+                  povremeno ili često. Pitanja su pisana za Probir, jasno i s primjerom, da
+                  pokriju ono o čemu se razgovara na pregledu. Dijagnozu postavlja stručnjak.
                 </p>
               </div>
             </div>

@@ -86,7 +86,7 @@ export async function downloadReport(session: Session) {
   paragraph(stamped, 10, muted);
   y += 1;
   paragraph(
-    "Viši zbroj znači da se opisani obrazac javlja češće. Brojke služe razgovoru sa stručnjakom. Ne postavljaju dijagnozu.",
+    "Viši zbroj znači da se opisani obrazac javlja češće. Brojke daju razgovoru sa stručnjakom konkretan početak.",
     10.5,
     ink,
   );
@@ -172,7 +172,7 @@ export async function downloadReport(session: Session) {
   y += 2;
   paragraph("Napomena", 13, ink, "bold");
   paragraph(
-    "Stavke su sastavljene za Probir. Nisu službeni upitnici ASRS, AQ ni RAADS-R. Sažetak nije medicinski nalaz i ne zamjenjuje klinički pregled.",
+    "Pitanja su pisana za Probir, običnim jezikom i s primjerom. Pokrivaju područja o kojima se razgovara na pregledu. Dijagnozu postavlja stručnjak.",
     10.5,
     muted,
   );
@@ -183,7 +183,7 @@ export async function downloadReport(session: Session) {
     doc.setFont("Inter", "normal");
     doc.setFontSize(8.5);
     doc.setTextColor(...muted);
-    doc.text("Besplatno. Nije medicinski proizvod.", margin, pageHeight - 8);
+    doc.text("Besplatno. Sažetak za razgovor sa stručnjakom.", margin, pageHeight - 8);
     doc.text(`${page} / ${pages}`, pageWidth - margin, pageHeight - 8, { align: "right" });
   }
 

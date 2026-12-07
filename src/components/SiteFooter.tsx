@@ -54,8 +54,8 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-10 border-t border-line pt-4 text-[13px] leading-[1.5] text-muted">
-          <p>Besplatno. Nije medicinski proizvod.</p>
-          <p>Stavke nisu službeni upitnici ASRS, AQ ni RAADS-R. Rezultat ne utvrđuje dijagnozu.</p>
+          <p>Besplatno. Pitanja su pisana za Probir i pokrivaju područja kliničkog razgovora.</p>
+          <p>Sažetak priprema razgovor sa stručnjakom. Dijagnozu postavlja stručnjak.</p>
         </div>
       </div>
     </footer>
