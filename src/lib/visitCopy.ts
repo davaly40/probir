@@ -1,5 +1,6 @@
+import { closedCopy } from "./access";
 import { moodQuestionnaires, questionnaires, sleepQuestionnaire, styleQuestionnaire, traumaQuestionnaire } from "./instruments";
-import { parameterLabel, readingKind } from "./parameters";
+import { moduleReading, parameterLabel, readingKind, sleepBesideAttention } from "./parameters";
 import { ageFrom, isParentReport, selfReportAge, traumaAge } from "./profile";
 import { styleReading } from "./style";
 import { scoreQuestionnaire } from "./scoring";
@@ -113,24 +114,41 @@ export function countedLines(lines: OverviewLine[]) {
   return lines.filter((line) => line.inCount !== false);
 }
 
-function joinList(items: string[]) {
-  if (items.length <= 1) return items[0] ?? "";
-  const last = items[items.length - 1];
-  return `${items.slice(0, -1).join(", ")} i ${last}`;
+const expressedQuestionnaires = [...questionnaires, ...moodQuestionnaires, traumaQuestionnaire];
+
+function sentenceCase(label: string) {
+  return `${label.charAt(0).toLocaleLowerCase("hr")}${label.slice(1)}`;
+}
+
+export function stoodOutLines(session: Session) {
+  const parent = isParentReport(session.profile);
+  const lines: string[] = [];
+  for (const questionnaire of expressedQuestionnaires) {
+    if (session.profile && closedCopy(questionnaire.slug, session.profile)) continue;
+    const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
+    if (!score.complete || score.band !== "high") continue;
+    const reading = moduleReading(questionnaire, score, parent);
+    let line = `${questionnaire.name}, ${sentenceCase(reading.label)}. ${reading.summary}`;
+    if (questionnaire.slug === "paznja") {
+      const sleep = scoreQuestionnaire(sleepQuestionnaire, session.answers.san);
+      if (sleep.complete) {
+        const note = sleepBesideAttention(sleep.band, parent);
+        if (note) line = `${line} ${note}`;
+      }
+    }
+    lines.push(line);
+  }
+  if (lines.length === 0) lines.push("Nijedno područje nije izraženo.");
+  const styleClosed = session.profile ? closedCopy(styleQuestionnaire.slug, session.profile) : "";
+  const style = styleClosed ? null : styleReading(styleQuestionnaire, session.answers.stil);
+  if (style) lines.push(`Osobnost: ${style.lines.map((line) => line.word).join(", ")}.`);
+  const reaction = session.reaction;
+  if (reaction && reaction.commissions > 0) {
+    lines.push(`Go/No-Go: ${reaction.commissions} od ${reaction.nogoTrials} dodira kad je trebalo stati.`);
+  }
+  return lines;
 }
 
 export function visitSentences(session: Session) {
-  const done = overviewLines(session)
-    .filter((line) => line.done)
-    .map((line) => line.name);
-  const first =
-    done.length === 0
-      ? "Nijedan dio još nije dovršen."
-      : `Dovršeno je ovo: ${joinList(done)}.`;
-  return [
-    first,
-    "Svaki dio mjeri drugo: učestalost, slaganje s rečenicom, razdoblje, težinu raspoloženja ili zaustavljanje. To nije postotak dijagnoze.",
-    "Sažetak nema vrijednost kliničkog nalaza. Dijagnozu postavlja stručnjak.",
-    "Pitanja prate područja iz kliničkog opisa ADHD-a, spektra autizma, depresivne epizode, tjeskobe i modela pet crta. Rečenice su hrvatske. Nisu preslika zaštićenog obrasca i nisu dijagnoza.",
-  ];
+  return [...stoodOutLines(session), "Sažetak nema vrijednost kliničkog nalaza. Dijagnozu postavlja stručnjak."];
 }

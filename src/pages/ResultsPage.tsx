@@ -15,7 +15,7 @@ import { styleReading } from "../lib/style";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
-import { countedLines, overviewLines, visitSentences } from "../lib/visitCopy";
+import { countedLines, overviewLines, stoodOutLines, visitSentences } from "../lib/visitCopy";
 
 export function ResultsPage() {
   const [session, setSession] = useState<Session>(() => loadSession());
@@ -83,6 +83,8 @@ export function ResultsPage() {
           </button>
         </div>
 
+        <StoodOut session={session} />
+
         <section className="sheet mt-8 px-4 py-4">
           <h2 className="text-[17px] font-semibold text-ink">O vama</h2>
           <p className="mt-2 text-[15px] leading-[1.45] text-muted">{profileSummary(session.profile)}</p>
@@ -91,13 +93,6 @@ export function ResultsPage() {
               {session.profile ? "Promijeni" : "Upiši godinu"}
             </Link>
           </p>
-        </section>
-
-        <section className="sheet mt-6 px-4 py-4">
-          <h2 className="text-[17px] font-semibold text-ink">Kako čitati brojke</h2>
-          <div className="mt-3">
-            <ScoreGuide />
-          </div>
         </section>
 
         <div className="mt-8 flex flex-col gap-3">
@@ -216,6 +211,13 @@ export function ResultsPage() {
           </section>
         </div>
 
+        <section className="sheet mt-6 px-4 py-4">
+          <h2 className="text-[17px] font-semibold text-ink">Kako čitati brojke</h2>
+          <div className="mt-3">
+            <ScoreGuide />
+          </div>
+        </section>
+
         <p className="mt-6 px-1 text-[13px] leading-[1.45] text-muted">
           Pitanja su pisana za Probir, običnim jezikom i s primjerom. Pokrivaju područja
           o kojima se razgovara na pregledu. Dijagnozu postavlja stručnjak.
@@ -250,6 +252,21 @@ export function ResultsPage() {
         <SiteFooter />
       </div>
     </div>
+  );
+}
+
+function StoodOut({ session }: { session: Session }) {
+  return (
+    <section className="sheet mt-6 px-4 py-4">
+      <h2 className="text-[17px] font-semibold text-ink">Što se izdvojilo</h2>
+      <ul className="mt-3 flex flex-col gap-3">
+        {stoodOutLines(session).map((line) => (
+          <li key={line} className="text-[15px] leading-[1.45] text-ink">
+            {line}
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

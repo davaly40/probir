@@ -7,7 +7,7 @@ import { styleReading } from "./style";
 import { reactionNotes } from "./reactionCopy";
 import { scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
-import { countedLines, overviewLines, visitSentences } from "./visitCopy";
+import { countedLines, overviewLines, stoodOutLines, visitSentences } from "./visitCopy";
 
 const ink: [number, number, number] = [28, 28, 30];
 const muted: [number, number, number] = [90, 96, 104];
@@ -107,11 +107,9 @@ export async function downloadReport(session: Session) {
   paragraph("Sažetak samoprocjene", 18, ink, "bold");
   paragraph(stamped, 10, muted);
   y += 1;
-  paragraph(
-    "Svaki dio mjeri drugo: učestalost, slaganje, razdoblje, težinu raspoloženja ili zaustavljanje. Brojke daju razgovoru sa stručnjakom konkretan početak.",
-    10.5,
-    ink,
-  );
+  paragraph("Što se izdvojilo", 13, ink, "bold");
+  for (const line of stoodOutLines(session)) paragraph(line, 10.5, ink);
+  y += 1;
   paragraph(profileSummary(session.profile), 10.5, ink);
   y += 2;
 
