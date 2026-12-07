@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass, textLinkClass } from "../lib/classes";
@@ -26,6 +27,33 @@ export function LandingPage() {
     return !scoreQuestionnaire(questionnaire, session.answers[slug]).complete;
   });
 
+  const rows = [
+    ...questionnaires.map((instrument) => {
+      const done = answeredCount(session, instrument.slug);
+      const total = instrument.items.length;
+      return {
+        key: instrument.slug,
+        href: `/procjena/${instrument.slug}`,
+        name: instrument.name,
+        gloss: instrument.gloss,
+        meta: `${instrument.minutes} min`,
+        done,
+        total,
+        action: done === 0 ? "Započni" : done === total ? "Pregledaj" : "Nastavi",
+      };
+    }),
+    {
+      key: reactionModule.slug,
+      href: "/procjena/reakcija",
+      name: reactionModule.name,
+      gloss: reactionModule.gloss,
+      meta: `${reactionModule.minutes} min`,
+      done: session.reaction ? reactionModule.trials : 0,
+      total: reactionModule.trials,
+      action: session.reaction ? "Ponovi" : "Započni",
+    },
+  ];
+
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader
@@ -41,19 +69,17 @@ export function LandingPage() {
         }
       />
       <main id="sadrzaj" className="flex-1">
-        <div className="mx-auto w-full max-w-3xl px-6 md:px-8">
-          <section className="pb-16 pt-14 md:pb-24 md:pt-20">
-            <h1 className="max-w-[22rem] text-[2rem] font-medium leading-[1.15] tracking-[-0.03em] text-ink sm:max-w-[40rem] sm:text-[2.75rem]">
+        <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
+          <section className="pb-8 pt-8 md:pb-12 md:pt-14">
+            <h1 className="max-w-[20rem] text-[34px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:max-w-[36rem] sm:text-[44px]">
               Samoprocjena pažnje i autističnih obilježja
             </h1>
-            <p className="mt-8 max-w-[38rem] text-[17px] leading-[1.65] text-ink">
-              Tri upitnika i kratki test reakcije mjere usredotočenost, impulzivnost,
-              društvene obrasce i osjetilnu osjetljivost. Unos ostaje u ovom
-              pregledniku, a na kraju možete ispisati sažetak za razgovor sa
-              stručnjakom.
+            <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
+              Tri upitnika i kratki test reakcije. Odgovor se sprema na ovom uređaju,
+              a sažetak možete ispisati za razgovor sa stručnjakom.
             </p>
             <Link
-              className={`${primaryActionClass} mt-10`}
+              className={`${primaryActionClass} mt-8 w-full sm:w-auto sm:min-w-56`}
               to={continueSlug ? `/procjena/${continueSlug}` : "/rezultat"}
             >
               {continueSlug
@@ -64,141 +90,62 @@ export function LandingPage() {
             </Link>
           </section>
 
-          <section
-            id="instrumenti"
-            className="scroll-mt-8 border-t border-line py-14 md:py-20"
-          >
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.02em] text-ink">
+          <section id="instrumenti" className="scroll-mt-20 pb-6">
+            <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
               Instrumenti
             </h2>
-            <p className="mt-3 max-w-[38rem] text-[16px] leading-[1.6] text-ink">
-              Svaki dio ispunjava se zasebno. Odgovor se sprema na ovom uređaju,
-              pa možete stati i nastaviti kasnije.
-            </p>
-
-            <div className="mt-10 hidden border-b border-line pb-3 md:grid md:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem_4.5rem_6.5rem] md:gap-x-4">
-              <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
-                Kod
-              </span>
-              <span className="font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
-                Instrument
-              </span>
-              <span className="text-right font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
-                Trajanje
-              </span>
-              <span className="text-right font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
-                Unos
-              </span>
-              <span className="sr-only">Radnja</span>
-            </div>
-
-            <ul className="max-md:mt-8 max-md:border-t max-md:border-line">
-              {questionnaires.map((instrument) => {
-                const done = answeredCount(session, instrument.slug);
+            <ul className="sheet overflow-hidden">
+              {rows.map((row) => {
+                const width = row.total === 0 ? 0 : Math.round((row.done / row.total) * 100);
                 return (
-                  <li
-                    key={instrument.slug}
-                    className="border-b border-line py-5 md:grid md:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem_4.5rem_6.5rem] md:items-baseline md:gap-x-4 md:py-4"
-                  >
-                    <p className="font-mono text-[13px] text-ink">{instrument.code}</p>
-                    <div className="mt-2 md:mt-0">
-                      <p className="text-[16px] leading-snug text-ink">
-                        {instrument.name}
-                      </p>
-                      <p className="mt-1 text-[14px] leading-snug text-muted">
-                        {instrument.gloss}
-                      </p>
-                    </div>
-                    <p className="mt-3 font-mono text-[13px] text-muted md:mt-0 md:text-right">
-                      <span className="md:hidden">Trajanje </span>
-                      {instrument.minutes} min
-                      <span className="md:hidden">
-                        {" "}
-                        · {done}/{instrument.items.length}
-                      </span>
-                    </p>
-                    <p className="hidden text-right font-mono text-[13px] text-muted md:block">
-                      {done}/{instrument.items.length}
-                    </p>
-                    <p className="mt-3 md:mt-0 md:text-right">
-                      <Link
-                        className="text-[14px] text-accent underline underline-offset-4"
-                        to={`/procjena/${instrument.slug}`}
-                      >
-                        {done === 0
-                          ? "Započni"
-                          : done === instrument.items.length
-                            ? "Pregledaj"
-                            : "Nastavi"}
-                        <span className="sr-only"> {instrument.name}</span>
-                      </Link>
-                    </p>
+                  <li key={row.key} className="border-b border-line last:border-b-0">
+                    <Link
+                      to={row.href}
+                      className="flex items-center gap-3 px-4 py-3.5 active:bg-canvas"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[17px] leading-snug text-ink">{row.name}</p>
+                        <p className="mt-0.5 text-[13px] leading-snug text-muted">{row.gloss}</p>
+                        <div className="mt-2 h-[3px] w-24 overflow-hidden rounded-full bg-fill">
+                          <div
+                            className="h-full rounded-full bg-accent"
+                            style={{ width: `${width}%` }}
+                          />
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <p className="text-[15px] tabular-nums text-muted">
+                          {row.done}/{row.total}
+                        </p>
+                        <p className="text-[12px] text-muted">{row.meta}</p>
+                        <p className="sr-only">{row.action}</p>
+                      </div>
+                      <Chevron />
+                    </Link>
                   </li>
                 );
               })}
-              <li className="border-b border-line py-5 md:grid md:grid-cols-[5.5rem_minmax(0,1fr)_5.5rem_4.5rem_6.5rem] md:items-baseline md:gap-x-4 md:py-4">
-                <p className="font-mono text-[13px] text-ink">{reactionModule.code}</p>
-                <div className="mt-2 md:mt-0">
-                  <p className="text-[16px] leading-snug text-ink">
-                    {reactionModule.name}
-                  </p>
-                  <p className="mt-1 text-[14px] leading-snug text-muted">
-                    {reactionModule.gloss}
-                  </p>
-                </div>
-                <p className="mt-3 font-mono text-[13px] text-muted md:mt-0 md:text-right">
-                  <span className="md:hidden">Trajanje </span>
-                  {reactionModule.minutes} min
-                  <span className="md:hidden">
-                    {" "}
-                    · {session?.reaction ? "gotovo" : "0"}/{reactionModule.trials}
-                  </span>
-                </p>
-                <p className="hidden text-right font-mono text-[13px] text-muted md:block">
-                  {session?.reaction ? reactionModule.trials : 0}/{reactionModule.trials}
-                </p>
-                <p className="mt-3 md:mt-0 md:text-right">
-                  <Link
-                    className="text-[14px] text-accent underline underline-offset-4"
-                    to="/procjena/reakcija"
-                  >
-                    {session?.reaction ? "Ponovi" : "Započni"}
-                    <span className="sr-only"> {reactionModule.name}</span>
-                  </Link>
-                </p>
-              </li>
             </ul>
-            <p className="mt-4 font-mono text-[12px] leading-relaxed text-muted">
-              N je broj odgovorenih stavki od ukupnog broja. Za Go/No-Go označava
-              broj pokušaja.
-            </p>
           </section>
 
-          <section
-            id="napomena"
-            className="scroll-mt-8 border-t border-line py-14 md:py-20"
-          >
-            <h2 className="text-[1.5rem] font-medium tracking-[-0.02em] text-ink">
+          <section id="napomena" className="scroll-mt-20 pb-4">
+            <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
               Napomena
             </h2>
-            <div className="mt-10 flex max-w-[40rem] flex-col gap-10">
-              <div>
-                <h3 className="font-mono text-[12px] text-muted">01 Privatnost</h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-ink">
-                  Odgovori se spremaju samo u ovom pregledniku. Ne šalju se na
-                  poslužitelj i ne vezuju se uz račun. Brisanjem unosa u sažetku
-                  nestaju s uređaja.
+            <div className="sheet overflow-hidden">
+              <div className="border-b border-line px-4 py-4">
+                <h3 className="text-[17px] text-ink">Privatnost</h3>
+                <p className="mt-1 text-[15px] leading-[1.45] text-muted">
+                  Odgovori ostaju samo u ovom pregledniku. Ne šalju se na poslužitelj.
+                  Brisanjem u sažetku nestaju s uređaja.
                 </p>
               </div>
-              <div>
-                <h3 className="font-mono text-[12px] text-muted">
-                  02 Klinička granica
-                </h3>
-                <p className="mt-3 text-[16px] leading-[1.65] text-ink">
-                  Probir je alat za samoprocjenu, a ne dijagnostički postupak.
-                  Stavke su sastavljene za ovaj alat. Nisu službeni upitnici ASRS,
-                  AQ ni RAADS-R. Rezultat ne utvrđuje dijagnozu i ne zamjenjuje
-                  klinički pregled.
+              <div className="px-4 py-4">
+                <h3 className="text-[17px] text-ink">Klinička granica</h3>
+                <p className="mt-1 text-[15px] leading-[1.45] text-muted">
+                  Probir je alat za samoprocjenu. Stavke su sastavljene za ovaj alat i
+                  nisu službeni upitnici ASRS, AQ ni RAADS-R. Rezultat ne utvrđuje
+                  dijagnozu.
                 </p>
               </div>
             </div>

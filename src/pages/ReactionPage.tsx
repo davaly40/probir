@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, textLinkClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
 import { loadSession, saveSession } from "../lib/session";
 import type { ReactionResult } from "../lib/session";
@@ -207,67 +207,66 @@ export function ReactionPage() {
                 Sažetak
               </Link>
               <Link className={textLinkClass} to="/">
-                Na popis
+                Početna
               </Link>
             </>
           }
         />
       </div>
-      <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-6 pb-24 pt-12 md:px-8 md:pt-16">
-        <div className="flex items-baseline justify-between gap-6 border-b border-line pb-4">
-          <p className="font-mono text-[13px] text-ink">{reactionModule.code}</p>
-          <p className="font-mono text-[13px] text-muted">
+      <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-6 md:px-8">
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-[15px] font-semibold text-ink">{reactionModule.name}</p>
+          <p className="text-[15px] tabular-nums text-muted">
             {phase === "intro" || phase === "ready"
-              ? `00 / ${String(reactionModule.trials).padStart(2, "0")}`
+              ? `0 / ${reactionModule.trials}`
               : phase === "done"
-                ? `${String(result.trials).padStart(2, "0")} / ${String(result.trials).padStart(2, "0")}`
-                : `${String(Math.min(index + 1, total)).padStart(2, "0")} / ${String(total).padStart(2, "0")}`}
+                ? `${result.trials} / ${result.trials}`
+                : `${Math.min(index + 1, total)} / ${total}`}
           </p>
         </div>
-        <p className="mt-3 text-[14px] text-muted">{reactionModule.name}</p>
 
         {phase === "intro" ? (
           <>
-            <h1 className="mt-12 max-w-[36rem] text-[1.75rem] font-medium leading-[1.28] tracking-[-0.022em] text-ink md:text-[2rem]">
-              Dodirnite zaslon kad vidite kvadrat. Krug preskočite.
+            <h1 className="mt-8 max-w-[24rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink">
+              Kvadrat dodirnite. Krug preskočite.
             </h1>
-            <p className="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-ink">
-              Prvo ide kratka vježba s povratnom informacijom. Zatim slijedi {reactionModule.trials} pokušaja bez
-              povratne informacije. Mjeri se brzina i broj pogrešnih dodira.
+            <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
+              Prvo ide kratka vježba. Zatim slijedi {reactionModule.trials} pokušaja. Mjeri se
+              brzina i broj pogrešnih dodira.
             </p>
-            <div className="mt-10 flex items-end gap-10">
+            <div className="sheet mt-6 flex gap-8 px-5 py-5">
               <figure>
-                <div className="size-20 bg-accent" />
-                <figcaption className="mt-3 font-mono text-[12px] text-muted">Kvadrat: dodir</figcaption>
+                <div className="size-16 rounded-[8px] bg-accent" />
+                <figcaption className="mt-2 text-[13px] text-muted">Kvadrat: dodir</figcaption>
               </figure>
               <figure>
-                <div className="size-20 rounded-full border-2 border-accent" />
-                <figcaption className="mt-3 font-mono text-[12px] text-muted">Krug: ništa</figcaption>
+                <div className="size-16 rounded-full border-[3px] border-accent" />
+                <figcaption className="mt-2 text-[13px] text-muted">Krug: ništa</figcaption>
               </figure>
             </div>
-            <button type="button" className={`${primaryActionClass} mt-10`} onClick={() => begin(true)}>
+            <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={() => begin(true)}>
               Započni vježbu
             </button>
           </>
         ) : phase === "ready" ? (
           <>
-            <h1 className="mt-12 text-[1.75rem] font-medium tracking-[-0.03em] text-ink md:text-[2rem]">
+            <h1 className="mt-8 text-[34px] font-semibold tracking-[-0.035em] text-ink">
               Vježba je gotova
             </h1>
-            <p className="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-ink">
-              Slijedi {reactionModule.trials} pokušaja. Više nema povratne informacije. Kvadrat i
-              dalje traži dodir, krug se preskače.
+            <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
+              Slijedi {reactionModule.trials} pokušaja, bez povratne informacije. Kvadrat i dalje
+              traži dodir, krug se preskače.
             </p>
-            <button type="button" className={`${primaryActionClass} mt-10`} onClick={() => begin(false)}>
+            <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={() => begin(false)}>
               Započni test
             </button>
           </>
         ) : phase === "done" ? (
           <>
-            <h1 className="mt-12 text-[1.75rem] font-medium tracking-[-0.03em] text-ink md:text-[2rem]">
+            <h1 className="mt-8 text-[34px] font-semibold tracking-[-0.035em] text-ink">
               Test je završen
             </h1>
-            <dl className="mt-8 max-w-[28rem] border-t border-line">
+            <dl className="sheet mt-6 px-4">
               <ResultRow label="Pogoci" value={`${result.hits} / ${result.goTrials}`} />
               <ResultRow label="Propušteni kvadrati" value={String(result.omissions)} />
               <ResultRow label="Dodiri na krug" value={`${result.commissions} / ${result.nogoTrials}`} />
@@ -276,11 +275,11 @@ export function ReactionPage() {
                 value={result.meanRtMs === null ? "nema pogodaka" : `${result.meanRtMs} ms`}
               />
             </dl>
-            <div className="no-print mt-10 flex flex-wrap gap-6">
+            <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
               <Link className={primaryActionClass} to="/rezultat">
                 Otvori sažetak
               </Link>
-              <button type="button" className={`${textLinkClass} self-center`} onClick={() => begin(false)}>
+              <button type="button" className={secondaryActionClass} onClick={() => begin(false)}>
                 Ponovi test
               </button>
             </div>
@@ -292,18 +291,18 @@ export function ReactionPage() {
               event.preventDefault();
               respond();
             }}
-            className="mt-12 flex min-h-[50vh] w-full touch-none flex-col items-center justify-center border border-line text-center"
+            className="sheet mt-6 flex min-h-[52vh] w-full touch-none flex-col items-center justify-center text-center"
           >
             <span className="sr-only">
               {kind === "go" ? "Kvadrat, dodirnite" : kind === "nogo" ? "Krug, preskočite" : "Pauza"}
             </span>
-            {kind === "go" ? <span className="size-28 bg-accent" aria-hidden="true" /> : null}
+            {kind === "go" ? <span className="size-28 rounded-[12px] bg-accent" aria-hidden="true" /> : null}
             {kind === "nogo" ? (
-              <span className="size-28 rounded-full border-2 border-accent" aria-hidden="true" />
+              <span className="size-28 rounded-full border-[3px] border-accent" aria-hidden="true" />
             ) : null}
-            {feedback ? <span className="max-w-[16rem] text-[16px] text-ink">{feedback}</span> : null}
+            {feedback ? <span className="max-w-[16rem] text-[17px] text-ink">{feedback}</span> : null}
             {active ? (
-              <span className="mt-8 font-mono text-[12px] text-muted">
+              <span className="mt-8 text-[13px] font-semibold uppercase tracking-[0.04em] text-muted">
                 {practice ? "Vježba" : "Test"}
               </span>
             ) : null}
@@ -316,9 +315,9 @@ export function ReactionPage() {
 
 function ResultRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-6 border-b border-line py-3">
-      <dt className="text-[15px] text-ink">{label}</dt>
-      <dd className="font-mono text-[14px] text-ink">{value}</dd>
+    <div className="flex items-baseline justify-between gap-6 border-b border-line py-3 last:border-b-0">
+      <dt className="text-[17px] text-ink">{label}</dt>
+      <dd className="text-[17px] tabular-nums text-muted">{value}</dd>
     </div>
   );
 }

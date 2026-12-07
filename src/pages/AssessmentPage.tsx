@@ -1,16 +1,13 @@
 import { useEffect, useId, useRef, useState } from "react";
 import type { RefObject } from "react";
 import { Link, useParams } from "react-router-dom";
+import { Check } from "../components/Icons";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, textLinkClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
-
-function pad(value: number) {
-  return String(value).padStart(2, "0");
-}
 
 export function AssessmentPage() {
   const { slug } = useParams();
@@ -18,7 +15,7 @@ export function AssessmentPage() {
 
   useEffect(() => {
     document.title = questionnaire
-      ? `${questionnaire.code}: Probir`
+      ? `${questionnaire.name}: Probir`
       : "Nepoznat instrument: Probir";
   }, [questionnaire]);
 
@@ -28,18 +25,18 @@ export function AssessmentPage() {
         <SiteHeader
           nav={
             <Link className={textLinkClass} to="/">
-              Na popis
+              Početna
             </Link>
           }
         />
-        <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-6 py-20 md:px-8">
-          <h1 className="text-[2rem] font-medium tracking-[-0.03em] text-ink">
+        <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 py-16 md:px-8">
+          <h1 className="text-[34px] font-semibold tracking-[-0.03em] text-ink">
             Instrument nije u popisu
           </h1>
-          <p className="mt-6 max-w-[36rem] text-[16px] leading-[1.65] text-ink">
+          <p className="mt-3 max-w-[36rem] text-[17px] leading-snug text-muted">
             Vratite se na popis i odaberite jedan od modula.
           </p>
-          <Link className={`${primaryActionClass} mt-10`} to="/">
+          <Link className={`${primaryActionClass} mt-8 w-full sm:w-auto`} to="/">
             Natrag na popis
           </Link>
         </main>
@@ -53,6 +50,7 @@ export function AssessmentPage() {
 function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const advanceTimer = useRef<number | null>(null);
   const headingId = useId();
   const previousStep = useRef<number | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
@@ -68,10 +66,14 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
   const done = step >= total;
   const item = questionnaire.items[step];
   const selectedKey = item ? answers[item.id] : undefined;
-  const selectedIndex = questionnaire.scale.findIndex(
-    (option) => option.key === selectedKey,
-  );
+  const selectedIndex = questionnaire.scale.findIndex((option) => option.key === selectedKey);
   const progress = done ? 100 : Math.round(((step + 1) / total) * 100);
+
+  useEffect(() => {
+    return () => {
+      if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     if (previousStep.current === null) {
@@ -89,23 +91,36 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
     saveSession(session);
   }
 
-  function select(index: number) {
+  function queueAdvance(fromStep: number) {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
+    advanceTimer.current = window.setTimeout(() => {
+      setStep((current) => (current === fromStep ? Math.min(total, current + 1) : current));
+    }, 260);
+  }
+
+  function select(index: number, advance: boolean) {
     const option = questionnaire.scale[index];
     const current = questionnaire.items[step];
     if (!option || !current) return;
     const next = { ...answers, [current.id]: option.key };
     setAnswers(next);
     persist(next);
+    if (advance) {
+      queueAdvance(step);
+      return;
+    }
     optionRefs.current[index]?.focus();
   }
 
   function goNext() {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     const current = questionnaire.items[step];
     if (!current || !answers[current.id]) return;
     setStep((value) => Math.min(total, value + 1));
   }
 
   function goPrev() {
+    if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     setStep((value) => Math.max(0, value - 1));
   }
 
@@ -122,11 +137,13 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
 
       if (event.key === "ArrowLeft") {
         event.preventDefault();
+        if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
         setStep((value) => Math.max(0, value - 1));
         return;
       }
       if (event.key === "Enter" || event.key === "ArrowRight") {
         event.preventDefault();
+        if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
         const current = questionnaire.items[step];
         if (!current || !answers[current.id]) return;
         setStep((value) => Math.min(total, value + 1));
@@ -142,14 +159,14 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
               ? 0
               : count - 1
             : (selectedIndex + direction + count) % count;
-        select(next);
+        select(next, false);
         return;
       }
       if (/^[1-9]$/.test(event.key)) {
         const picked = Number(event.key) - 1;
         if (picked >= 0 && picked < questionnaire.scale.length) {
           event.preventDefault();
-          select(picked);
+          select(picked, true);
         }
       }
     }
@@ -163,46 +180,40 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
 
   return (
     <div className="min-h-screen">
-      <div
-        className="no-print fixed inset-x-0 top-0 z-20 h-[2px] bg-line"
-        role="progressbar"
-        aria-label="Napredak kroz modul"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={progress}
-        aria-valuetext={done ? "Završeno" : `${Math.min(step + 1, total)} od ${total}`}
-      >
-        <div className="h-full bg-accent" style={{ width: `${progress}%` }} />
-      </div>
+      <SiteHeader
+        nav={
+          <>
+            <Link className={textLinkClass} to="/rezultat">
+              Sažetak
+            </Link>
+            <Link className={textLinkClass} to="/">
+              Početna
+            </Link>
+          </>
+        }
+      />
 
-      <div className="no-print">
-        <SiteHeader
-          nav={
-            <>
-              <Link className={textLinkClass} to="/rezultat">
-                Sažetak
-              </Link>
-              <Link className={textLinkClass} to="/">
-                Na popis
-              </Link>
-            </>
-          }
-        />
-      </div>
-
-      <main
-        id="sadrzaj"
-        className="mx-auto w-full max-w-3xl px-6 pb-24 pt-12 md:px-8 md:pt-16"
-      >
-        <div className="flex items-baseline justify-between gap-6 border-b border-line pb-4">
-          <p className="font-mono text-[13px] text-ink">{questionnaire.code}</p>
-          <p className="font-mono text-[13px] text-muted">
-            {pad(done ? total : step + 1)}
-            <span> / </span>
-            {pad(total)}
+      <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 pb-32 pt-6 md:px-8">
+        <div className="flex items-baseline justify-between gap-4">
+          <p className="text-[15px] font-semibold text-ink">{questionnaire.name}</p>
+          <p className="text-[15px] tabular-nums text-muted">
+            {done ? total : step + 1} od {total}
           </p>
         </div>
-        <p className="mt-3 text-[14px] text-muted">{questionnaire.name}</p>
+        <div
+          className="mt-3 h-1 overflow-hidden rounded-full bg-fill"
+          role="progressbar"
+          aria-label="Napredak kroz modul"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          aria-valuetext={done ? "Završeno" : `${Math.min(step + 1, total)} od ${total}`}
+        >
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-300"
+            style={{ width: `${progress}%` }}
+          />
+        </div>
 
         {done ? (
           <Complete
@@ -214,27 +225,23 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
             onReview={() => setStep(0)}
           />
         ) : item ? (
-          <>
-            <p className="mt-10 font-mono text-[12px] uppercase tracking-[0.06em] text-muted">
+          <div key={item.id} className="question-in">
+            <p className="mt-8 text-[13px] font-semibold uppercase tracking-[0.04em] text-accent">
               {item.domain}
             </p>
             <h1
               id={headingId}
               ref={headingRef}
               tabIndex={-1}
-              className="shell-heading mt-3 max-w-[40rem] text-[1.65rem] font-medium leading-[1.3] tracking-[-0.022em] text-ink md:text-[2rem]"
+              className="shell-heading mt-2 text-[28px] font-semibold leading-[1.2] tracking-[-0.03em] text-ink"
             >
               {item.text}
             </h1>
-            <div
-              role="radiogroup"
-              aria-labelledby={headingId}
-              className="mt-10 border-t border-line"
-            >
+            <p className="mt-3 text-[15px] text-muted">Dodirnite odgovor. Sljedeće pitanje dolazi samo.</p>
+            <div role="radiogroup" aria-labelledby={headingId} className="mt-6 flex flex-col gap-2">
               {questionnaire.scale.map((option, index) => {
                 const selected = option.key === selectedKey;
-                const tabIndex =
-                  selectedIndex < 0 ? (index === 0 ? 0 : -1) : selected ? 0 : -1;
+                const tabIndex = selectedIndex < 0 ? (index === 0 ? 0 : -1) : selected ? 0 : -1;
                 return (
                   <button
                     key={option.key}
@@ -245,52 +252,50 @@ function QuestionnaireRun({ questionnaire }: { questionnaire: Questionnaire }) {
                     role="radio"
                     aria-checked={selected}
                     tabIndex={tabIndex}
-                    onClick={() => select(index)}
-                    className={`flex min-h-14 w-full items-center gap-4 border-b border-line py-3 text-left ${
-                      selected ? "text-accent" : "text-ink"
+                    onClick={() => select(index, true)}
+                    className={`flex min-h-14 w-full items-center gap-3 rounded-[14px] px-4 text-left transition-[transform,background-color,color] duration-150 active:scale-[0.99] ${
+                      selected ? "bg-accent text-white" : "bg-paper text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)]"
                     }`}
                   >
-                    <span className="w-8 shrink-0 font-mono text-[13px]">
+                    <span
+                      className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular-nums ${
+                        selected ? "bg-white/20 text-white" : "bg-canvas text-muted"
+                      }`}
+                    >
                       {index + 1}
                     </span>
-                    <span className="flex-1 text-[16px] leading-snug">{option.label}</span>
-                    <span
-                      aria-hidden="true"
-                      className={`size-2.5 shrink-0 border ${
-                        selected ? "border-accent bg-accent" : "border-ink bg-transparent"
-                      }`}
-                    />
+                    <span className="flex-1 text-[17px] leading-snug">{option.label}</span>
+                    {selected ? <Check /> : <span className="size-[18px] shrink-0" aria-hidden="true" />}
                   </button>
                 );
               })}
             </div>
-          </>
+          </div>
         ) : null}
+      </main>
 
-        {!done ? (
-          <div className="no-print sticky bottom-0 z-10 mt-10 flex items-center justify-between gap-4 border-t border-line bg-paper py-4">
+      {!done ? (
+        <div className="no-print fixed inset-x-0 bottom-0 z-20 border-t border-black/5 bg-canvas px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+          <div className="mx-auto flex w-full max-w-3xl gap-3">
             <button
               type="button"
               onClick={goPrev}
               disabled={step === 0}
-              className="text-left text-[14px] text-ink disabled:cursor-not-allowed disabled:text-muted"
+              className={secondaryActionClass}
             >
               Natrag
             </button>
-            <p className="hidden flex-1 text-center font-mono text-[12px] text-muted sm:block">
-              {`1-${questionnaire.scale.length} odabir, strelice, Enter dalje`}
-            </p>
             <button
               type="button"
               onClick={goNext}
               disabled={!selectedKey}
-              className={primaryActionClass}
+              className={`${primaryActionClass} flex-1`}
             >
               {step === total - 1 ? "Završi" : "Dalje"}
             </button>
           </div>
-        ) : null}
-      </main>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -311,34 +316,37 @@ function Complete({
   onReview: () => void;
 }) {
   return (
-    <>
+    <div className="question-in mt-8">
       <h1
         ref={headingRef}
         tabIndex={-1}
-        className="shell-heading mt-12 text-[1.75rem] font-medium tracking-[-0.03em] text-ink md:text-[2rem]"
+        className="shell-heading text-[34px] font-semibold tracking-[-0.03em] text-ink"
       >
         Modul je ispunjen
       </h1>
-      <p className="mt-6 font-mono text-[14px] text-ink">
-        Zbroj {points} / {max}
-      </p>
-      <p className="mt-4 max-w-[38rem] text-[16px] leading-[1.65] text-ink">
-        Odgovori za modul {name} su spremljeni. Viši zbroj znači da su opisani
-        obrasci češći. Tumačenje stoji u sažetku.
-      </p>
-      <div className="no-print mt-10 flex flex-wrap gap-6">
+      <div className="sheet mt-6 px-5 py-6">
+        <p className="text-[15px] text-muted">{name}</p>
+        <p className="mt-1 text-[40px] font-semibold tabular-nums tracking-[-0.04em] text-ink">
+          {points}
+          <span className="text-[20px] font-medium text-muted"> / {max}</span>
+        </p>
+        <p className="mt-2 text-[15px] leading-snug text-muted">
+          Viši zbroj znači da su opisani obrasci češći. Tumačenje stoji u sažetku.
+        </p>
+      </div>
+      <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
         <Link className={primaryActionClass} to="/rezultat">
           Otvori sažetak
         </Link>
-        <button type="button" className={`${textLinkClass} self-center`} onClick={onReview}>
-          Pregledaj odgovore
-        </button>
         {nextSlug ? (
-          <Link className={`${textLinkClass} self-center`} to={`/procjena/${nextSlug}`}>
+          <Link className={secondaryActionClass} to={`/procjena/${nextSlug}`}>
             Sljedeći modul
           </Link>
         ) : null}
+        <button type="button" className={`${textLinkClass} self-start py-2`} onClick={onReview}>
+          Pregledaj odgovore
+        </button>
       </div>
-    </>
+    </div>
   );
 }

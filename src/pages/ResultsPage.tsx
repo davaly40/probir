@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass, textLinkClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
 import { bandLabel, scoreQuestionnaire } from "../lib/scoring";
 import type { Band } from "../lib/scoring";
@@ -35,80 +35,73 @@ export function ResultsPage() {
         <SiteHeader
           nav={
             <Link className={textLinkClass} to="/">
-              Na popis
+              Početna
             </Link>
           }
         />
       </div>
-      <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-6 py-14 md:px-8 md:py-20">
-        <p className="font-mono text-[12px] text-muted">Probir · {stamped}</p>
-        <h1 className="mt-4 text-[2rem] font-medium tracking-[-0.03em] text-ink md:text-[2.5rem]">
-          Sažetak samoprocjene
-        </h1>
-        <p className="mt-6 max-w-[38rem] text-[16px] leading-[1.65] text-ink">
+      <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
+        <p className="text-[13px] uppercase tracking-[0.04em] text-muted">{stamped}</p>
+        <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.035em] text-ink">Sažetak</h1>
+        <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
           Viši zbroj znači da su opisani obrasci češći. Brojke služe razgovoru sa
-          stručnjakom. Ne postavljaju dijagnozu.
+          stručnjakom i ne postavljaju dijagnozu.
         </p>
 
-        <div className="mt-12 flex flex-col gap-12">
+        <div className="mt-8 flex flex-col gap-3">
           {questionnaires.map((questionnaire) => {
             const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
             return (
-              <section key={questionnaire.slug} className="border-t border-line pt-6">
-                <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-ink">
-                    {questionnaire.name}
-                  </h2>
-                  <p className="font-mono text-[13px] text-muted">{questionnaire.code}</p>
+              <section key={questionnaire.slug} className="sheet px-4 py-4">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                      {questionnaire.name}
+                    </h2>
+                    <p className="mt-0.5 text-[13px] text-muted">{questionnaire.code}</p>
+                  </div>
+                  {score.complete ? (
+                    <p className="text-right">
+                      <span className="block text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
+                        {score.points}
+                      </span>
+                      <span className="text-[13px] tabular-nums text-muted">od {score.max}</span>
+                    </p>
+                  ) : null}
                 </div>
                 {score.answered === 0 ? (
-                  <p className="mt-4 text-[15px] text-muted">Modul još nije započet.</p>
-                ) : (
+                  <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
+                ) : score.complete ? (
                   <>
-                    <p className="mt-4 font-mono text-[14px] text-ink">
-                      {score.complete ? (
-                        <>
-                          {score.points} / {score.max}
-                          <span className={`ml-3 ${tone(score.band)}`}>{bandLabel(score.band)}</span>
-                        </>
-                      ) : (
-                        <span className="text-muted">
-                          Djelomičan unos, {score.answered} od {score.total}
-                        </span>
-                      )}
+                    <p className={`mt-2 text-[15px] font-semibold ${tone(score.band)}`}>
+                      {bandLabel(score.band)}
                     </p>
-                    {score.complete ? (
-                      <p className="mt-1 font-mono text-[12px] text-muted">
-                        {score.answered} / {score.total} stavki
-                      </p>
-                    ) : null}
-                    {score.complete ? (
-                      <dl className="mt-5">
-                        {score.domains.map((domain) => (
-                          <div
-                            key={domain.domain}
-                            className="grid grid-cols-[6.5rem_1fr_3.75rem] items-center gap-3 py-2 sm:grid-cols-[8.5rem_1fr_4.5rem]"
-                          >
-                            <dt className="text-[14px] text-ink">{domain.domain}</dt>
-                            <dd className="h-[2px] bg-line" aria-hidden="true">
-                              <div
-                                className="h-[2px] bg-accent"
-                                style={{
-                                  width: `${domain.max === 0 ? 0 : Math.round((domain.points / domain.max) * 100)}%`,
-                                }}
-                              />
-                            </dd>
-                            <dd className="text-right font-mono text-[12px] text-muted">
-                              {domain.points}/{domain.max}
-                            </dd>
-                          </div>
-                        ))}
-                      </dl>
-                    ) : null}
+                    <dl className="mt-4">
+                      {score.domains.map((domain) => (
+                        <div key={domain.domain} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 py-1.5">
+                          <dt className="text-[15px] text-ink">{domain.domain}</dt>
+                          <dd className="h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true">
+                            <div
+                              className="h-full rounded-full bg-accent"
+                              style={{
+                                width: `${domain.max === 0 ? 0 : Math.round((domain.points / domain.max) * 100)}%`,
+                              }}
+                            />
+                          </dd>
+                          <dd className="text-right text-[13px] tabular-nums text-muted">
+                            {domain.points}/{domain.max}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
                   </>
+                ) : (
+                  <p className="mt-3 text-[15px] text-muted">
+                    Djelomičan unos, {score.answered} od {score.total}
+                  </p>
                 )}
                 <p className="no-print mt-3">
-                  <Link className="text-[14px] text-accent" to={`/procjena/${questionnaire.slug}`}>
+                  <Link className="text-[17px] font-semibold text-accent" to={`/procjena/${questionnaire.slug}`}>
                     {score.complete ? "Pregledaj odgovore" : score.answered ? "Nastavi" : "Započni"}
                   </Link>
                 </p>
@@ -116,17 +109,15 @@ export function ResultsPage() {
             );
           })}
 
-          <section className="border-t border-line pt-6">
-            <div className="flex items-baseline justify-between gap-4">
-              <h2 className="text-[1.25rem] font-medium tracking-[-0.02em] text-ink">
-                {reactionModule.name}
-              </h2>
-              <p className="font-mono text-[13px] text-muted">{reactionModule.code}</p>
-            </div>
+          <section className="sheet px-4 py-4">
+            <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
+              {reactionModule.name}
+            </h2>
+            <p className="mt-0.5 text-[13px] text-muted">{reactionModule.code}</p>
             {!session.reaction ? (
-              <p className="mt-4 text-[15px] text-muted">Test još nije napravljen.</p>
+              <p className="mt-3 text-[15px] text-muted">Test još nije napravljen.</p>
             ) : (
-              <dl className="mt-4">
+              <dl className="mt-3">
                 <Line label="Pogoci" value={`${session.reaction.hits} / ${session.reaction.goTrials}`} />
                 <Line label="Propušteni kvadrati" value={String(session.reaction.omissions)} />
                 <Line
@@ -136,27 +127,25 @@ export function ResultsPage() {
                 <Line
                   label="Srednje vrijeme"
                   value={
-                    session.reaction.meanRtMs === null
-                      ? "nema pogodaka"
-                      : `${session.reaction.meanRtMs} ms`
+                    session.reaction.meanRtMs === null ? "nema pogodaka" : `${session.reaction.meanRtMs} ms`
                   }
                 />
               </dl>
             )}
             <p className="no-print mt-3">
-              <Link className="text-[14px] text-accent" to="/procjena/reakcija">
+              <Link className="text-[17px] font-semibold text-accent" to="/procjena/reakcija">
                 {session.reaction ? "Ponovi test" : "Započni test"}
               </Link>
             </p>
           </section>
         </div>
 
-        <p className="mt-12 max-w-[40rem] border-t border-line pt-6 text-[15px] leading-[1.65] text-ink">
-          Stavke su sastavljene za ovaj alat. Nisu službeni upitnici ASRS, AQ ni
-          RAADS-R. Sažetak ne zamjenjuje klinički pregled.
+        <p className="mt-6 px-1 text-[13px] leading-[1.45] text-muted">
+          Stavke su sastavljene za ovaj alat. Nisu službeni upitnici ASRS, AQ ni RAADS-R.
+          Sažetak ne zamjenjuje klinički pregled.
         </p>
 
-        <div className="no-print mt-8 flex flex-wrap items-center gap-6">
+        <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
           <button type="button" className={primaryActionClass} onClick={() => window.print()}>
             Ispiši sažetak
           </button>
@@ -164,7 +153,7 @@ export function ResultsPage() {
             <>
               <button
                 type="button"
-                className="text-[14px] text-note"
+                className="inline-flex min-h-[50px] items-center justify-center rounded-[14px] bg-white px-5 text-[17px] font-semibold text-danger"
                 onClick={() => {
                   clearSession();
                   setSession(loadSession());
@@ -173,16 +162,12 @@ export function ResultsPage() {
               >
                 Da, obriši unos
               </button>
-              <button
-                type="button"
-                className={textLinkClass}
-                onClick={() => setConfirmClear(false)}
-              >
+              <button type="button" className={secondaryActionClass} onClick={() => setConfirmClear(false)}>
                 Odustani
               </button>
             </>
           ) : (
-            <button type="button" className={textLinkClass} onClick={() => setConfirmClear(true)}>
+            <button type="button" className={secondaryActionClass} onClick={() => setConfirmClear(true)}>
               Obriši unos na ovom uređaju
             </button>
           )}
@@ -197,9 +182,9 @@ export function ResultsPage() {
 
 function Line({ label, value }: { label: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-6 border-b border-line py-2">
-      <dt className="text-[15px] text-ink">{label}</dt>
-      <dd className="font-mono text-[14px] text-ink">{value}</dd>
+    <div className="flex items-baseline justify-between gap-6 border-b border-line py-2.5 last:border-b-0">
+      <dt className="text-[17px] text-ink">{label}</dt>
+      <dd className="text-[17px] tabular-nums text-muted">{value}</dd>
     </div>
   );
 }

@@ -1,21 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-paper: #f4f7fa;
-  --color-ink: #102033;
-  --color-muted: #3e5163;
-  --color-line: #d3dde6;
-  --color-accent: #0c447c;
-  --color-accent-press: #08345e;
-  --color-good: #0f5c4c;
-  --color-note: #7a4e12;
+  --color-canvas: #f2f2f7;
+  --color-paper: #ffffff;
+  --color-ink: #1c1c1e;
+  --color-muted: #6e6e73;
+  --color-line: #e5e5ea;
+  --color-fill: #e5e5ea;
+  --color-disabled: #8e8e93;
+  --color-accent: #007aff;
+  --color-accent-press: #0062cc;
+  --color-good: #1b7f3a;
+  --color-note: #b45309;
+  --color-danger: #d70015;
 }
 
 @layer base {
   html {
-    background-color: var(--color-paper);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     color-scheme: light;
     font-family: var(--font-sans);
@@ -26,13 +30,13 @@
   body {
     margin: 0;
     min-height: 100vh;
-    background-color: var(--color-paper);
+    background-color: var(--color-canvas);
     color: var(--color-ink);
   }
 
   ::selection {
     background: var(--color-accent);
-    color: var(--color-paper);
+    color: #fff;
   }
 
   :focus-visible {
@@ -49,6 +53,12 @@
 @layer utilities {
   .font-mono {
     font-variant-numeric: tabular-nums;
+  }
+
+  .sheet {
+    background: var(--color-paper);
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
   }
 }
 
@@ -78,6 +88,7 @@
   white-space: normal;
   background: var(--color-paper);
   color: var(--color-ink);
+  border-radius: 10px;
 }
 
 .shell-heading:focus,
@@ -86,7 +97,28 @@
 }
 
 [role="radio"]:focus-visible {
-  outline-offset: -2px;
+  outline-offset: 2px;
+}
+
+@keyframes question-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.question-in {
+  animation: question-in 240ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .question-in {
+    animation: none;
+  }
 }
 
 @media print {
@@ -100,6 +132,11 @@
 
   .no-print {
     display: none !important;
+  }
+
+  .sheet {
+    border: 1px solid #d1d1d6;
+    break-inside: avoid;
   }
 
   a {
