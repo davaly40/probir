@@ -24,8 +24,8 @@ export function TermsPage() {
   return (
     <Frame title="Uvjeti korištenja">
       <p>
-        Probir je besplatan alat u pregledniku za samoprocjenu pažnje, impulzivnosti i autističnih
-        obilježja. Rješavanje i dobivanje rezultata su besplatni, bez prijave i bez naknade na kraju.
+        Probir je besplatan alat u pregledniku za samoprocjenu pažnje, autističnih obilježja,
+        raspoloženja, tjeskobe i osobnosti. Rješavanje i dobivanje rezultata su besplatni, bez prijave i bez naknade na kraju.
         Čine ga tri upitnika i kratki test reakcije. Osoba koja odgovara o sebi može
         zasebno ispuniti raspoloženje i tjeskobu. San ide uz pažnju. Trauma je od šesnaeste
         godine, bez priče o događaju. Osobnost opisuje pet crta i nijedan kraj nije bolji. Na kraju dobivate sažetak koji možete

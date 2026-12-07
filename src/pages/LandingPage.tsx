@@ -12,19 +12,19 @@ import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 
-const pageTitle = "Besplatni test za ADHD i autizam | Probir";
+const pageTitle = "Besplatni test za ADHD, autizam, anksioznost i depresiju | Probir";
 
 const pageDescription =
-  "Besplatni test za ADHD i besplatni test za autizam. Rješavanje je besplatno, a rezultat i sažetak dobivate bez plaćanja i bez prijave. Nije dijagnoza.";
+  "Besplatni test za ADHD, besplatni test za autizam, tjeskobu, raspoloženje i osobnost. Rješavanje i rezultat su besplatni, bez prijave i bez naknade. Nije dijagnoza.";
 
 const questions = [
   {
     q: "Je li ovo dijagnoza?",
-    a: "Ne. Dijagnozu postavlja stručnjak. Probir slaže odgovore i kaže javlja li se obrazac rijetko, povremeno ili često. Sažetak možete ponijeti na pregled.",
+    a: "Ne. Dijagnozu postavlja stručnjak. Probir slaže odgovore po područjima iz kliničkog opisa i kaže što se u njima ponavlja. Sažetak možete ponijeti na pregled.",
   },
   {
-    q: "Je li ovo službeni ASRS, AQ ili RAADS-R?",
-    a: "Nije. Ti obrasci imaju zaštićen tekst. Probir ima vlastita pitanja o temama o kojima se na pregledu razgovara.",
+    q: "Na čemu pitanja stoje?",
+    a: "Pažnja prati opis ADHD-a: nepažnja, nemir i impulzivnost u zadnjih šest mjeseci. Obrasci prate opis spektra autizma: socijalna komunikacija, rutine, interesi i osjetila, te je li to bilo i ranije. Raspoloženje i tjeskoba prate područja depresivne epizode i generalizirane tjeskobe u zadnja dva tjedna. Osobnost je model pet crta. Rečenice su hrvatske. Službeni obrasci imaju zaštićen tekst, pa nisu preslikani, i iz zbroja ne slijedi dijagnoza.",
   },
   {
     q: "Zašto kod obrazaca kroz život piše nikada i oduvijek?",
@@ -166,6 +166,7 @@ export function LandingPage() {
       <SiteHeader
         links={[
           { label: "Dijelovi", to: "#instrumenti" },
+          { label: "O nama", to: "/o-nama" },
           { label: "Pitanja", to: "#pitanja" },
           { label: "Sažetak", to: "/rezultat" },
         ]}
@@ -174,15 +175,16 @@ export function LandingPage() {
         <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
           <section className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-center gap-x-3 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-x-10 md:pt-14">
             <h1 className="col-start-1 row-start-1 self-center text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[42px]">
-              Besplatni test za ADHD i autizam
+              Besplatni testovi za pažnju, autizam i raspoloženje
             </h1>
             <div className="col-start-2 row-start-1 self-center md:row-span-2">
               <BrainFigure />
             </div>
             <div className="col-span-2 col-start-1 row-start-2 md:col-span-1">
               <p className="mt-4 max-w-[34rem] text-[17px] leading-[1.45] text-ink">
-                Rješavanje je potpuno besplatno. Rezultat i sažetak dobivate bez plaćanja i bez
-                prijave. Sažetak nije dijagnoza.
+                Besplatni test za ADHD i besplatni test za autizam, uz tjeskobu, raspoloženje, san,
+                traumu od šesnaeste godine i pet crta osobnosti. Rješavanje je besplatno. Rezultat i
+                sažetak dobivate bez plaćanja i bez prijave. Sažetak nije dijagnoza.
               </p>
               <Link
                 className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`}
@@ -196,6 +198,30 @@ export function LandingPage() {
               </Link>
               <p className="mt-3 max-w-[34rem] text-[15px] leading-[1.45] text-muted">
                 Ime se ne traži. Možete stati nakon svakog pitanja.
+              </p>
+            </div>
+          </section>
+
+          <section id="obuhvat" className="scroll-mt-20 pb-8" aria-labelledby="obuhvat-naslov">
+            <h2 id="obuhvat-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Što se ovdje prolazi
+            </h2>
+            <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
+              <p>
+                Četiri dijela pažnje i autizma idu redom, a svaki se može otvoriti i sam. Pažnja i
+                impulzivnost gledaju zadnjih šest mjeseci, u tri područja u kojima se ADHD opisuje:
+                pažnja, nemir i nagli odgovor. Go/No-Go mjeri može li se dodir zaustaviti.
+              </p>
+              <p>
+                Trenutni obrasci i obrasci kroz život gledaju društvo, razgovor, rutine i osjetila,
+                te je li to vrijedilo ranije, sada ili u oba razdoblja. Tako se opisuje spektar
+                autizma: socijalna komunikacija, ponavljajući obrasci i osjetilna osjetljivost, uz
+                razvojni tijek.
+              </p>
+              <p>
+                Raspoloženje i tjeskoba gledaju zadnja dva tjedna i osoba ih ispunjava o sebi od
+                desete godine. San je kratak dodatak uz pažnju. Trauma je od šesnaeste godine, bez
+                priče o događaju. Osobnost opisuje pet crta i nijedan kraj nije bolji.
               </p>
             </div>
           </section>
@@ -237,6 +263,86 @@ export function LandingPage() {
             </h2>
             <div className="sheet px-4 py-4">
               <ScoreGuide />
+            </div>
+          </section>
+
+          <section id="zasto" className="scroll-mt-20 pb-8" aria-labelledby="zasto-naslov">
+            <h2 id="zasto-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Zašto je besplatno
+            </h2>
+            <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
+              <p>
+                Mnogi slični testovi puste rješavanje bez naknade, a rezultat ostave iza plaćanja.
+                Probir smo pokrenuli da sažetak bude dio procjene, a ne proizvod na kraju. Rješavanje
+                i rezultat su besplatni, bez prijave i bez naknade.
+              </p>
+              <p>
+                Svrha je pomoći osobi da ranije imenuje što joj se ponavlja: pažnju, obrasce u
+                društvu i osjetilima, tjeskobu, teško raspoloženje, san, podsjetnik traume ili stil.
+                To nije dijagnoza. To je jasniji razgovor sa stručnjakom i razlog da se krene raditi
+                na sebi prije nego što se dan suzi. Vrijedi za roditelja koji odgovara o djetetu i
+                za odraslu osobu koja odgovara o sebi.
+              </p>
+              <p>
+                Povod je ono što se u Hrvatskoj već vidi u registrima i istraživanjima. Prema
+                podacima Registra koje je u prosincu 2026. prenio HRT pozivom na Hrvatski zavod za
+                javno zdravstvo, evidentirano je 7.860 osoba s poremećajem iz spektra autizma, od
+                čega oko 70 posto čine djeca i mladi do 19 godina. Tijekom 2026. broj je veći za
+                13,8 posto u odnosu na 2025. Rast od oko 141 posto odnosi se na šest godina, od
+                2020. do 2026., i stručnjaci ga povezuju s ranijim prepoznavanjem i širom
+                dijagnostikom, ne s naglom pojavom u jednoj godini.
+              </p>
+              <p>
+                Među šesnaestogodišnjacima, u istraživanju ESPAD koje je HZJZ proveo 2024., 8,2
+                posto navodi umjerene anksiozne smetnje u zadnjih sedam dana. Među osobama od 65
+                godina, u istraživanju SHARE 2021./2022., 32 posto ima klinički značajne depresivne
+                simptome, a od 85 godina 54,1 posto. Među zaposlenicima, izvještaj Croatian
+                Workforce Insights 2025 na 9.843 osobe navodi da 32,7 posto svoje stanje opisuje
+                kao burnout.
+              </p>
+              <p>
+                Probir su iz Rijeke pokrenuli Valentina Filipović, odgajateljica predškolskog
+                odgoja, i Davor Tomljanović, stručnjak za sigurnost i zaštitu okoliša. Platformu
+                grade u slobodno vrijeme.{" "}
+                <Link className="font-semibold text-accent" to="/o-nama">
+                  Cijeli tekst o nama
+                </Link>
+              </p>
+            </div>
+          </section>
+
+          <section id="podloga" className="scroll-mt-20 pb-8" aria-labelledby="podloga-naslov">
+            <h2 id="podloga-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Na čemu pitanja stoje
+            </h2>
+            <div className="sheet flex flex-col gap-3 px-4 py-4 text-[17px] leading-[1.5] text-ink">
+              <p>
+                Pitanja nisu sastavljena napreskok. Svaki dio prati područja iz kliničkog opisa ili
+                iz modela koji se u struci koristi. Rečenice su napisane za Probir, na hrvatskom,
+                jer službeni obrasci imaju zaštićen tekst i nisu preslikani. Svatko dobije ista
+                područja, istu ljestvicu i isto čitanje.
+              </p>
+              <p>
+                Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnja te nemir i impulzivnost,
+                koliko se često javljaju u zadnjih šest mjeseci. Go/No-Go je u istraživanju pažnje
+                uobičajen zadatak zaustavljanja odgovora. Obrasci prate opis spektra autizma u
+                MKB-11: socijalna komunikacija, rutine, uski interesi i osjetila, te je li to
+                vrijedilo ranije, sada ili u oba razdoblja.
+              </p>
+              <p>
+                Raspoloženje pokriva područja depresivne epizode u zadnja dva tjedna: volju i
+                interes, samokritičnost, umor, san, jedenje i usporenost. Tjeskoba u istom roku
+                pokriva područja generalizirane tjeskobe: brigu, očekivanje da će nešto krenuti
+                loše, napetost tijela, trzaj te dah i srce. San stoji uz pažnju jer težak san zna
+                podići taj zbroj. Trauma od šesnaeste godine gleda zadnji mjesec kroz tijelo,
+                izbjegavanje i oprez, bez priče o događaju.
+              </p>
+              <p>
+                Osobnost je model pet crta: otvorenost, savjesnost, druželjubivost, susretljivost i
+                smirenost. To je opis stila. Nijedan kraj nije bolji. Iz ovih zbrojeva ne slijedi
+                dijagnoza i nema objavljenog hrvatskog praga za ovaj tekst. Sažetak kaže što se u
+                odgovorima ponavlja. Dijagnozu postavlja stručnjak.
+              </p>
             </div>
           </section>
 

@@ -74,21 +74,43 @@ export function AboutPage() {
           petina kaže da se na poslu osjeća mirno.
         </p>
 
-        <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Odakle su pitanja</h2>
+        <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Na čemu pitanja stoje</h2>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
-          Pitanja su pisana za Probir, na hrvatskom. Nisu preslikani službeni obrasci ASRS, AQ,
-          RAADS-R, PHQ ni upitnik velikih pet crta. Ti obrasci imaju zaštićen tekst. Naša pitanja
-          pokrivaju teme o kojima se na pregledu razgovara: pažnja i nagli odgovor u zadnjih šest
-          mjeseci, društvo, razgovor, rutine i osjetila sada, je li obrazac bio i ranije, kratki test
-          zaustavljanja, raspoloženje i tjeskoba u zadnja dva tjedna, san jer težak san zna podići
-          zbroj pažnje, podsjetnik u zadnjem mjesecu od šesnaeste godine, te pet crta osobnosti.
+          Pitanja nisu sastavljena napreskok. Svaki dio prati područja iz kliničkog opisa ili iz
+          modela koji se u struci koristi, a rečenice su napisane za Probir na hrvatskom. Službeni
+          obrasci imaju zaštićen tekst, pa nisu preslikani. Svatko ipak dobije ista područja, istu
+          ljestvicu i isto čitanje.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
-          Mjerodavni su kao uređen samoprocjenjivački razgovor. Svatko dobije isti tekst, istu
-          ljestvicu i isti način čitanja, pa se vidi koje je područje izraženije u tim odgovorima.
-          Nema objavljenih hrvatskih normi ni praga iz kojeg bi slijedila dijagnoza. Zato sažetak
-          kaže što se u odgovorima ponavlja, a ne kako se zove poremećaj. Osobnost posebno nije
-          ljestvica tegobe: nijedan kraj pet crta nije bolji.
+          Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnja te nemir i impulzivnost.
+          Pita se koliko se to često javlja u zadnjih šest mjeseci, što je razdoblje u kojem se
+          trajanje tih smetnji klinički opisuje. Go/No-Go je u istraživanju pažnje uobičajen zadatak
+          zaustavljanja odgovora: dodir na jedan znak, suzdržavanje na drugi.
+        </p>
+        <p className="mt-3 text-[17px] leading-[1.5] text-ink">
+          Trenutni obrasci i obrasci kroz život prate opis spektra autizma u MKB-11. To su trajnije
+          razlike u socijalnoj komunikaciji te ponavljajući i nefleksibilni obrasci, uključujući
+          rutine, uske interese i osjetila. Zasebno se pita je li to vrijedilo ranije, sada ili u
+          oba razdoblja, jer obrazac iz razvojne dobi nije isto što i obrazac koji se pojavio nedavno.
+        </p>
+        <p className="mt-3 text-[17px] leading-[1.5] text-ink">
+          Raspoloženje u zadnja dva tjedna pokriva područja o kojima se pita kod depresivne epizode:
+          volja i interes, samokritičnost, umor, san, jedenje i usporenost. Tjeskoba u istom roku
+          pokriva područja generalizirane tjeskobe: brigu koju je teško zaustaviti, očekivanje da
+          će nešto krenuti loše, napetost tijela, trzaj te dah i srce. San nije ljestvica
+          poremećaja spavanja. Stoji uz pažnju jer težak san zna podići taj zbroj.
+        </p>
+        <p className="mt-3 text-[17px] leading-[1.5] text-ink">
+          Trauma od šesnaeste godine gleda zadnji mjesec kroz tri područja kojima se opisuje
+          traumatski stres: tijelo koje se javi na podsjetnik, izbjegavanje i oprez bez nove
+          opasnosti. Ne traži priču o događaju. Osobnost je model pet crta koji se u psihologiji
+          osobnosti koristi za opis stila: otvorenost, savjesnost, druželjubivost, susretljivost i
+          smirenost. Nijedan kraj nije bolji i to nije poremećaj.
+        </p>
+        <p className="mt-3 text-[17px] leading-[1.5] text-ink">
+          Ovo nije preslika ASRS-a, AQ-a, RAADS-R-a, PHQ-a ni inventara pet crta, i nema objavljenog
+          hrvatskog praga iz kojeg bi slijedila dijagnoza. Sažetak kaže što se u odgovorima
+          ponavlja. Dijagnozu postavlja stručnjak.
         </p>
 
         <h2 className="mt-8 text-[20px] font-semibold tracking-[-0.02em] text-ink">Tko stoji iza</h2>

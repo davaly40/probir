@@ -21,7 +21,6 @@ const columns = [
     links: [
       { label: "Početna", to: "/" },
       { label: "Dijelovi", to: "/#instrumenti" },
-      { label: "Raspoloženje", to: "/#raspolozenje" },
       { label: "Sažetak", to: "/rezultat" },
       { label: "O nama", to: "/o-nama" },
       { label: "O vama", to: "/o-vama" },
@@ -38,7 +37,7 @@ export function SiteFooter() {
           <div className="max-w-[16rem]">
             <LogoLockup className="h-9" alt="Probir" />
             <p className="mt-3 text-[15px] leading-[1.45] text-muted">
-              Samoprocjena pažnje, impulzivnosti i autističnih obilježja.
+              Besplatna procjena pažnje, autizma, raspoloženja, tjeskobe i osobnosti. Rezultat bez plaćanja.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:gap-16">

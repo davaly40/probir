@@ -131,6 +131,6 @@ export function visitSentences(session: Session) {
     first,
     "Svaki dio mjeri drugo: učestalost, slaganje s rečenicom, razdoblje, težinu raspoloženja ili zaustavljanje. To nije postotak dijagnoze.",
     "Sažetak nema vrijednost kliničkog nalaza. Dijagnozu postavlja stručnjak.",
-    "Pitanja su pisana za Probir. Nisu službeni obrasci, a pokrivaju područja o kojima se razgovara na pregledu.",
+    "Pitanja prate područja iz kliničkog opisa ADHD-a, spektra autizma, depresivne epizode, tjeskobe i modela pet crta. Rečenice su hrvatske. Nisu preslika zaštićenog obrasca i nisu dijagnoza.",
   ];
 }
