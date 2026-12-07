@@ -32,7 +32,7 @@ export function SiteFooter() {
           <div className="max-w-[16rem]">
             <LogoLockup className="h-9" alt="Probir" />
             <p className="mt-3 text-[15px] leading-[1.45] text-muted">
-              Samoprocjena pažnje, impulzivnosti i autističnih obilježja. Unos ostaje u ovom pregledniku.
+              Samoprocjena pažnje, impulzivnosti i autističnih obilježja.
             </p>
           </div>
           <div className="grid grid-cols-2 gap-10 sm:gap-16">
@@ -67,7 +67,6 @@ export function SiteFooter() {
             </Link>
           </p>
           <p>Probir priprema sažetak za razgovor sa stručnjakom, koji postavlja dijagnozu.</p>
-          <p>Odgovori ostaju na ovom uređaju dok ih ne obrišete u sažetku.</p>
           <p>Korištenje je besplatno, a sažetak nema vrijednost kliničkog nalaza.</p>
         </div>
       </div>

@@ -48,9 +48,7 @@ export function TermsPage() {
         možete obrisati: odgovore, godinu rođenja, svakodnevicu i mjere reakcije.
       </p>
       <p>
-        Svrha projekta je osobni sažetak za razgovor sa stručnjakom. Predviđeno je i kasnije
-        istraživanje obrazaca, bez prepoznavanja osobe. Istraživačka baza nije uspostavljena, pa se
-        unos s uređaja ne šalje.
+        Svrha projekta je osobni sažetak za razgovor sa stručnjakom.
       </p>
       <p>Ako se s ovim uvjetima ne slažete, alat nemojte koristiti.</p>
     </Frame>
@@ -65,20 +63,12 @@ export function PrivacyPage() {
         postoji.
       </p>
       <p>
-        Na uređaju se spremaju godina rođenja, odabir škole, posla ili svakodnevice, odgovori na
-        pitanja i mjere testa reakcije. Mjere uključuju pogotke, promašaje i vrijeme odgovora.
+        Procjena traži godinu rođenja i odabir škole, posla ili svakodnevice, da primjeri odgovaraju
+        dobi. Upitnici traže odgovore o pažnji, impulzivnosti i obrascima. Test reakcije bilježi
+        pogotke, promašaje i vrijeme odgovora.
       </p>
       <p>
-        Zapis stoji u lokalnoj pohrani preglednika, na telefonu ili računalu na kojem radite
-        procjenu. Drugi ga uređaj ne dobiva. Ostaje dok ga ne obrišete u sažetku ili dok u
-        pregledniku ne očistite podatke ove stranice. Ako ste PDF spremili, ta kopija ostaje kod
-        vas.
-      </p>
-      <p>
-        Zapis služi vašem sažetku i tome da primjeri te test reakcije odgovaraju dobi. Svrha
-        projekta je taj sažetak, a kasnije i istraživanje obrazaca bez prepoznavanja osobe.
-        Istraživačka baza nije uspostavljena, pa ovaj unos u nju ne ulazi. Podaci se ne prodaju i ne
-        ustupaju oglašivačima.
+        Ti podaci služe sažetku. Ne prodaju se i ne ustupaju oglašivačima.
       </p>
       <p>
         Probir nije načinjen da prikuplja ime djeteta. Ime se ne traži ni od djece ni od odraslih ni
@@ -98,15 +88,7 @@ export function CookiesPage() {
         Probir ne postavlja kolačiće za praćenje, oglašavanje ni analitiku. Ne prati vas na drugim
         stranicama. Prozor s pitanjem o privoli se ne prikazuje, jer takvih kolačića nema.
       </p>
-      <p>
-        Odgovori, godina rođenja, svakodnevica i mjere testa spremaju se u lokalnu pohranu
-        preglednika. Preglednici je zovu localStorage. To nije kolačić. Služi samo da sažetak ostane
-        na ovom uređaju ako stranicu zatvorite i kasnije je opet otvorite.
-      </p>
-      <p>
-        Zapis brišete u sažetku. Možete i u pregledniku očistiti podatke ove stranice. Ako obrišete
-        samo kolačiće, lokalna pohrana ostaje, jer nije kolačić.
-      </p>
+      <p>U sažetku unos možete obrisati.</p>
     </Frame>
   );
 }

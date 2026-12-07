@@ -59,8 +59,8 @@ export function ProfilePage() {
         </h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-ink">
           {parent
-            ? "Upitnike ispunjavate vi, o djetetu. Ime djeteta, vaše ime i adresa ne trebaju. Od godine ovise primjeri. Test reakcije u ovoj dobi nije predviđen. Podatak ostaje na ovom uređaju."
-            : "Tražimo samo godinu rođenja i što vam je sada bliže. Ime, prezime i adresa ne trebaju. Od četvrte godine upitnike ispunjava roditelj ili skrbnik. Od desete godine odgovarate o sebi. Podatak ostaje na ovom uređaju."}
+            ? "Upitnike ispunjavate vi, o djetetu. Ime djeteta, vaše ime i adresa ne trebaju. Od godine ovise primjeri. Test reakcije u ovoj dobi nije predviđen."
+            : "Tražimo samo godinu rođenja i što vam je sada bliže. Ime, prezime i adresa ne trebaju. Od četvrte godine upitnike ispunjava roditelj ili skrbnik. Od desete godine odgovarate o sebi."}
         </p>
 
         <div className="mt-6">

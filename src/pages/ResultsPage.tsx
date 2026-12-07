@@ -229,7 +229,7 @@ export function ResultsPage() {
             </>
           ) : (
             <button type="button" className={secondaryActionClass} onClick={() => setConfirmClear(true)}>
-              Obriši unos na ovom uređaju
+              Obriši unos
             </button>
           )}
         </div>

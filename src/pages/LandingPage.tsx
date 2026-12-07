@@ -40,7 +40,7 @@ const questions = [
   },
   {
     q: "Skupljate li ime i prezime?",
-    a: "Ime i prezime se ne skupljaju. Odgovori ostaju u pregledniku na ovom telefonu ili računalu. Ne šalju se na poslužitelj. Istraživačka baza nije uključena. Ako unos u sažetku obrišete, nestaje s ovog uređaja. Svrha projekta je vaš sažetak, a kasnije i istraživanje obrazaca bez prepoznavanja osobe.",
+    a: "Ime i prezime se ne skupljaju. Ne traže se ni e-pošta, adresa ni telefonski broj. Prije pitanja upisuje se godina rođenja i bira škola, posao ili svakodnevica, da primjeri odgovaraju dobi.",
   },
   {
     q: "Što znače brojke i gdje su granice?",
@@ -159,9 +159,8 @@ export function LandingPage() {
               <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-muted">
                 Nakon pitanja slijedi kratki test pažnje. Kvadrat se dodirne, a znak koji nije
                 kvadrat se preskoči. Djeca i odrasli ne rade isti test reakcije. Sve je
-                besplatno i bez prijave. Ime i prezime se ne traže, a odgovori ostaju u ovom
-                pregledniku. Istraživačka baza nije uključena. Na kraju preuzimate PDF, sažetak
-                za liječnika. Sažetak nije dijagnoza.
+                besplatno i bez prijave. Ime i prezime se ne traže. Na kraju preuzimate PDF,
+                sažetak za liječnika. Sažetak nije dijagnoza.
               </p>
               <Link
                 className={`${primaryActionClass} mt-7 w-full sm:w-auto sm:min-w-56`}
@@ -229,7 +228,6 @@ export function LandingPage() {
             </h2>
             <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
               Otvorite bilo koji red. Plava riječ kaže je li dio nov, na pola ili gotov.
-              Unos ostaje na ovom uređaju.
             </p>
             <ul className="sheet overflow-hidden">
               {rows.map((row) => {
@@ -301,8 +299,8 @@ export function LandingPage() {
               <div className="border-b border-line px-4 py-4">
                 <h3 className="text-[17px] text-ink">Privatnost</h3>
                 <p className="mt-1 text-[15px] leading-[1.45] text-muted">
-                  Odgovori se zapisuju samo u pregledniku na ovom telefonu ili računalu.
-                  Ne šalju se nikamo. Ako ih obrišete u sažetku, nestaju s ovog uređaja.
+                  Ime, prezime, adresa i e-pošta se ne traže. Traži se godina rođenja, da primjeri
+                  i test odgovaraju dobi.
                 </p>
               </div>
               <div className="px-4 py-4">
@@ -324,7 +322,7 @@ export function LandingPage() {
 
 function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
-    <li className="step-cycle flex gap-3 border-b border-line px-4 py-4 last:border-b-0">
+    <li className="flex gap-3 border-b border-line px-4 py-4 last:border-b-0">
       <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-paper text-[13px] font-semibold text-accent">
         {n}
       </span>
