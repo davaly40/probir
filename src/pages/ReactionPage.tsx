@@ -3,21 +3,34 @@ import { Link, Navigate } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
+import { ageFrom } from "../lib/profile";
+import { reactionReading } from "../lib/reactionCopy";
 import { loadSession, saveSession } from "../lib/session";
-import type { ReactionResult } from "../lib/session";
+import type { ReactionResult, ReactionVariant } from "../lib/session";
 
-type Kind = "go" | "nogo";
+type Shape = "square" | "circle" | "triangle";
 type Phase = "intro" | "ready" | "practice" | "test" | "between" | "done";
 
-type Trial = { kind: Kind };
+type Trial = { shape: Shape };
 
-const PRACTICE: Trial[] = [
-  { kind: "go" },
-  { kind: "go" },
-  { kind: "nogo" },
-  { kind: "go" },
-  { kind: "nogo" },
-  { kind: "go" },
+const PRACTICE_CHILD: Trial[] = [
+  { shape: "square" },
+  { shape: "square" },
+  { shape: "circle" },
+  { shape: "square" },
+  { shape: "circle" },
+  { shape: "square" },
+];
+
+const PRACTICE_ADULT: Trial[] = [
+  { shape: "square" },
+  { shape: "square" },
+  { shape: "circle" },
+  { shape: "square" },
+  { shape: "triangle" },
+  { shape: "square" },
+  { shape: "circle" },
+  { shape: "triangle" },
 ];
 
 const STIMULUS_MS = 800;
@@ -28,10 +41,11 @@ function nowMs() {
   return performance.now();
 }
 
-function buildTest(): Trial[] {
+function buildTest(adult: boolean): Trial[] {
   const trials: Trial[] = [
-    ...Array.from({ length: 30 }, () => ({ kind: "go" as const })),
-    ...Array.from({ length: 10 }, () => ({ kind: "nogo" as const })),
+    ...Array.from({ length: 30 }, () => ({ shape: "square" as const })),
+    ...Array.from({ length: adult ? 5 : 10 }, () => ({ shape: "circle" as const })),
+    ...Array.from({ length: adult ? 5 : 0 }, () => ({ shape: "triangle" as const })),
   ];
   for (let index = trials.length - 1; index > 0; index -= 1) {
     const swap = Math.floor(Math.random() * (index + 1));
@@ -40,6 +54,34 @@ function buildTest(): Trial[] {
     if (!current || !other) continue;
     trials[index] = other;
     trials[swap] = current;
+  }
+  if (trials[0]?.shape !== "square") {
+    const squareAt = trials.findIndex((trial) => trial.shape === "square");
+    if (squareAt > 0) {
+      const first = trials[0];
+      const square = trials[squareAt];
+      if (first && square) {
+        trials[0] = square;
+        trials[squareAt] = first;
+      }
+    }
+  }
+  const stopped = (trial: Trial | undefined) => Boolean(trial && trial.shape !== "square");
+  for (let pass = 0; pass < 3; pass += 1) {
+    for (let index = 2; index < trials.length; index += 1) {
+      if (!stopped(trials[index - 2]) || !stopped(trials[index - 1]) || !stopped(trials[index])) continue;
+      let swap = index + 1;
+      while (swap < trials.length && trials[swap]?.shape !== "square") swap += 1;
+      if (swap >= trials.length) {
+        swap = index - 1;
+        while (swap > 0 && trials[swap]?.shape !== "square") swap -= 1;
+      }
+      const current = trials[index];
+      const other = trials[swap];
+      if (!current || !other || swap === index || swap === 0) continue;
+      trials[index] = other;
+      trials[swap] = current;
+    }
   }
   return trials;
 }
@@ -62,11 +104,11 @@ export function ReactionPage() {
   const [phase, setPhase] = useState<Phase>("intro");
   const [practice, setPractice] = useState(true);
   const [index, setIndex] = useState(0);
-  const [kind, setKind] = useState<Kind | null>(null);
+  const [shape, setShape] = useState<Shape | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [result, setResult] = useState<ReactionResult>(emptyResult());
   const [total, setTotal] = useState(reactionModule.trials);
-  const trials = useRef<Trial[]>(PRACTICE);
+  const trials = useRef<Trial[]>(PRACTICE_CHILD);
   const rts = useRef<number[]>([]);
   const responded = useRef(false);
   const started = useRef(0);
@@ -81,9 +123,12 @@ export function ReactionPage() {
     };
   }, []);
 
-  if (!loadSession().profile) {
+  const profile = loadSession().profile;
+  if (!profile) {
     return <Navigate to={`/o-vama?dalje=${encodeURIComponent("/procjena/reakcija")}`} replace />;
   }
+  const adult = ageFrom(profile) >= 18;
+  const variant: ReactionVariant = adult ? "adult" : "child";
 
   function later(ms: number, fn: () => void) {
     if (timer.current) window.clearTimeout(timer.current);
@@ -99,19 +144,20 @@ export function ReactionPage() {
       ...finalTally,
       meanRtMs: mean,
       finishedAt: new Date().toISOString(),
+      variant,
     };
     const session = loadSession();
     session.reaction = stored;
     saveSession(session);
     setResult(stored);
-    setKind(null);
+    setShape(null);
     setPhase("done");
   }
 
   function showTrial(nextIndex: number, list: Trial[], isPractice: boolean) {
     const trial = list[nextIndex];
     if (!trial) {
-      setKind(null);
+      setShape(null);
       setFeedback(null);
       if (isPractice) {
         setPhase("ready");
@@ -123,7 +169,7 @@ export function ReactionPage() {
     responded.current = false;
     started.current = nowMs();
     setIndex(nextIndex);
-    setKind(trial.kind);
+    setShape(trial.shape);
     setFeedback(null);
     setPhase(isPractice ? "practice" : "test");
     later(isPractice ? PRACTICE_MS : STIMULUS_MS, () =>
@@ -144,7 +190,7 @@ export function ReactionPage() {
 
     const next = { ...tally.current, trials: tally.current.trials + 1 };
     let note = "Točno.";
-    if (trial.kind === "go") {
+    if (trial.shape === "square") {
       next.goTrials += 1;
       if (rt === null) {
         next.omissions += 1;
@@ -159,27 +205,27 @@ export function ReactionPage() {
         next.correctRejects += 1;
       } else {
         next.commissions += 1;
-        note = "Pogrešno. Krug se preskače.";
+        note = trial.shape === "triangle" ? "Pogrešno. Trokut se preskače." : "Pogrešno. Krug se preskače.";
       }
     }
     tally.current = next;
 
     if (isPractice) {
-      setKind(null);
+      setShape(null);
       setFeedback(note);
       setPhase("between");
       later(700, () => showTrial(trialIndex + 1, list, true));
       return;
     }
 
-    setKind(null);
+    setShape(null);
     setPhase("between");
     later(GAP_MS, () => showTrial(trialIndex + 1, list, false));
   }
 
   function respond() {
     if (phase !== "practice" && phase !== "test") return;
-    if (responded.current || !kind) return;
+    if (responded.current || !shape) return;
     const rt = Math.round(nowMs() - started.current);
     const list = trials.current;
     const trial = list[index];
@@ -188,7 +234,7 @@ export function ReactionPage() {
   }
 
   function begin(nextPractice: boolean) {
-    const list = nextPractice ? PRACTICE : buildTest();
+    const list = nextPractice ? (adult ? PRACTICE_ADULT : PRACTICE_CHILD) : buildTest(adult);
     trials.current = list;
     setTotal(list.length);
     practiceRef.current = nextPractice;
@@ -232,21 +278,33 @@ export function ReactionPage() {
         {phase === "intro" ? (
           <>
             <h1 className="mt-8 max-w-[24rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink">
-              Kvadrat dodirnite. Krug preskočite.
+              {adult ? "Dodirnite samo kvadrat. Krug i trokut preskočite." : "Kvadrat dodirnite. Krug preskočite."}
             </h1>
-            <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-              Prvo ide kratka vježba. Zatim slijedi {reactionModule.trials} pokušaja. Na primjer:
-              pojavi se kvadrat, dodirnete. Pojavi se krug, ruka ostane mirna.
+            <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-ink">
+              {adult
+                ? "Na zaslonu se pojavljuje jedan znak. Dodirnite samo kvadrat, čim ga vidite. Krug i trokut ne dodirujte."
+                : "Na zaslonu se pojavljuje jedan znak. Kvadrat dodirnite čim ga vidite. Krug ne dodirujte, ruka ostaje mirna."}
             </p>
-            <div className="sheet mt-6 flex gap-8 px-5 py-5">
-              <figure>
-                <div className="size-16 rounded-[8px] bg-accent" />
+            <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
+              {adult
+                ? "Prvo ide vježba od 8 pokušaja, da oba znaka koja se preskaču dođu na red. Zatim slijedi test od 40 pokušaja, bez te poruke. Vježba se ne sprema."
+                : "Prvo ide vježba od 6 pokušaja. Nakon svakog stoji kratka poruka je li odgovor točan. Zatim slijedi test od 40 pokušaja, bez te poruke. Vježba se ne sprema."}
+            </p>
+            <div className="sheet mt-6 flex flex-wrap gap-8 px-5 py-5">
+              <figure className="flex shrink-0 flex-col items-center">
+                <ShapeMark shape="square" adult={adult} />
                 <figcaption className="mt-2 text-[13px] text-muted">Kvadrat: dodir</figcaption>
               </figure>
-              <figure>
-                <div className="size-16 rounded-full border-[3px] border-accent" />
+              <figure className="flex shrink-0 flex-col items-center">
+                <ShapeMark shape="circle" adult={adult} />
                 <figcaption className="mt-2 text-[13px] text-muted">Krug: ništa</figcaption>
               </figure>
+              {adult ? (
+                <figure className="flex shrink-0 flex-col items-center">
+                  <ShapeMark shape="triangle" adult={adult} />
+                  <figcaption className="mt-2 text-[13px] text-muted">Trokut: ništa</figcaption>
+                </figure>
+              ) : null}
             </div>
             <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={() => begin(true)}>
               Započni vježbu
@@ -254,12 +312,11 @@ export function ReactionPage() {
           </>
         ) : phase === "ready" ? (
           <>
-            <h1 className="mt-8 text-[34px] font-semibold tracking-[-0.035em] text-ink">
-              Vježba je gotova
-            </h1>
+            <h1 className="mt-8 text-[34px] font-semibold tracking-[-0.035em] text-ink">Vježba je gotova</h1>
             <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-              Slijedi {reactionModule.trials} pokušaja, bez povratne informacije. Kvadrat i dalje
-              traži dodir, krug se preskače.
+              {adult
+                ? "Slijedi 40 pokušaja, bez povratne informacije. Kvadrat i dalje traži dodir. Krug i trokut se preskaču."
+                : "Slijedi 40 pokušaja, bez povratne informacije. Kvadrat i dalje traži dodir, krug se preskače."}
             </p>
             <button type="button" className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} onClick={() => begin(false)}>
               Započni test
@@ -267,18 +324,18 @@ export function ReactionPage() {
           </>
         ) : phase === "done" ? (
           <>
-            <h1 className="mt-8 text-[34px] font-semibold tracking-[-0.035em] text-ink">
-              Test je završen
-            </h1>
+            <h1 className="mt-8 text-[34px] font-semibold tracking-[-0.035em] text-ink">Test je završen</h1>
             <dl className="sheet mt-6 px-4">
               <ResultRow label="Pogoci" value={`${result.hits} / ${result.goTrials}`} />
-              <ResultRow label="Propušteni kvadrati" value={String(result.omissions)} />
-              <ResultRow label="Dodiri na krug" value={`${result.commissions} / ${result.nogoTrials}`} />
+              <ResultRow label="Propušteni dodiri" value={String(result.omissions)} />
+              <ResultRow label="Dodiri kad je trebalo stati" value={`${result.commissions} / ${result.nogoTrials}`} />
+              <ResultRow label="Točno propušteni znakovi" value={`${result.correctRejects} / ${result.nogoTrials}`} />
               <ResultRow
                 label="Srednje vrijeme"
                 value={result.meanRtMs === null ? "nema pogodaka" : `${result.meanRtMs} ms`}
               />
             </dl>
+            <p className="mt-4 max-w-[36rem] text-[15px] leading-[1.45] text-muted">{reactionReading(variant)}</p>
             <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
               <Link className={primaryActionClass} to="/rezultat">
                 Otvori sažetak
@@ -297,13 +354,8 @@ export function ReactionPage() {
             }}
             className="sheet mt-6 flex min-h-[52vh] w-full touch-none flex-col items-center justify-center text-center"
           >
-            <span className="sr-only">
-              {kind === "go" ? "Kvadrat, dodirnite" : kind === "nogo" ? "Krug, preskočite" : "Pauza"}
-            </span>
-            {kind === "go" ? <span className="size-28 rounded-[12px] bg-accent" aria-hidden="true" /> : null}
-            {kind === "nogo" ? (
-              <span className="size-28 rounded-full border-[3px] border-accent" aria-hidden="true" />
-            ) : null}
+            <span className="sr-only">{shapeLabel(shape)}</span>
+            {shape ? <ShapeMark shape={shape} adult={adult} large /> : null}
             {feedback ? <span className="max-w-[16rem] text-[17px] text-ink">{feedback}</span> : null}
             {active ? (
               <span className="mt-8 text-[13px] font-semibold uppercase tracking-[0.04em] text-muted">
@@ -314,6 +366,32 @@ export function ReactionPage() {
         )}
       </main>
     </div>
+  );
+}
+
+function shapeLabel(shape: Shape | null) {
+  if (shape === "square") return "Kvadrat, dodirnite";
+  if (shape === "circle") return "Krug, preskočite";
+  if (shape === "triangle") return "Trokut, preskočite";
+  return "Pauza";
+}
+
+function ShapeMark({ shape, adult, large = false }: { shape: Shape; adult: boolean; large?: boolean }) {
+  const size = large ? "size-28 shrink-0" : "size-16 shrink-0";
+  if (shape === "square") {
+    return <span className={`${size} rounded-[10px] bg-accent`} aria-hidden="true" />;
+  }
+  if (shape === "circle") {
+    return adult ? (
+      <span className={`${size} rounded-full bg-accent`} aria-hidden="true" />
+    ) : (
+      <span className={`${size} rounded-full border-[3px] border-accent`} aria-hidden="true" />
+    );
+  }
+  return (
+    <svg viewBox="0 0 100 90" className={size} aria-hidden="true">
+      <polygon points="50,4 97,86 3,86" fill="#007aff" />
+    </svg>
   );
 }
 

@@ -1,3 +1,5 @@
+export type ReactionVariant = "child" | "adult";
+
 export type ReactionResult = {
   trials: number;
   goTrials: number;
@@ -8,6 +10,7 @@ export type ReactionResult = {
   correctRejects: number;
   meanRtMs: number | null;
   finishedAt: string;
+  variant?: ReactionVariant;
 };
 
 export type Stage = "skola" | "posao" | "svakodnevica";

@@ -1,6 +1,7 @@
 import { jsPDF } from "jspdf";
 import { questionnaires, reactionModule } from "./instruments";
 import { profileSummary } from "./profile";
+import { reactionReading, reactionVariant } from "./reactionCopy";
 import { bandLabel, bandReading, scoreQuestionnaire } from "./scoring";
 import type { Band } from "./scoring";
 import type { Session } from "./session";
@@ -142,9 +143,9 @@ export async function downloadReport(session: Session) {
     const reaction = session.reaction;
     const rows = [
       ["Pogoci, dodiri na kvadrat", `${reaction.hits} od ${reaction.goTrials}`],
-      ["Propušteni kvadrati", String(reaction.omissions)],
-      ["Dodiri na krug, odgovor se nije zaustavio", `${reaction.commissions} od ${reaction.nogoTrials}`],
-      ["Točno preskočeni krugovi", String(reaction.correctRejects)],
+      ["Propušteni dodiri", String(reaction.omissions)],
+      ["Dodiri kad je trebalo stati", `${reaction.commissions} od ${reaction.nogoTrials}`],
+      ["Točno propušteni znakovi", `${reaction.correctRejects} od ${reaction.nogoTrials}`],
       ["Srednje vrijeme pogodaka", reaction.meanRtMs === null ? "nema pogodaka" : `${reaction.meanRtMs} ms`],
     ];
     for (const [label, value] of rows) {
@@ -159,7 +160,7 @@ export async function downloadReport(session: Session) {
     }
     y += 1;
     paragraph(
-      "Pogodak je dodir dok je kvadrat na zaslonu. Dodir na krug znači da se pokret nije zaustavio. Vrijeme je sredina uspjelih dodira.",
+      reactionReading(reactionVariant(reaction)),
       10.5,
       ink,
     );

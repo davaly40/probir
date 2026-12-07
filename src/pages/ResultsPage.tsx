@@ -5,6 +5,7 @@ import { SiteHeader } from "../components/SiteHeader";
 import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
 import { profileSummary } from "../lib/profile";
+import { reactionReading, reactionVariant } from "../lib/reactionCopy";
 import { bandLabel, bandReading, scoreQuestionnaire } from "../lib/scoring";
 import type { Band } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
@@ -67,8 +68,9 @@ export function ResultsPage() {
             se javlja povremeno i vrijedi ga spomenuti. Izraženo znači da se javlja često.
           </p>
           <p className="mt-2 text-[15px] leading-[1.45] text-muted">
-            U testu reakcije pogodak je dodir na kvadrat. Dodir na krug znači da se pokret
-            nije zaustavio. Vrijeme je sredina uspjelih dodira, u milisekundama.
+            {session.reaction
+              ? reactionReading(reactionVariant(session.reaction))
+              : "U testu reakcije pogodak je dodir na kvadrat. Znak koji nije kvadrat se preskače. Djeca preskaču krug, odrasli krug i trokut. Vrijeme je sredina uspjelih dodira, u milisekundama."}
           </p>
         </section>
 
@@ -144,10 +146,14 @@ export function ResultsPage() {
             ) : (
               <dl className="mt-3">
                 <Line label="Pogoci" value={`${session.reaction.hits} / ${session.reaction.goTrials}`} />
-                <Line label="Propušteni kvadrati" value={String(session.reaction.omissions)} />
+                <Line label="Propušteni dodiri" value={String(session.reaction.omissions)} />
                 <Line
-                  label="Dodiri na krug"
+                  label="Dodiri kad je trebalo stati"
                   value={`${session.reaction.commissions} / ${session.reaction.nogoTrials}`}
+                />
+                <Line
+                  label="Točno propušteni znakovi"
+                  value={`${session.reaction.correctRejects} / ${session.reaction.nogoTrials}`}
                 />
                 <Line
                   label="Srednje vrijeme"

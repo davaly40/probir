@@ -13,36 +13,40 @@ import type { Session } from "../lib/session";
 const pageTitle = "Probir: besplatna samoprocjena pažnje i autističnih obilježja";
 
 const pageDescription =
-  "Besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja. Primjer uz svako pitanje, test reakcije i PDF sažetak za razgovor sa stručnjakom.";
+  "Besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja. Test pažnje bez prijave, u pregledniku. PDF je sažetak za liječnika. Nije dijagnoza.";
 
 const questions = [
   {
-    q: "Je li ovo dijagnoza?",
-    a: "Dijagnozu postavlja stručnjak. Probir prije toga složi vaše odgovore: koliko se pažnja, nemir, društvo, rutine i osjetila javljaju u vašem danu. Taj sažetak možete ponijeti na pregled.",
+    q: "Je li ovo dijagnoza ADHD-a ili autizma?",
+    a: "Ne. Dijagnozu ADHD-a ili autizma postavlja stručnjak nakon razgovora i pregleda. Probir slaže vaše odgovore o pažnji, impulzivnosti i autističnim obilježjima i kaže javlja li se obrazac rijetko, povremeno ili često. Sažetak možete ponijeti na pregled.",
   },
   {
-    q: "Moram li znati stručne nazive?",
-    a: "Ne. Pitanja su na običnom jeziku. Ispod svakog stoji primjer iz svakodnevice, a prije prvog odgovora piše kako birati.",
+    q: "Je li Probir službeni ASRS, AQ ili RAADS-R?",
+    a: "Nije. Ti obrasci imaju zaštićen tekst i vežu se uz određeni postupak u ordinaciji. Probir ima vlastita pitanja, običnim jezikom i s primjerom, o temama o kojima se na pregledu razgovara.",
   },
   {
-    q: "Moram li proći sve odjednom?",
-    a: "Ne. Četiri dijela stoje zasebno. Svaki traje od tri do osam minuta. Možete stati i nastaviti kasnije na istom uređaju.",
+    q: "Gdje mogu napraviti besplatni test pažnje bez prijave?",
+    a: "Na Probiru, u pregledniku. Samoprocjena pažnje i test reakcije besplatni su i otvaraju se bez prijave. Prije pitanja unosite samo godinu rođenja i je li vam bliža škola, posao ili svakodnevica. Ime i prezime se ne upisuju.",
   },
   {
-    q: "Što se pita prije testa?",
-    a: "Samo godina rođenja i je li vam bliža škola, posao ili svakodnevica. Ime i prezime se ne traže. Podatak ostaje u ovom pregledniku i služi da se uvod i primjeri prilagode vašem danu.",
+    q: "Što dobijem kao sažetak za liječnika?",
+    a: "PDF u kojem su odgovori složeni po područjima, s rečenicom o tome javlja li se obrazac rijetko, povremeno ili često, i s rezultatom testa reakcije ako ste ga napravili. Liječnik i dalje procjenjuje što to znači za vas.",
   },
   {
-    q: "Gdje ostaju odgovori?",
-    a: "Samo u ovom pregledniku, na ovom telefonu ili računalu. Ne šalju se na poslužitelj i nije potrebna prijava. Brisanje u sažetku uklanja unos s ovog uređaja.",
+    q: "Je li isti test za djecu i odrasle?",
+    a: "Upitnici pokrivaju ista područja, a primjeri se mijenjaju prema školi, poslu ili svakodnevici. Djeca dodiruju kvadrat i preskaču krug. Odrasli preskaču i krug i trokut, da zaustavljanje dodira bude teže. Unos je moguć otprilike od desete godine.",
   },
   {
-    q: "Zašto pitanja nisu prepisana iz poznatih obrazaca?",
-    a: "Obrasci poput ASRS, AQ i RAADS-R imaju zaštićen tekst i vežu se uz određeni postupak u ordinaciji. Probir zato ima vlastita pitanja, napisana običnim jezikom i s primjerom. Pokrivaju ista područja o kojima se na pregledu razgovara. Sažetak je uređen pregled za taj razgovor.",
+    q: "Skupljate li ime i prezime?",
+    a: "Ime i prezime se ne skupljaju. Odgovori ostaju u pregledniku na ovom telefonu ili računalu. Ne šalju se na poslužitelj. Istraživačka baza nije uključena. Ako unos u sažetku obrišete, nestaje s ovog uređaja. Svrha projekta je vaš sažetak, a kasnije i istraživanje obrazaca bez prepoznavanja osobe.",
   },
   {
-    q: "Što znače brojke u sažetku?",
-    a: "Viši zbroj znači da se opisani obrazac javlja češće. Slabo izraženo znači rijetko, umjereno izraženo povremeno, a izraženo često. PDF nosi isti sažetak.",
+    q: "Znači li visok rezultat da imam ADHD kod odraslih?",
+    a: "Ne znači. Viši zbroj kaže samo da se pažnja, nemir ili impulzivnost u vašim odgovorima javljaju često. Ako vas zanima ADHD kod odraslih, o tom zbroju razgovarajte sa stručnjakom. Brojka u sažetku nije potvrda.",
+  },
+  {
+    q: "Što u upitniku znače impulzivnost i autistična obilježja?",
+    a: "Impulzivnost ovdje znači nagli odgovor, prekidanje tuđe rečenice, teško čekanje i odluku koja izleti prije razmišljanja. Autistična obilježja znače obrasce u društvu, razgovoru, rutinama i osjetilima. Ispod svake rečenice stoji primjer.",
   },
 ];
 
@@ -144,16 +148,17 @@ export function LandingPage() {
                 Pažnja, impulzivnost i obrasci koji se vraćaju
               </h1>
               <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.5] text-ink">
-                Probir je besplatna samoprocjena u pregledniku. Ako vam je teško ostati na
-                jednoj stvari, ako vas nemir potjera dalje prije nego završite, ili ako vas
-                društvo, promjena plana i buka brzo iscrpe, ovdje to možete složiti na jedno
-                mjesto.
+                Probir je besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja.
+                Ako vam je teško ostati na jednoj stvari, ako odgovor izleti prije kraja pitanja
+                ili ako vas društvo, promjena plana i buka brzo iscrpe, ovdje to možete složiti
+                na jedno mjesto. Uz svako pitanje stoji običan primjer iz škole, posla ili dana.
               </p>
               <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-muted">
-                Tri upitnika i kratki test reakcije. Oko 25 minuta ako prođete sve odjednom.
-                Sažetak možete preuzeti kao PDF i ponijeti na razgovor. Ime, račun i adresa
-                nisu potrebni. Prije pitanja pitamo samo godinu rođenja i je li vam bliža
-                škola, posao ili svakodnevica.
+                Nakon pitanja slijedi kratki test pažnje. Kvadrat se dodirne, a znak koji nije
+                kvadrat se preskoči. Djeca i odrasli ne rade isti test reakcije. Sve je
+                besplatno i bez prijave. Ime i prezime se ne traže, a odgovori ostaju u ovom
+                pregledniku. Istraživačka baza nije uključena. Na kraju preuzimate PDF, sažetak
+                za liječnika. Sažetak nije dijagnoza.
               </p>
               <Link
                 className={`${primaryActionClass} mt-7 w-full sm:w-auto sm:min-w-56`}
@@ -204,7 +209,7 @@ export function LandingPage() {
               <Step
                 n="2"
                 title="Kratki test reakcije"
-                text="Kvadrat dodirnete, krug preskočite. Prvo ide vježba, zatim sama proba. Traje oko tri minute."
+                text="Kvadrat se dodirne, a drugi znak preskoči. Djeca preskaču krug, odrasli krug i trokut. Prvo ide vježba, zatim sama proba."
               />
               <Step
                 n="3"

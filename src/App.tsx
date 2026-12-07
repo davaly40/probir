@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
 import { AssessmentPage } from "./pages/AssessmentPage";
 import { LandingPage } from "./pages/LandingPage";
+import { CookiesPage, PrivacyPage, TermsPage } from "./pages/LegalPages";
 import { MissingPage } from "./pages/MissingPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ReactionPage } from "./pages/ReactionPage";
@@ -31,6 +32,9 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/o-vama" element={<ProfilePage />} />
+        <Route path="/uvjeti" element={<TermsPage />} />
+        <Route path="/privatnost" element={<PrivacyPage />} />
+        <Route path="/kolacici" element={<CookiesPage />} />
         <Route path="/rezultat" element={<ResultsPage />} />
         <Route path="/procjena/reakcija" element={<ReactionPage />} />
         <Route path="/procjena/:slug" element={<AssessmentPage />} />

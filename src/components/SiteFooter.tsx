@@ -55,8 +55,20 @@ export function SiteFooter() {
           </div>
         </div>
         <div className="mt-10 border-t border-line pt-4 text-[13px] leading-[1.5] text-muted">
-          <p>Besplatno. Pitanja su pisana za Probir i pokrivaju područja kliničkog razgovora.</p>
-          <p>Sažetak priprema razgovor sa stručnjakom. Dijagnozu postavlja stručnjak.</p>
+          <p className="mb-3 flex flex-wrap gap-x-4 gap-y-2">
+            <Link to="/uvjeti" className="text-ink hover:text-accent">
+              Uvjeti korištenja
+            </Link>
+            <Link to="/privatnost" className="text-ink hover:text-accent">
+              Politika privatnosti
+            </Link>
+            <Link to="/kolacici" className="text-ink hover:text-accent">
+              Kolačići
+            </Link>
+          </p>
+          <p>Probir priprema sažetak za razgovor sa stručnjakom, koji postavlja dijagnozu.</p>
+          <p>Odgovori ostaju na ovom uređaju dok ih ne obrišete u sažetku.</p>
+          <p>Korištenje je besplatno, a sažetak nema vrijednost kliničkog nalaza.</p>
         </div>
       </div>
     </footer>
