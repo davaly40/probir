@@ -15,7 +15,11 @@ import type { Session } from "../lib/session";
 const pageTitle = "Besplatni test za ADHD, autizam, anksioznost i depresiju | Probir";
 
 const sectionTitle =
-  "pb-3 font-sans text-[22px] font-normal italic leading-[1.25] text-ink md:text-[26px]";
+  "pb-4 font-sans text-[22px] font-normal italic leading-[1.25] text-ink md:text-[26px]";
+
+const sectionBlock = "scroll-mt-20 border-t border-line pt-8 pb-10 md:pt-10 md:pb-14";
+
+const prose = "flex flex-col gap-5 text-[17px] leading-[1.65] text-ink";
 
 const pageDescription =
   "Besplatni test za ADHD, besplatni test za autizam, tjeskobu, raspoloženje i osobnost. Rješavanje i rezultat su besplatni, bez prijave i bez naknade. Nije dijagnoza.";
@@ -176,7 +180,7 @@ export function LandingPage() {
       />
       <main id="sadrzaj" className="flex-1">
         <div className="mx-auto w-full max-w-6xl px-5 md:px-8">
-          <section className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-center gap-x-3 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-x-10 md:pt-14">
+          <section className="grid grid-cols-[minmax(0,1fr)_6.75rem] items-center gap-x-3 pb-10 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-x-10 md:pb-14 md:pt-14">
             <h1 className="col-start-1 row-start-1 self-center text-[32px] font-semibold leading-[1.08] tracking-[-0.035em] text-ink sm:text-[42px]">
               Besplatni testovi za pažnju, autizam i raspoloženje
             </h1>
@@ -205,11 +209,11 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="obuhvat" className="scroll-mt-20 pb-12" aria-labelledby="obuhvat-naslov">
+          <section id="obuhvat" className={sectionBlock} aria-labelledby="obuhvat-naslov">
             <h2 id="obuhvat-naslov" className={sectionTitle}>
               Što se ovdje provjerava
             </h2>
-            <div className="flex flex-col gap-3 text-[17px] leading-[1.5] text-ink">
+            <div className={prose}>
               <p>
                 Procjena ima više dijelova. Možete ih rješavati redom ili otvoriti samo onaj koji
                 vas zanima. Pažnja i impulzivnost gledaju zadnjih šest mjeseci: koliko se često
@@ -232,7 +236,7 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="instrumenti" className="scroll-mt-20 pb-12" aria-labelledby="instrumenti-naslov">
+          <section id="instrumenti" className={sectionBlock} aria-labelledby="instrumenti-naslov">
             <h2 id="instrumenti-naslov" className={sectionTitle}>
               Četiri dijela
             </h2>
@@ -242,7 +246,7 @@ export function LandingPage() {
             <InstrumentList rows={rows} />
           </section>
 
-          <section id="raspolozenje" className="scroll-mt-20 pb-12" aria-labelledby="raspolozenje-naslov">
+          <section id="raspolozenje" className={sectionBlock} aria-labelledby="raspolozenje-naslov">
             <h2 id="raspolozenje-naslov" className={sectionTitle}>
               Raspoloženje
             </h2>
@@ -252,7 +256,7 @@ export function LandingPage() {
             <InstrumentList rows={moodRows} />
           </section>
 
-          <section id="uz-paznju" className="scroll-mt-20 pb-12" aria-labelledby="uz-paznju-naslov">
+          <section id="uz-paznju" className={sectionBlock} aria-labelledby="uz-paznju-naslov">
             <h2 id="uz-paznju-naslov" className={sectionTitle}>
               Uz pažnju, iskustvo i osobnost
             </h2>
@@ -263,18 +267,18 @@ export function LandingPage() {
             <InstrumentList rows={sideRows} />
           </section>
 
-          <section id="granice" className="scroll-mt-20 pb-12" aria-labelledby="granice-naslov">
+          <section id="granice" className={sectionBlock} aria-labelledby="granice-naslov">
             <h2 id="granice-naslov" className={sectionTitle}>
               Kako se čita zbroj
             </h2>
             <ScoreGuide />
           </section>
 
-          <section id="zasto" className="scroll-mt-20 pb-12" aria-labelledby="zasto-naslov">
+          <section id="zasto" className={sectionBlock} aria-labelledby="zasto-naslov">
             <h2 id="zasto-naslov" className={sectionTitle}>
               Zašto je besplatno
             </h2>
-            <div className="flex flex-col gap-3 text-[17px] leading-[1.5] text-ink">
+            <div className={prose}>
               <p>
                 Mnogi slični testovi puste rješavanje bez naknade, a rezultat ostave iza plaćanja.
                 Probir smo pokrenuli da sažetak bude dio procjene, a ne proizvod na kraju. Rješavanje
@@ -315,11 +319,11 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="podloga" className="scroll-mt-20 pb-12" aria-labelledby="podloga-naslov">
+          <section id="podloga" className={sectionBlock} aria-labelledby="podloga-naslov">
             <h2 id="podloga-naslov" className={sectionTitle}>
               Na čemu se pitanja temelje
             </h2>
-            <div className="flex flex-col gap-3 text-[17px] leading-[1.5] text-ink">
+            <div className={prose}>
               <p>
                 Pitanja nisu sastavljena nasumično. Svaki dio prati područja iz kliničkog opisa ili
                 iz modela koji se u struci koristi. Rečenice su napisane za Probir, na hrvatskom,
@@ -350,7 +354,7 @@ export function LandingPage() {
             </div>
           </section>
 
-          <section id="pitanja" className="scroll-mt-20 pb-6" aria-labelledby="pitanja-naslov">
+          <section id="pitanja" className={sectionBlock} aria-labelledby="pitanja-naslov">
             <h2 id="pitanja-naslov" className={sectionTitle}>
               Česta pitanja
             </h2>
