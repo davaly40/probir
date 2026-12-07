@@ -5,7 +5,7 @@ import { ScoreGuide } from "../components/ScoreGuide";
 import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { primaryActionClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { moduleOrder, moodQuestionnaires, questionnaires, reactionModule, sideQuestionnaires } from "../lib/instruments";
 import { ageFrom, isParentReport, selfReportAge, traumaAge } from "../lib/profile";
 import { scoreQuestionnaire } from "../lib/scoring";
@@ -308,15 +308,10 @@ export function LandingPage() {
                 Workforce Insights 2025 na 9.843 osobe navodi da 32,7 % svoje stanje opisuje
                 kao burnout.
               </p>
-              <p>
-                Probir su iz Rijeke pokrenuli Valentina Filipović, odgajateljica predškolskog
-                odgoja, i Davor Tomljanović, stručnjak za sigurnost i zaštitu okoliša. Platformu
-                grade u slobodno vrijeme.{" "}
-                <Link className="font-semibold text-accent" to="/o-nama">
-                  Više o nama
-                </Link>
-              </p>
             </div>
+            <Link className={`${secondaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} to="/o-nama">
+              Više o nama
+            </Link>
           </section>
 
           <section id="podloga" className={sectionBlock} aria-labelledby="podloga-naslov">
