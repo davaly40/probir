@@ -93,25 +93,27 @@ export function ResultsPage() {
             const blocked = parent && isMoodSlug(questionnaire.slug);
             return (
               <section key={questionnaire.slug} className="sheet px-4 py-4">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h2 className="text-[20px] font-semibold tracking-[-0.02em] text-ink">
-                      {questionnaire.name}
-                    </h2>
-                    <p className="mt-0.5 text-[13px] text-muted">{questionnaire.code}</p>
-                    <p className="mt-2 text-[15px] leading-[1.45] text-muted">
-                      {moduleMeasure(questionnaire.slug, parent)}
-                    </p>
-                  </div>
-                  {score.complete && !blocked ? (
-                    <p className="text-right">
-                      <span className="block text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
+                <p className="text-[13px] text-muted">{questionnaire.code}</p>
+                <h2 className="mt-0.5 text-[20px] font-semibold tracking-[-0.02em] text-ink">
+                  {questionnaire.name}
+                </h2>
+                {score.complete && !blocked ? (
+                  <p className="mt-3">
+                    <span className="text-[13px] uppercase tracking-[0.04em] text-muted">Zbroj</span>
+                    <span className="mt-0.5 block whitespace-nowrap">
+                      <span className="text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
                         {score.points}
                       </span>
-                      <span className="text-[13px] tabular-nums text-muted">od {score.max}</span>
-                    </p>
-                  ) : null}
-                </div>
+                      <span className="text-[17px] text-muted"> od {score.max}</span>
+                    </span>
+                    <span className="mt-1 block text-[15px] font-semibold text-ink">
+                      {isMoodSlug(questionnaire.slug) ? affectBandLabel(score.band) : bandLabel(score.band)}
+                    </span>
+                  </p>
+                ) : null}
+                <p className="mt-3 text-[15px] leading-[1.45] text-muted">
+                  {moduleMeasure(questionnaire.slug, parent)}
+                </p>
                 {blocked ? (
                   <p className="mt-3 text-[15px] leading-[1.45] text-muted">
                     Nije za ovu dob. Osoba ovo ispunjava o sebi od desete godine.
@@ -120,9 +122,6 @@ export function ResultsPage() {
                   <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
                 ) : score.complete ? (
                   <>
-                    <p className="mt-2 text-[15px] font-semibold text-ink">
-                      {isMoodSlug(questionnaire.slug) ? affectBandLabel(score.band) : bandLabel(score.band)}
-                    </p>
                     <PlainAndPro
                       lay={
                         isMoodSlug(questionnaire.slug)
@@ -140,24 +139,29 @@ export function ResultsPage() {
                         {courseReading(session.answers.tijek, parent)}
                       </p>
                     ) : null}
-                    <dl className="mt-4">
-                      {score.domains.map((domain) => (
-                        <div key={domain.domain} className="grid grid-cols-[6.5rem_1fr_3.5rem] items-center gap-3 py-1.5">
-                          <dt className="text-[15px] text-ink">{domain.domain}</dt>
-                          <dd className="h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true">
-                            <div
-                              className="h-full rounded-full bg-accent"
-                              style={{
-                                width: `${domain.max === 0 ? 0 : Math.round((domain.points / domain.max) * 100)}%`,
-                              }}
-                            />
-                          </dd>
-                          <dd className="text-right text-[13px] tabular-nums text-muted">
-                            {domain.points}/{domain.max}
-                          </dd>
-                        </div>
-                      ))}
-                    </dl>
+                    <div className="mt-4">
+                      <p className="text-[13px] uppercase tracking-[0.04em] text-muted">Područja ovog dijela</p>
+                      <dl className="mt-1">
+                        {score.domains.map((domain) => (
+                          <div key={domain.domain} className="border-b border-line py-2.5 last:border-b-0">
+                            <div className="flex items-baseline justify-between gap-3">
+                              <dt className="text-[15px] text-ink">{domain.domain}</dt>
+                              <dd className="shrink-0 whitespace-nowrap text-[15px] tabular-nums text-muted">
+                                {domain.points} od {domain.max}
+                              </dd>
+                            </div>
+                            <dd className="mt-2 h-1.5 overflow-hidden rounded-full bg-fill" aria-hidden="true">
+                              <div
+                                className="h-full rounded-full bg-accent"
+                                style={{
+                                  width: `${domain.max === 0 ? 0 : Math.round((domain.points / domain.max) * 100)}%`,
+                                }}
+                              />
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
+                    </div>
                   </>
                 ) : (
                   <p className="mt-3 text-[15px] text-muted">
