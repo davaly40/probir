@@ -1,8 +1,8 @@
 import { jsPDF } from "jspdf";
-import { moduleMeasure, questionnaires, reactionModule } from "./instruments";
+import { moduleMeasure, moodQuestionnaires, questionnaires, reactionModule } from "./instruments";
 import { isParentReport, profileSummary } from "./profile";
 import { reactionNotes } from "./reactionCopy";
-import { bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "./scoring";
+import { affectBandLabel, affectProReading, affectReading, bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 import { countedLines, overviewLines, visitSentences } from "./visitCopy";
 
@@ -105,7 +105,7 @@ export async function downloadReport(session: Session) {
   paragraph(stamped, 10, muted);
   y += 1;
   paragraph(
-    "Svaki dio mjeri drugo: učestalost, slaganje, razdoblje ili zaustavljanje. Brojke daju razgovoru sa stručnjakom konkretan početak.",
+    "Svaki dio mjeri drugo: učestalost, slaganje, razdoblje, težinu raspoloženja ili zaustavljanje. Brojke daju razgovoru sa stručnjakom konkretan početak.",
     10.5,
     ink,
   );
@@ -118,8 +118,15 @@ export async function downloadReport(session: Session) {
   const parent = isParentReport(session.profile);
   paragraph("Što je gotovo", 13, ink, "bold");
   paragraph(`${doneCount} od ${counted.length} dijelova`, 11, ink, "bold");
-  for (const entry of lines) {
+  for (const entry of counted) {
     paragraph(`${entry.name}: ${entry.status}.`, 10.5, ink);
+  }
+  const separate = lines.filter((entry) => entry.inCount === false);
+  if (separate.length > 0) {
+    paragraph("Zasebno, ne ulazi u broj iznad.", 11, ink, "bold");
+    for (const entry of separate) {
+      paragraph(`${entry.name}: ${entry.status}.`, 10.5, ink);
+    }
   }
   y += 2;
   paragraph("Za razgovor sa stručnjakom", 13, ink, "bold");
@@ -170,6 +177,37 @@ export async function downloadReport(session: Session) {
     y += 2;
   }
 
+  if (parent) {
+    need(24);
+    paragraph("Raspoloženje i tjeskoba", 13, ink, "bold");
+    paragraph(
+      "Nisu predviđeni za ovu dob. Osoba ih ispunjava o sebi od desete godine. Isti opisi ne pristaju malom djetetu.",
+      10.5,
+      muted,
+    );
+  } else {
+    for (const questionnaire of moodQuestionnaires) {
+      const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
+      need(28);
+      doc.setDrawColor(...line);
+      doc.setLineWidth(0.2);
+      doc.line(margin, y, margin + width, y);
+      y += 6;
+      paragraph(questionnaire.name, 13, ink, "bold");
+      paragraph(moduleMeasure(questionnaire.slug), 10.5, muted);
+      if (score.answered === 0) {
+        paragraph("Modul nije započet.", 10.5, muted);
+      } else if (!score.complete) {
+        paragraph(`Djelomičan unos, ${score.answered} od ${score.total}. Zbroj se čita tek kad je modul dovršen.`, 10.5, muted);
+      } else {
+        paragraph(`${score.points} od ${score.max} bodova. ${affectBandLabel(score.band)}.`, 11, ink, "bold");
+        paragraph(`Obično. ${affectReading(questionnaire.slug, score.points, score.max, score.band)}`, 10.5, ink);
+        paragraph(`Stručno. ${affectProReading(score.points, score.max)}`, 10, muted);
+      }
+      y += 2;
+    }
+  }
+
   need(36);
   doc.setDrawColor(...line);
   doc.line(margin, y, margin + width, y);
@@ -213,6 +251,7 @@ export async function downloadReport(session: Session) {
   paragraph("Slabo izraženo. Udio ispod 0,35. Situacije se javljaju rijetko.", 10.5, ink);
   paragraph("Umjereno izraženo. Udio od 0,35 do ispod 0,60. Situacije se javljaju povremeno.", 10.5, ink);
   paragraph("Izraženo. Udio 0,60 i više. Situacije se javljaju često.", 10.5, ink);
+  paragraph("Ti pojasevi vrijede za pažnju i sadašnje obrasce. Raspoloženje i tjeskoba u zadnja dva tjedna čitaju se kao blago, osjetno ili teško, istim udjelom, i nisu dijagnoza.", 10.5, ink);
   paragraph("Test reakcije. Do 1 od 10 preskočenih znakova s dodirom je rijetko, 2 ili 3 ponekad, 4 ili više često. Propušteni kvadrati: do 2 od 30 uglavnom ste stigli, od 3 do 6 dio prođe, od 7 propuštanje je često. Vrijeme: ispod 300 ms brzo, od 300 do 500 ms srednje za ovaj zadatak, iznad 500 ms sporije. Znak traje 800 ms.", 10.5, ink);
   paragraph("Ovi pojasevi su način na koji Probir prevodi broj u rečenicu. Nisu norme iz priručnika niti granica za dijagnozu.", 10.5, muted);
   y += 2;

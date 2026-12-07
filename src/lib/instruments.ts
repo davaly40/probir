@@ -124,6 +124,58 @@ export const questionnaires: Questionnaire[] = [
   },
 ];
 
+const twoWeekScale: ScaleOption[] = [
+  { key: "0", label: "Nije bilo tako", points: 0 },
+  { key: "1", label: "Bilo je koji dan", points: 1 },
+  { key: "2", label: "Bilo je većinu dana", points: 2 },
+  { key: "3", label: "Bilo je skoro stalno", points: 3 },
+];
+
+export const moodQuestionnaires: Questionnaire[] = [
+  {
+    slug: "raspolozenje",
+    code: "RAS",
+    name: "Raspoloženje",
+    gloss: "Težina raspoloženja u zadnja dva tjedna",
+    minutes: 4,
+    scale: twoWeekScale,
+    items: [
+      { id: "d1", domain: "Volja", text: "Dan prolazi bez volje, i kad nema velikog razloga." },
+      { id: "d2", domain: "Volja", text: "Ono što me inače zanima ostavi me ravnodušnim." },
+      { id: "d3", domain: "Volja", text: "Gledam se oštrije nego drugu osobu u istoj situaciji." },
+      { id: "d4", domain: "Volja", text: "Sve djeluje preteško, i kad je obaveza mala." },
+      { id: "d5", domain: "Tijelo", text: "Umor dođe prije nego što dan zatraži išta." },
+      { id: "d6", domain: "Tijelo", text: "San je prekratak, isprekidan ili predug, a jutro ne odmori." },
+      { id: "d7", domain: "Tijelo", text: "Jedenje se pomakne: ili jedva, ili više nego što mi treba." },
+      { id: "d8", domain: "Tijelo", text: "Korak, govor ili odluka idu sporije nego što mi je inače." },
+    ],
+  },
+  {
+    slug: "tjeskoba",
+    code: "TJE",
+    name: "Tjeskoba",
+    gloss: "Jačina tjeskobe u zadnja dva tjedna",
+    minutes: 4,
+    scale: twoWeekScale,
+    items: [
+      { id: "z1", domain: "Briga", text: "Briga krene i teško je zaustaviti, i kad je stvar mala." },
+      { id: "z2", domain: "Briga", text: "Ista briga se vrti i kad radim nešto drugo." },
+      { id: "z3", domain: "Briga", text: "Čekam da nešto krene po zlu, iako nemam jasan razlog." },
+      { id: "z4", domain: "Briga", text: "Odgovori prema ljudima postanu oštriji jer je napetost već tu." },
+      { id: "z5", domain: "Tijelo", text: "Čeljust, ramena ili trbuh ostanu napeti i kad sjedim." },
+      { id: "z6", domain: "Tijelo", text: "Teško se smirim i kad je dan gotov." },
+      { id: "z7", domain: "Tijelo", text: "Lako me trgne zvuk, poruka ili tuđi korak." },
+      { id: "z8", domain: "Tijelo", text: "Dah postane plitak ili srce brže, a opasnosti nema." },
+    ],
+  },
+];
+
+export const moodOrder = moodQuestionnaires.map((item) => item.slug);
+
+export function isMoodSlug(slug: string | undefined) {
+  return moodOrder.includes(slug ?? "");
+}
+
 export const reactionModule = {
   slug: "reakcija",
   code: "GNG",
@@ -139,7 +191,7 @@ export const moduleOrder = [
 ];
 
 export function getQuestionnaire(slug: string | undefined): Questionnaire | undefined {
-  return questionnaires.find((item) => item.slug === slug);
+  return questionnaires.find((item) => item.slug === slug) ?? moodQuestionnaires.find((item) => item.slug === slug);
 }
 
 export function moduleMeasure(slug: string, parent = false) {
@@ -157,6 +209,12 @@ export function moduleMeasure(slug: string, parent = false) {
     return parent
       ? "Mjeri kad ste obrazac viđali, ne koliko često. Viši zbroj znači da više rečenica vrijedi i prije i sada."
       : "Mjeri kad je obrazac vrijedio, ne koliko često. Viši zbroj znači da više rečenica vrijedi i ranije i sada.";
+  }
+  if (slug === "raspolozenje") {
+    return "Mjeri koliko je raspoloženje bilo teško u zadnja dva tjedna. Viši zbroj znači teže raspoloženje. Nije dijagnoza depresije.";
+  }
+  if (slug === "tjeskoba") {
+    return "Mjeri koliko je tjeskoba bila jaka u zadnja dva tjedna. Viši zbroj znači jaču tjeskobu. Nije dijagnoza anksioznog poremećaja.";
   }
   return "Mjeri brzinu dodira i može li se odgovor zaustaviti. Nije zbroj kao u upitniku.";
 }

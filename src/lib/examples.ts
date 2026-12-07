@@ -57,6 +57,22 @@ export const examples: Record<string, string> = {
   t14: "Ako netko premjesti stvari na stolu bez pitanja, dan krene krivo.",
   t15: "Jedna tema, igra ili zanimanje drže satima bez pauze.",
   t16: "Nenajavljen gost ili telefonski poziv pokvari ono što ste planirali.",
+  d1: "Vikend je slobodan, a ustajanje i izlazak ipak ostanu teški.",
+  d2: "Serija, hobi ili društvo koje inače vuče više ne vuče.",
+  d3: "Sitna greška postane dokaz da ste vi problem, ne greška.",
+  d4: "Odgovor na poruku čeka jer već sama poruka djeluje prevelika.",
+  d5: "Nakon noći u krevetu dan krene kao da odmora nije bilo.",
+  d6: "Budite se u tri, ili spavate do podneva, a glava je i dalje teška.",
+  d7: "Obrok preskočite, ili jedete i kad glad nije tu.",
+  d8: "Rečenica koju inače izgovorite odmah sada traži dulje.",
+  z1: "Račun, poruka ili sutrašnji dan drže misli i kad je stvar riješena.",
+  z2: "Sjedite za zadatkom, a ista briga se vrati svakih nekoliko minuta.",
+  z3: "Ništa se nije dogodilo, a ipak provjeravate je li netko ljut ili je nešto propalo.",
+  z4: "Netko vas nešto pita, a odgovor izađe oštriji nego što ste namjeravali.",
+  z5: "Ramena su gore i čeljust stisnuta, iako sjedite i nitko ništa ne traži.",
+  z6: "Večer je mirna, a tijelo i dalje drži stražu.",
+  z7: "Zvono, poruka ili korak u hodniku dignu vas iz stolice.",
+  z8: "U mirnoj sobi dah postane kratak ili srce ubrza, bez vijesti koja bi to objasnila.",
 };
 
 const schoolExamples: Record<string, string> = {
@@ -162,5 +178,13 @@ export const guides: Record<string, { lead: string; scale: string }> = {
   tijek: {
     lead: "Svaka rečenica opisuje obrazac. Vi kažete kad je vrijedio: nikada, samo sada, samo ranije ili i ranije i sada. Ranije znači djetinjstvo i mladost. Ako sjećanje nije oštro, uzmite razdoblje koje je bilo prisutnije.",
     scale: "Samo sada znači da ranije to nije bilo tako. Samo ranije znači da je bilo prije, a danas više nije. I ranije i sada broji se više jer obrazac traje kroz oba razdoblja. Samo sada i samo ranije broje se jednako.",
+  },
+  raspolozenje: {
+    lead: "Ovaj dio gleda zadnja dva tjedna i samo vas. Pita koliko je raspoloženje bilo teško. Ne pita je li riječ o depresiji i ne ulazi u procjenu pažnje.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
+  },
+  tjeskoba: {
+    lead: "Ovaj dio gleda zadnja dva tjedna i samo vas. Pita koliko je tjeskoba bila jaka. Ne pita je li riječ o anksioznom poremećaju i ne ulazi u procjenu pažnje.",
+    scale: "Nije bilo tako znači da rečenica nije opisivala te dane. Skoro stalno znači da je to držalo većinu budnih sati. Ako niste sigurni, uzmite bliže.",
   },
 };

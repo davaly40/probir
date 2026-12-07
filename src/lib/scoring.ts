@@ -67,6 +67,35 @@ export function bandBounds(max: number) {
   };
 }
 
+export function affectBandLabel(band: Band) {
+  if (band === "low") return "Blago";
+  if (band === "mid") return "Osjetno";
+  return "Teško";
+}
+
+export function affectReading(slug: string, points: number, max: number, band: Band) {
+  const bounds = bandBounds(max);
+  const mood = slug === "raspolozenje";
+  if (band === "low") {
+    return mood
+      ? `Od ${max} mogućih bodova imate ${points}. Blago na Probiru ide do ${bounds.lowUntil}. U zadnja dva tjedna raspoloženje je bilo podnošljivo. Viši zbroj značio bi teže raspoloženje. Ovo nije dijagnoza depresije.`
+      : `Od ${max} mogućih bodova imate ${points}. Blago na Probiru ide do ${bounds.lowUntil}. U zadnja dva tjedna tjeskoba je bila blaga. Viši zbroj značio bi jaču tjeskobu. Ovo nije dijagnoza anksioznog poremećaja.`;
+  }
+  if (band === "mid") {
+    return mood
+      ? `Od ${max} mogućih bodova imate ${points}. Osjetno je od ${bounds.midFrom} do ${bounds.midUntil}. Raspoloženje je bilo osjetno teže i vrijedi ga spomenuti na pregledu. Ovo nije dijagnoza depresije.`
+      : `Od ${max} mogućih bodova imate ${points}. Osjetno je od ${bounds.midFrom} do ${bounds.midUntil}. Tjeskoba je bila osjetna i vrijedi je spomenuti na pregledu. Ovo nije dijagnoza anksioznog poremećaja.`;
+  }
+  return mood
+    ? `Od ${max} mogućih bodova imate ${points}. Teško na Probiru počinje na ${bounds.highFrom}. Raspoloženje je u zadnja dva tjedna bilo teško. Ovo nije dijagnoza depresije.`
+    : `Od ${max} mogućih bodova imate ${points}. Teško na Probiru počinje na ${bounds.highFrom}. Tjeskoba je u zadnja dva tjedna bila jaka. Ovo nije dijagnoza anksioznog poremećaja.`;
+}
+
+export function affectProReading(points: number, max: number) {
+  const ratio = max === 0 ? 0 : points / max;
+  return `Udio je ${ratioLabel(ratio)}, zbroj podijeljen s najvećim mogućim zbrojem. Blago je ispod 0,35, osjetno od 0,35 do ispod 0,60, teško od 0,60. Pojas opisuje težinu u zadnja dva tjedna, a ne prag dijagnoze.`;
+}
+
 export function layReading(points: number, max: number, band: Band, parent = false) {
   const bounds = bandBounds(max);
   const seen = parent ? "U onome što ste kod djeteta vidjeli" : "U vašim odgovorima";

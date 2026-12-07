@@ -9,6 +9,8 @@ const columns = [
       { label: "Trenutni obrasci", to: "/procjena/obrasci" },
       { label: "Obrasci kroz život", to: "/procjena/tijek" },
       { label: "Go/No-Go", to: "/procjena/reakcija" },
+      { label: "Raspoloženje", to: "/procjena/raspolozenje" },
+      { label: "Tjeskoba", to: "/procjena/tjeskoba" },
     ],
   },
   {
@@ -16,6 +18,7 @@ const columns = [
     links: [
       { label: "Početna", to: "/" },
       { label: "Dijelovi", to: "/#instrumenti" },
+      { label: "Raspoloženje", to: "/#raspolozenje" },
       { label: "Sažetak", to: "/rezultat" },
       { label: "O vama", to: "/o-vama" },
       { label: "Pitanja", to: "/#pitanja" },

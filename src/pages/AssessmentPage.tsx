@@ -4,14 +4,14 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import { Check } from "../components/Icons";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
-import { getQuestionnaire, moduleOrder } from "../lib/instruments";
+import { getQuestionnaire, isMoodSlug, moduleOrder, moodOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { exampleFor, guideFor } from "../lib/examples";
 import { parentLifetimeLabel, parentText } from "../lib/parentVoice";
 import { isParentReport } from "../lib/profile";
 import type { Profile } from "../lib/session";
 import { PlainAndPro } from "../components/PlainAndPro";
-import { optionFor, bandFor, bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
+import { optionFor, affectBandLabel, affectProReading, affectReading, bandFor, bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
 export function AssessmentPage() {
@@ -47,6 +47,32 @@ export function AssessmentPage() {
   if (!profile) {
     return (
       <Navigate to={`/o-vama?dalje=${encodeURIComponent(`/procjena/${questionnaire.slug}`)}`} replace />
+    );
+  }
+
+  if (isMoodSlug(questionnaire.slug) && isParentReport(profile)) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <SiteHeader
+          links={[
+            { label: "Sažetak", to: "/rezultat" },
+            { label: "Početna", to: "/" },
+          ]}
+        />
+        <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
+          <h1 className="max-w-[24rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.035em] text-ink">
+            {questionnaire.name} nije za ovu dob
+          </h1>
+          <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-ink">
+            Upitnike o djetetu mlađem od deset godina ispunjava roditelj ili skrbnik, i to dijelove
+            o pažnji i obrascima. Raspoloženje i tjeskobu osoba ispunjava o sebi, od desete godine.
+            Isti opisi ne pristaju malom djetetu.
+          </p>
+          <Link className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`} to="/rezultat">
+            Otvori sažetak
+          </Link>
+        </main>
+      </div>
     );
   }
 
@@ -245,7 +271,9 @@ function QuestionnaireRun({
 
   const score = scoreQuestionnaire(questionnaire, answers);
   const parent = isParentReport(profile);
-  const following = moduleOrder[moduleOrder.indexOf(questionnaire.slug) + 1];
+  const moodIndex = moodOrder.indexOf(questionnaire.slug);
+  const following =
+    moodIndex >= 0 ? moodOrder[moodIndex + 1] : moduleOrder[moduleOrder.indexOf(questionnaire.slug) + 1];
   const nextSlug = following === "reakcija" && parent ? undefined : following;
 
   return (
@@ -308,6 +336,7 @@ function QuestionnaireRun({
             nextSlug={nextSlug}
             onReview={() => setClosed(false)}
             parent={parent}
+            slug={questionnaire.slug}
           />
         ) : item ? (
           <div key={item.id} className="question-in">
@@ -327,9 +356,11 @@ function QuestionnaireRun({
                 ? parent
                   ? "Odgovarate o djetetu. Odaberite razdoblje, ne koliko često se to događa."
                   : "Odaberite razdoblje u kojem je rečenica točna. Ne pita se koliko često."
-                : parent
-                  ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
-                  : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
+                : isMoodSlug(questionnaire.slug)
+                  ? "Zadnja dva tjedna. Odaberite koliko je rečenica držala."
+                  : parent
+                    ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
+                    : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
             </p>
             {exampleFor(item.id, profile) ? (
               <p className="mt-3 max-w-[36rem] text-[13px] leading-[1.45] text-muted">
@@ -486,6 +517,7 @@ function Complete({
   nextSlug,
   onReview,
   parent,
+  slug,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
   name: string;
@@ -494,8 +526,10 @@ function Complete({
   nextSlug: string | undefined;
   onReview: () => void;
   parent: boolean;
+  slug: string;
 }) {
   const band = bandFor(max === 0 ? 0 : points / max);
+  const affect = isMoodSlug(slug);
   return (
     <div className="question-in mt-8">
       <h1
@@ -511,8 +545,11 @@ function Complete({
           {points}
           <span className="text-[20px] font-medium text-muted"> / {max}</span>
         </p>
-        <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(band)}</p>
-        <PlainAndPro lay={layReading(points, max, band, parent)} pro={proReading(points, max, parent)} />
+        <p className="mt-2 text-[15px] font-semibold text-ink">{affect ? affectBandLabel(band) : bandLabel(band)}</p>
+        <PlainAndPro
+          lay={affect ? affectReading(slug, points, max, band) : layReading(points, max, band, parent)}
+          pro={affect ? affectProReading(points, max) : proReading(points, max, parent)}
+        />
       </div>
       <div className="no-print mt-6 flex flex-col gap-3 sm:max-w-sm">
         <Link className={primaryActionClass} to="/rezultat">

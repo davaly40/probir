@@ -6,7 +6,7 @@ import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass } from "../lib/classes";
-import { moduleOrder, questionnaires, reactionModule } from "../lib/instruments";
+import { moduleOrder, moodQuestionnaires, questionnaires, reactionModule } from "../lib/instruments";
 import { isParentReport } from "../lib/profile";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
@@ -33,6 +33,10 @@ const questions = [
   {
     q: "Tko ispunjava upitnik?",
     a: "Od četvrte godine roditelj ili skrbnik, o djetetu, bez imena. Od desete godine osoba odgovara o sebi. Test reakcije dijete radi samo, otprilike od desete godine.",
+  },
+  {
+    q: "Jesu li raspoloženje i tjeskoba dio procjene pažnje?",
+    a: "Nisu. To je zasebna skupina, za osobu koja odgovara o sebi, i gleda zadnja dva tjedna. Viši zbroj tu znači teže raspoloženje ili jaču tjeskobu. Nije dijagnoza depresije ni anksioznog poremećaja.",
   },
 ];
 
@@ -86,6 +90,22 @@ export function LandingPage() {
     },
   ];
 
+  const parent = isParentReport(session.profile);
+  const moodRows = moodQuestionnaires.map((instrument) => {
+    const done = answeredCount(session, instrument.slug);
+    const total = instrument.items.length;
+    return {
+      key: instrument.slug,
+      href: `/procjena/${instrument.slug}`,
+      name: instrument.name,
+      gloss: parent ? "Nije za ovu dob. Osoba odgovara o sebi od desete godine." : instrument.gloss,
+      meta: parent ? "kasnije" : `${instrument.minutes} min`,
+      done: parent ? 0 : done,
+      total,
+      action: parent ? "Nije za dob" : done === 0 ? "Započni" : done === total ? "Pregledaj" : "Nastavi",
+    };
+  });
+
   const structured = {
     "@context": "https://schema.org",
     "@graph": [
@@ -128,8 +148,9 @@ export function LandingPage() {
                 Pažnja, impulzivnost i obrasci koji se vraćaju
               </h1>
               <p className="mt-4 max-w-[34rem] text-[17px] leading-[1.45] text-ink">
-                Tri upitnika i kratki test reakcije. Na kraju je sažetak za razgovor sa
-                stručnjakom. Sažetak nije dijagnoza.
+                Tri upitnika i kratki test reakcije. Raspoloženje i tjeskoba idu zasebno, za osobu
+                koja odgovara o sebi. Na kraju je sažetak za razgovor sa stručnjakom. Sažetak nije
+                dijagnoza.
               </p>
               <Link
                 className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`}
@@ -155,38 +176,17 @@ export function LandingPage() {
             <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
               Idu redom. Svaki se može otvoriti zasebno. Plava riječ kaže je li dio nov, na pola ili gotov.
             </p>
-            <ul className="sheet overflow-hidden">
-              {rows.map((row) => {
-                const width = row.total === 0 ? 0 : Math.round((row.done / row.total) * 100);
-                return (
-                  <li key={row.key} className="border-b border-line last:border-b-0">
-                    <Link
-                      to={row.href}
-                      className="flex items-center gap-3 px-4 py-3.5 active:bg-canvas"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[17px] leading-snug text-ink">{row.name}</p>
-                        <p className="mt-0.5 text-[13px] leading-snug text-muted">{row.gloss}</p>
-                        <div className="mt-2 h-[3px] w-24 overflow-hidden rounded-full bg-fill">
-                          <div
-                            className="h-full rounded-full bg-accent"
-                            style={{ width: `${width}%` }}
-                          />
-                        </div>
-                      </div>
-                      <div className="shrink-0 text-right">
-                        <p className="text-[15px] font-semibold text-accent">{row.action}</p>
-                        <p className="text-[13px] tabular-nums text-muted">
-                          {row.done}/{row.total}
-                        </p>
-                        <p className="text-[12px] text-muted">{row.meta}</p>
-                      </div>
-                      <Chevron />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <InstrumentList rows={rows} />
+          </section>
+
+          <section id="raspolozenje" className="scroll-mt-20 pb-8" aria-labelledby="raspolozenje-naslov">
+            <h2 id="raspolozenje-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Raspoloženje
+            </h2>
+            <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
+              Zasebno od pažnje. Za osobu koja odgovara o sebi, zadnja dva tjedna. Nije dijagnoza.
+            </p>
+            <InstrumentList rows={moodRows} />
           </section>
 
           <section id="granice" className="scroll-mt-20 pb-8" aria-labelledby="granice-naslov">
@@ -221,6 +221,50 @@ export function LandingPage() {
       </main>
       <SiteFooter />
     </div>
+  );
+}
+
+function InstrumentList({
+  rows,
+}: {
+  rows: Array<{
+    key: string;
+    href: string;
+    name: string;
+    gloss: string;
+    meta: string;
+    done: number;
+    total: number;
+    action: string;
+  }>;
+}) {
+  return (
+    <ul className="sheet overflow-hidden">
+      {rows.map((row) => {
+        const width = row.total === 0 ? 0 : Math.round((row.done / row.total) * 100);
+        return (
+          <li key={row.key} className="border-b border-line last:border-b-0">
+            <Link to={row.href} className="flex items-center gap-3 px-4 py-3.5 active:bg-canvas">
+              <div className="min-w-0 flex-1">
+                <p className="text-[17px] leading-snug text-ink">{row.name}</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-muted">{row.gloss}</p>
+                <div className="mt-2 h-[3px] w-24 overflow-hidden rounded-full bg-fill">
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${width}%` }} />
+                </div>
+              </div>
+              <div className="shrink-0 text-right">
+                <p className="text-[15px] font-semibold text-accent">{row.action}</p>
+                <p className="text-[13px] tabular-nums text-muted">
+                  {row.done}/{row.total}
+                </p>
+                <p className="text-[12px] text-muted">{row.meta}</p>
+              </div>
+              <Chevron />
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

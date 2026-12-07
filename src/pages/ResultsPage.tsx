@@ -3,12 +3,12 @@ import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass, secondaryActionClass } from "../lib/classes";
-import { moduleMeasure, questionnaires, reactionModule } from "../lib/instruments";
+import { isMoodSlug, moduleMeasure, moodQuestionnaires, questionnaires, reactionModule } from "../lib/instruments";
 import { profileSummary } from "../lib/profile";
 import { reactionNotes } from "../lib/reactionCopy";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { ScoreGuide } from "../components/ScoreGuide";
-import { bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
+import { affectBandLabel, affectProReading, affectReading, bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 import { isParentReport } from "../lib/profile";
@@ -39,7 +39,8 @@ export function ResultsPage() {
         <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.035em] text-ink">Sažetak</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
           Svaki dio mjeri drugo. Ispod naziva piše je li riječ o učestalosti, slaganju,
-          razdoblju ili zaustavljanju. Brojke daju razgovoru sa stručnjakom konkretan početak.
+          razdoblju, težini raspoloženja ili zaustavljanju. Brojke daju razgovoru sa
+          stručnjakom konkretan početak.
         </p>
 
         <Overview session={session} />
@@ -86,8 +87,10 @@ export function ResultsPage() {
         </section>
 
         <div className="mt-8 flex flex-col gap-3">
-          {questionnaires.map((questionnaire) => {
+          {[...questionnaires, ...moodQuestionnaires].map((questionnaire) => {
             const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
+            const parent = isParentReport(session.profile);
+            const blocked = parent && isMoodSlug(questionnaire.slug);
             return (
               <section key={questionnaire.slug} className="sheet px-4 py-4">
                 <div className="flex items-start justify-between gap-4">
@@ -97,10 +100,10 @@ export function ResultsPage() {
                     </h2>
                     <p className="mt-0.5 text-[13px] text-muted">{questionnaire.code}</p>
                     <p className="mt-2 text-[15px] leading-[1.45] text-muted">
-                      {moduleMeasure(questionnaire.slug, isParentReport(session.profile))}
+                      {moduleMeasure(questionnaire.slug, parent)}
                     </p>
                   </div>
-                  {score.complete ? (
+                  {score.complete && !blocked ? (
                     <p className="text-right">
                       <span className="block text-[28px] font-semibold tabular-nums tracking-[-0.03em] text-ink">
                         {score.points}
@@ -109,18 +112,32 @@ export function ResultsPage() {
                     </p>
                   ) : null}
                 </div>
-                {score.answered === 0 ? (
+                {blocked ? (
+                  <p className="mt-3 text-[15px] leading-[1.45] text-muted">
+                    Nije za ovu dob. Osoba ovo ispunjava o sebi od desete godine.
+                  </p>
+                ) : score.answered === 0 ? (
                   <p className="mt-3 text-[15px] text-muted">Modul još nije započet.</p>
                 ) : score.complete ? (
                   <>
-                    <p className="mt-2 text-[15px] font-semibold text-ink">{bandLabel(score.band)}</p>
+                    <p className="mt-2 text-[15px] font-semibold text-ink">
+                      {isMoodSlug(questionnaire.slug) ? affectBandLabel(score.band) : bandLabel(score.band)}
+                    </p>
                     <PlainAndPro
-                      lay={layReading(score.points, score.max, score.band, isParentReport(session.profile))}
-                      pro={proReading(score.points, score.max, isParentReport(session.profile))}
+                      lay={
+                        isMoodSlug(questionnaire.slug)
+                          ? affectReading(questionnaire.slug, score.points, score.max, score.band)
+                          : layReading(score.points, score.max, score.band, parent)
+                      }
+                      pro={
+                        isMoodSlug(questionnaire.slug)
+                          ? affectProReading(score.points, score.max)
+                          : proReading(score.points, score.max, parent)
+                      }
                     />
                     {questionnaire.slug === "tijek" ? (
                       <p className="mt-3 text-[15px] leading-[1.45] text-ink">
-                        {courseReading(session.answers.tijek, isParentReport(session.profile))}
+                        {courseReading(session.answers.tijek, parent)}
                       </p>
                     ) : null}
                     <dl className="mt-4">
@@ -151,12 +168,12 @@ export function ResultsPage() {
                   <Link
                     className="text-[17px] font-semibold text-accent"
                     to={
-                      score.complete
+                      !blocked && score.complete
                         ? `/procjena/${questionnaire.slug}?pregled=1`
                         : `/procjena/${questionnaire.slug}`
                     }
                   >
-                    {score.complete ? "Pregledaj odgovore" : score.answered ? "Nastavi" : "Započni"}
+                    {blocked ? "Zašto nije u ovoj dobi" : score.complete ? "Pregledaj odgovore" : score.answered ? "Nastavi" : "Započni"}
                   </Link>
                 </p>
               </section>
@@ -261,15 +278,27 @@ function Overview({ session }: { session: Session }) {
         {done}
         <span className="text-[17px] font-medium text-muted"> od {counted.length} dijelova</span>
       </p>
-      <ul className="mt-3">
-        {lines.map((line) => (
-          <li key={line.name} className="border-b border-line py-3 last:border-b-0">
-            <p className="text-[13px] text-muted">{line.name}</p>
-            <p className={line.done ? "text-[17px] font-semibold text-ink" : "text-[17px] text-muted"}>{line.status}</p>
-          </li>
-        ))}
-      </ul>
+      <OverviewList lines={counted} />
+      {lines.some((line) => line.inCount === false) ? (
+        <>
+          <p className="mt-4 text-[13px] uppercase tracking-[0.04em] text-muted">Zasebno, ne ulazi u broj iznad</p>
+          <OverviewList lines={lines.filter((line) => line.inCount === false)} />
+        </>
+      ) : null}
     </section>
+  );
+}
+
+function OverviewList({ lines }: { lines: ReturnType<typeof overviewLines> }) {
+  return (
+    <ul className="mt-3">
+      {lines.map((line) => (
+        <li key={line.name} className="border-b border-line py-3 last:border-b-0">
+          <p className="text-[13px] text-muted">{line.name}</p>
+          <p className={line.done ? "text-[17px] font-semibold text-ink" : "text-[17px] text-muted"}>{line.status}</p>
+        </li>
+      ))}
+    </ul>
   );
 }
 

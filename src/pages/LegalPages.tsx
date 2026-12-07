@@ -25,7 +25,8 @@ export function TermsPage() {
     <Frame title="Uvjeti korištenja">
       <p>
         Probir je besplatan alat u pregledniku za samoprocjenu pažnje, impulzivnosti i autističnih
-        obilježja. Čine ga tri upitnika i kratki test reakcije. Na kraju dobivate sažetak koji možete
+        obilježja. Čine ga tri upitnika i kratki test reakcije. Osoba koja odgovara o sebi može
+        zasebno ispuniti i kratke dijelove o raspoloženju i tjeskobi u zadnja dva tjedna. Na kraju dobivate sažetak koji možete
         čitati na zaslonu, preuzeti kao PDF ili ponijeti na razgovor sa stručnjakom.
       </p>
       <p>
@@ -33,6 +34,7 @@ export function TermsPage() {
         traži. Od desete godine osoba odgovara o sebi. Prije pitanja upisuje se godina rođenja i
         bira vrtić, škola, posao ili svakodnevica. Prema tome se mijenjaju primjeri. Test reakcije
         dijete radi samo, otprilike od desete godine, i ima dječju i odraslu inačicu.
+        Raspoloženje i tjeskoba nisu predviđeni za dijete mlađe od deset godina.
       </p>
       <p>
         Pitanja su napisana za Probir, svakodnevnim hrvatskim jezikom, i uz svako stoji primjer. Nisu

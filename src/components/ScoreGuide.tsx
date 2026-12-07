@@ -11,7 +11,9 @@ export function ScoreGuide() {
       <p className="text-[15px] leading-[1.45] text-ink">
         Pažnja i trenutni obrasci zbrajaju odgovore. Udio je zbroj podijeljen s najvećim
         mogućim zbrojem tog dijela. Probir taj udio dijeli na tri pojasa. To nisu pragovi
-        dijagnoze. Obrasci kroz život mjere razdoblje, a test reakcije dodir i zaustavljanje.
+        dijagnoze. Obrasci kroz život mjere razdoblje. Raspoloženje i tjeskoba mjere težinu u
+        zadnja dva tjedna, pojasima Blago, Osjetno i Teško. Test reakcije mjeri dodir i
+        zaustavljanje.
       </p>
       <ul className="flex flex-col gap-2 text-[15px] leading-[1.45] text-ink">
         <li>

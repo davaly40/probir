@@ -1,6 +1,6 @@
-import { questionnaires } from "./instruments";
+import { moodQuestionnaires, questionnaires } from "./instruments";
 import { isParentReport } from "./profile";
-import { bandLabel, scoreQuestionnaire } from "./scoring";
+import { affectBandLabel, bandLabel, scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 
 export type OverviewLine = {
@@ -32,6 +32,40 @@ export function overviewLines(session: Session): OverviewLine[] {
     done: Boolean(session.reaction),
     inCount: !(parent && !session.reaction),
   });
+  for (const questionnaire of moodQuestionnaires) {
+    if (parent) {
+      lines.push({
+        name: questionnaire.name,
+        status: "Nije za ovu dob",
+        done: false,
+        inCount: false,
+      });
+      continue;
+    }
+    const score = scoreQuestionnaire(questionnaire, session.answers[questionnaire.slug]);
+    if (score.complete) {
+      lines.push({
+        name: questionnaire.name,
+        status: affectBandLabel(score.band),
+        done: true,
+        inCount: false,
+      });
+    } else if (score.answered === 0) {
+      lines.push({
+        name: questionnaire.name,
+        status: "Nije započeto",
+        done: false,
+        inCount: false,
+      });
+    } else {
+      lines.push({
+        name: questionnaire.name,
+        status: `Djelomično, ${score.answered} od ${score.total}`,
+        done: false,
+        inCount: false,
+      });
+    }
+  }
   return lines;
 }
 
@@ -55,7 +89,7 @@ export function visitSentences(session: Session) {
       : `Dovršeno je ovo: ${joinList(done)}.`;
   return [
     first,
-    "Svaki dio mjeri drugo: učestalost, slaganje s rečenicom, razdoblje ili zaustavljanje. To nije postotak dijagnoze.",
+    "Svaki dio mjeri drugo: učestalost, slaganje s rečenicom, razdoblje, težinu raspoloženja ili zaustavljanje. To nije postotak dijagnoze.",
     "Sažetak nema vrijednost kliničkog nalaza. Dijagnozu postavlja stručnjak.",
     "Pitanja su pisana za Probir. Nisu službeni obrasci, a pokrivaju područja o kojima se razgovara na pregledu.",
   ];
