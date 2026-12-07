@@ -195,7 +195,13 @@ export function LandingPage() {
               </p>
               <Link
                 className={`${primaryActionClass} mt-6 w-full sm:w-auto sm:min-w-56`}
-                to={continueSlug ? `/procjena/${continueSlug}` : "/rezultat"}
+                to={
+                  hasAnyProgress(session)
+                    ? continueSlug
+                      ? `/procjena/${continueSlug}`
+                      : "/rezultat"
+                    : "/testovi"
+                }
               >
                 {continueSlug
                   ? hasAnyProgress(session)
