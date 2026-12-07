@@ -3,7 +3,7 @@ import type { RefObject } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import { Check } from "../components/Icons";
 import { SiteHeader } from "../components/SiteHeader";
-import { navLinkClass, primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass, textLinkClass } from "../lib/classes";
 import { getQuestionnaire, moduleOrder } from "../lib/instruments";
 import type { Questionnaire } from "../lib/instruments";
 import { exampleFor, guideFor } from "../lib/examples";
@@ -27,13 +27,7 @@ export function AssessmentPage() {
   if (!questionnaire) {
     return (
       <div className="min-h-screen">
-        <SiteHeader
-          nav={
-            <Link className={navLinkClass} to="/">
-              Početna
-            </Link>
-          }
-        />
+        <SiteHeader links={[{ label: "Početna", to: "/" }]} />
         <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 py-16 md:px-8">
           <h1 className="text-[34px] font-semibold tracking-[-0.03em] text-ink">
             Instrument nije u popisu
@@ -257,16 +251,10 @@ function QuestionnaireRun({
   return (
     <div className="min-h-screen">
       <SiteHeader
-        nav={
-          <>
-            <Link className={navLinkClass} to="/rezultat">
-              Sažetak
-            </Link>
-            <Link className={navLinkClass} to="/">
-              Početna
-            </Link>
-          </>
-        }
+        links={[
+          { label: "Sažetak", to: "/rezultat" },
+          { label: "Početna", to: "/" },
+        ]}
       />
 
       <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 pb-32 pt-6 md:px-8">

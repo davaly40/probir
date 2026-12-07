@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { navLinkClass, primaryActionClass } from "../lib/classes";
+import { primaryActionClass } from "../lib/classes";
 import { ageFrom, currentYear, isParentReport, isPlausibleYear, safeNext, stageLabel, yearsLabel, youngestAge } from "../lib/profile";
 import { loadSession, saveSession } from "../lib/session";
 import type { Stage } from "../lib/session";
@@ -51,13 +51,7 @@ export function ProfilePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader
-        nav={
-          <Link className={navLinkClass} to="/">
-            Početna
-          </Link>
-        }
-      />
+      <SiteHeader links={[{ label: "Početna", to: "/" }]} />
       <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
         <p className="text-[13px] font-semibold uppercase tracking-[0.04em] text-accent">Prije pitanja</p>
         <h1 className="mt-2 max-w-[22rem] text-[34px] font-semibold leading-[1.12] tracking-[-0.03em] text-ink">

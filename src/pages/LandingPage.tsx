@@ -5,7 +5,7 @@ import { ScoreGuide } from "../components/ScoreGuide";
 import { Chevron } from "../components/Icons";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { navLinkClass, primaryActionClass } from "../lib/classes";
+import { primaryActionClass } from "../lib/classes";
 import { moduleOrder, questionnaires, reactionModule } from "../lib/instruments";
 import { isParentReport } from "../lib/profile";
 import { scoreQuestionnaire } from "../lib/scoring";
@@ -134,19 +134,11 @@ export function LandingPage() {
     <div className="flex min-h-screen flex-col">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
       <SiteHeader
-        nav={
-          <>
-            <a className={navLinkClass} href="#instrumenti">
-              Instrumenti
-            </a>
-            <a className={navLinkClass} href="#pitanja">
-              Pitanja
-            </a>
-            <Link className={navLinkClass} to="/rezultat">
-              Sažetak
-            </Link>
-          </>
-        }
+        links={[
+          { label: "Instrumenti", to: "#instrumenti" },
+          { label: "Pitanja", to: "#pitanja" },
+          { label: "Sažetak", to: "/rezultat" },
+        ]}
       />
       <main id="sadrzaj" className="flex-1">
         <div className="mx-auto w-full max-w-3xl px-5 md:px-8">

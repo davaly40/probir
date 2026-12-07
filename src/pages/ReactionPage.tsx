@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import { SiteHeader } from "../components/SiteHeader";
-import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { reactionModule } from "../lib/instruments";
 import { ageFrom, isParentReport } from "../lib/profile";
 import { PlainAndPro } from "../components/PlainAndPro";
@@ -134,16 +134,10 @@ export function ReactionPage() {
       <div className="min-h-screen">
         <div className="no-print">
           <SiteHeader
-            nav={
-              <>
-                <Link className={navLinkClass} to="/rezultat">
-                  Sažetak
-                </Link>
-                <Link className={navLinkClass} to="/">
-                  Početna
-                </Link>
-              </>
-            }
+            links={[
+              { label: "Sažetak", to: "/rezultat" },
+              { label: "Početna", to: "/" },
+            ]}
           />
         </div>
         <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-8 md:px-8">
@@ -294,16 +288,10 @@ export function ReactionPage() {
     <div className="min-h-screen">
       <div className="no-print">
         <SiteHeader
-          nav={
-            <>
-              <Link className={navLinkClass} to="/rezultat">
-                Sažetak
-              </Link>
-              <Link className={navLinkClass} to="/">
-                Početna
-              </Link>
-            </>
-          }
+          links={[
+            { label: "Sažetak", to: "/rezultat" },
+            { label: "Početna", to: "/" },
+          ]}
         />
       </div>
       <main id="sadrzaj" className="mx-auto w-full max-w-3xl px-5 pb-16 pt-6 md:px-8">

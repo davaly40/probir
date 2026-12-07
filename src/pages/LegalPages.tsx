@@ -1,9 +1,7 @@
 import { useEffect } from "react";
 import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { navLinkClass } from "../lib/classes";
 
 function Frame({ title, children }: { title: string; children: ReactNode }) {
   useEffect(() => {
@@ -12,13 +10,7 @@ function Frame({ title, children }: { title: string; children: ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <SiteHeader
-        nav={
-          <Link className={navLinkClass} to="/">
-            Početna
-          </Link>
-        }
-      />
+      <SiteHeader links={[{ label: "Početna", to: "/" }]} />
       <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
         <h1 className="text-[34px] font-semibold leading-[1.15] tracking-[-0.03em] text-ink">{title}</h1>
         <div className="mt-6 flex flex-col gap-4 text-[17px] leading-[1.5] text-ink">{children}</div>

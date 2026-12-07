@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
-import { navLinkClass, primaryActionClass, secondaryActionClass } from "../lib/classes";
+import { primaryActionClass, secondaryActionClass } from "../lib/classes";
 import { questionnaires, reactionModule } from "../lib/instruments";
 import { profileSummary } from "../lib/profile";
 import { reactionNotes } from "../lib/reactionCopy";
@@ -32,13 +32,7 @@ export function ResultsPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <div className="no-print">
-        <SiteHeader
-          nav={
-            <Link className={navLinkClass} to="/">
-              Početna
-            </Link>
-          }
-        />
+        <SiteHeader links={[{ label: "Početna", to: "/" }]} />
       </div>
       <main id="sadrzaj" className="mx-auto w-full max-w-3xl flex-1 px-5 py-8 md:px-8">
         <p className="text-[13px] uppercase tracking-[0.04em] text-muted">{stamped}</p>
