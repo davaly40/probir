@@ -38,12 +38,12 @@ export function AboutPage() {
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Prema podacima Registra koje je u prosincu 2026. prenio HRT pozivom na Hrvatski zavod za
           javno zdravstvo, u Hrvatskoj je evidentirano 7.860 osoba s poremećajem iz spektra
-          autizma. Oko 70 posto njih čine djeca i mladi do 19 godina. U odnosu na 6.909 osoba
-          evidentiranih 2025., broj je tijekom 2026. veći za 951 osobu, odnosno 13,8 posto.
+          autizma. Oko 70 % njih čine djeca i mladi do 19 godina. U odnosu na 6.909 osoba
+          evidentiranih 2025., broj je tijekom 2026. veći za 951 osobu, odnosno 13,8 %.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
-          Novinski naslov o rastu od 140 posto odnosi se na šest godina, ne na jednu godinu i ne
-          samo na djecu. Od 3.263 osobe u registru 2020. do 7.860 osoba 2026. rast je oko 141 posto.
+          Novinski naslov o rastu od 140 % odnosi se na šest godina, ne na jednu godinu i ne
+          samo na djecu. Od 3.263 osobe u registru 2020. do 7.860 osoba 2026. rast je oko 141 %.
           Predsjednica Društva za preventivnu i socijalnu pedijatriju Mirjana Kolarek Karakaš taj
           rast dijagnoza povezuje sa širom definicijom spektra, ranijim prepoznavanjem i boljom
           dijagnostikom. Nekad se dijagnoza postavljala uglavnom u najtežim oblicima. Danas spektar
@@ -52,25 +52,25 @@ export function AboutPage() {
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Anksioznost i teško raspoloženje nisu samo tema odraslih. U istraživanju ESPAD, koje je
           Hrvatski zavod za javno zdravstvo proveo u proljeće 2024. među učenicima od 16 godina,
-          8,2 posto navodi umjerene anksiozne smetnje u zadnjih sedam dana, a 2 posto teške ili vrlo
+          8,2 % navodi umjerene anksiozne smetnje u zadnjih sedam dana, a 2 % teške ili vrlo
           teške. Barem četiri od šest depresivnih smetnji, većinu vremena u tih sedam dana, navodi
-          5,4 posto. Taj udio rastao je nakon 2011., a 2024. je ostao na razini 2019.
+          5,4 %. Taj udio rastao je nakon 2011., a 2024. je ostao na razini 2019.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
-          Među studentima, u istraživanju EUROSTUDENT VIII za akademsku godinu 2021./2022., 27,5
-          posto iskazalo je problem s anksioznošću. Riječ je o vlastitoj prijavi, ne o postavljenoj
+          Među studentima, u istraživanju EUROSTUDENT VIII za akademsku godinu 2021./2022., 27,5 %
+          iskazalo je problem s anksioznošću. Riječ je o vlastitoj prijavi, ne o postavljenoj
           dijagnozi. Hrvatski zavod za javno zdravstvo u pregledu vodećih javnozdravstvenih problema
-          iz 2024. procjenjuje prevalenciju anksioznih poremećaja na 13,3 posto stanovništva, 17,7
-          posto u žena i 8,6 posto u muškaraca. Procjena nije ograničena na mlade.
+          iz 2024. procjenjuje prevalenciju anksioznih poremećaja na 13,3 % stanovništva, 17,7 %
+          u žena i 8,6 % u muškaraca. Procjena nije ograničena na mlade.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           U starijoj dobi depresivni simptomi rastu s godinama. U 9. valu istraživanja SHARE, prikupljenom
-          2021. i 2022., među osobama od 65 godina u Hrvatskoj 32 posto ima klinički značajne
-          depresivne simptome na skali EURO-D. U dobi od 85 godina i više taj je udio 54,1 posto.
+          2021. i 2022., među osobama od 65 godina u Hrvatskoj 32 % ima klinički značajne
+          depresivne simptome na skali EURO-D. U dobi od 85 godina i više taj je udio 54,1 %.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Na poslu slika nije mirnija. Izvještaj Croatian Workforce Insights 2025, koji je Luppa
-          provela na 9.843 zaposlenika, kaže da 32,7 posto svoje stanje opisuje kao burnout, a samo
+          provela na 9.843 zaposlenika, kaže da 32,7 % svoje stanje opisuje kao burnout, a samo
           petina kaže da se na poslu osjeća mirno.
         </p>
 

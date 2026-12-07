@@ -287,17 +287,17 @@ export function LandingPage() {
                 Povod je ono što se u Hrvatskoj već vidi u registrima i istraživanjima. Prema
                 podacima Registra koje je u prosincu 2026. prenio HRT pozivom na Hrvatski zavod za
                 javno zdravstvo, evidentirano je 7.860 osoba s poremećajem iz spektra autizma, od
-                čega oko 70 posto čine djeca i mladi do 19 godina. Tijekom 2026. broj je veći za
-                13,8 posto u odnosu na 2025. Rast od oko 141 posto odnosi se na šest godina, od
+                čega oko 70 % čine djeca i mladi do 19 godina. Tijekom 2026. broj je veći za
+                13,8 % u odnosu na 2025. Rast od oko 141 % odnosi se na šest godina, od
                 2020. do 2026., i stručnjaci ga povezuju s ranijim prepoznavanjem i širom
                 dijagnostikom, ne s naglom pojavom u jednoj godini.
               </p>
               <p>
-                Među šesnaestogodišnjacima, u istraživanju ESPAD koje je HZJZ proveo 2024., 8,2
-                posto navodi umjerene anksiozne smetnje u zadnjih sedam dana. Među osobama od 65
-                godina, u istraživanju SHARE 2021./2022., 32 posto ima klinički značajne depresivne
-                simptome, a od 85 godina 54,1 posto. Među zaposlenicima, izvještaj Croatian
-                Workforce Insights 2025 na 9.843 osobe navodi da 32,7 posto svoje stanje opisuje
+                Među šesnaestogodišnjacima, u istraživanju ESPAD koje je HZJZ proveo 2024., 8,2 %
+                navodi umjerene anksiozne smetnje u zadnjih sedam dana. Među osobama od 65
+                godina, u istraživanju SHARE 2021./2022., 32 % ima klinički značajne depresivne
+                simptome, a od 85 godina 54,1 %. Među zaposlenicima, izvještaj Croatian
+                Workforce Insights 2025 na 9.843 osobe navodi da 32,7 % svoje stanje opisuje
                 kao burnout.
               </p>
               <p>
