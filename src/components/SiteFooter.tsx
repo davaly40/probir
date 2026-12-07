@@ -20,7 +20,7 @@ const columns = [
     title: "Alat",
     links: [
       { label: "Početna", to: "/" },
-      { label: "Dijelovi", to: "/#instrumenti" },
+      { label: "Testovi", to: "/testovi" },
       { label: "Sažetak", to: "/rezultat" },
       { label: "O nama", to: "/o-nama" },
       { label: "O vama", to: "/o-vama" },

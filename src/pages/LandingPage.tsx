@@ -172,7 +172,7 @@ export function LandingPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
       <SiteHeader
         links={[
-          { label: "Dijelovi", to: "#instrumenti" },
+          { label: "Testovi", to: "/testovi" },
           { label: "O nama", to: "/o-nama" },
           { label: "Pitanja", to: "#pitanja" },
           { label: "Sažetak", to: "/rezultat" },
@@ -238,10 +238,10 @@ export function LandingPage() {
 
           <section id="instrumenti" className={sectionBlock} aria-labelledby="instrumenti-naslov">
             <h2 id="instrumenti-naslov" className={sectionTitle}>
-              Četiri dijela
+              Pažnja i autizam
             </h2>
             <p className="mb-3 text-[15px] leading-[1.45] text-muted">
-              Idu redom. Svaki se može otvoriti i zasebno. Plava riječ kaže je li dio na početku, na pola ili gotov.
+              Idu redom. Svaki se može otvoriti i zasebno. Plava riječ kaže je li test na početku, na pola ili gotov.
             </p>
             <InstrumentList rows={rows} />
           </section>
@@ -261,7 +261,7 @@ export function LandingPage() {
               Uz pažnju, iskustvo i osobnost
             </h2>
             <p className="mb-3 text-[15px] leading-[1.45] text-muted">
-              Zasebno od četiri dijela. Loš san može povisiti rezultat pažnje. Trauma je od šesnaeste godine.
+              Zasebno od testova pažnje i autizma. Loš san može povisiti rezultat pažnje. Trauma je od šesnaeste godine.
               Osobnost opisuje pet crta. Nema dobrog ni lošeg rezultata.
             </p>
             <InstrumentList rows={sideRows} />

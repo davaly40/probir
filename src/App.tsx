@@ -8,6 +8,7 @@ import { MissingPage } from "./pages/MissingPage";
 import { ProfilePage } from "./pages/ProfilePage";
 import { ReactionPage } from "./pages/ReactionPage";
 import { ResultsPage } from "./pages/ResultsPage";
+import { TestsPage } from "./pages/TestsPage";
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -33,6 +34,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/o-nama" element={<AboutPage />} />
+        <Route path="/testovi" element={<TestsPage />} />
         <Route path="/o-vama" element={<ProfilePage />} />
         <Route path="/uvjeti" element={<TermsPage />} />
         <Route path="/privatnost" element={<PrivacyPage />} />
