@@ -7,7 +7,14 @@ const drawing = brainSvg
 export function BrainFigure() {
   return (
     <figure className="mx-auto w-full max-w-[280px]">
-      <div className="brain-quiet text-[#636366]" dangerouslySetInnerHTML={{ __html: drawing }} />
+      <div className="relative">
+        <div className="brain-quiet text-[#8e8e93]" dangerouslySetInnerHTML={{ __html: drawing }} />
+        <div
+          className="brain-light pointer-events-none absolute inset-0 text-accent"
+          aria-hidden="true"
+          dangerouslySetInnerHTML={{ __html: drawing }}
+        />
+      </div>
       <figcaption className="mt-2 text-center text-[15px] leading-snug text-muted">
         Pažnja, nemir, osjetila i društvo.
       </figcaption>

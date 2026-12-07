@@ -26,7 +26,7 @@ export const questionnaires: Questionnaire[] = [
     slug: "paznja",
     code: "PAZ",
     name: "Pažnja i impulzivnost",
-    gloss: "Usredotočenost, nemir i nagli odgovori",
+    gloss: "Koliko često u zadnjih šest mjeseci",
     minutes: 6,
     scale: [
       { key: "0", label: "Nikada", points: 0 },
@@ -60,7 +60,7 @@ export const questionnaires: Questionnaire[] = [
     slug: "obrasci",
     code: "OBR",
     name: "Trenutni obrasci",
-    gloss: "Društvo, komunikacija, rutine i osjetilna osjetljivost",
+    gloss: "Koliko rečenica opisuje sada",
     minutes: 8,
     scale: [
       { key: "3", label: "Potpuno se slažem", points: 3 },
@@ -128,7 +128,7 @@ export const reactionModule = {
   slug: "reakcija",
   code: "GNG",
   name: "Go/No-Go",
-  gloss: "Brzina odgovora i sposobnost da se odgovor zaustavi",
+  gloss: "Brzina dodira i zaustavljanje",
   minutes: 3,
   trials: 40,
 };
@@ -140,4 +140,23 @@ export const moduleOrder = [
 
 export function getQuestionnaire(slug: string | undefined): Questionnaire | undefined {
   return questionnaires.find((item) => item.slug === slug);
+}
+
+export function moduleMeasure(slug: string, parent = false) {
+  if (slug === "paznja") {
+    return parent
+      ? "Mjeri koliko često u zadnjih šest mjeseci vidite probleme s pažnjom, nemirom i naglim odgovorom."
+      : "Mjeri koliko često se u zadnjih šest mjeseci javljaju problemi s pažnjom, nemirom i naglim odgovorom.";
+  }
+  if (slug === "obrasci") {
+    return parent
+      ? "Mjeri koliko rečenice o društvu, razgovoru, rutinama i osjetilima opisuju dijete sada. Viši zbroj znači jače slaganje."
+      : "Mjeri koliko vas rečenice o društvu, razgovoru, rutinama i osjetilima opisuju sada. Viši zbroj znači jače slaganje.";
+  }
+  if (slug === "tijek") {
+    return parent
+      ? "Mjeri kad ste obrazac viđali, ne koliko često. Viši zbroj znači da više rečenica vrijedi i prije i sada."
+      : "Mjeri kad je obrazac vrijedio, ne koliko često. Viši zbroj znači da više rečenica vrijedi i ranije i sada.";
+  }
+  return "Mjeri brzinu dodira i može li se odgovor zaustaviti. Nije zbroj kao u upitniku.";
 }

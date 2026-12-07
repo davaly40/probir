@@ -120,13 +120,26 @@
   animation: question-in 240ms ease-out;
 }
 
-.brain-quiet svg {
+@property --wave {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.brain-quiet svg,
+.brain-light svg {
   display: block;
   width: 100%;
   height: auto;
 }
 
-.brain-quiet svg path {
+.brain-light svg {
+  width: 100%;
+  height: 100%;
+}
+
+.brain-quiet svg path,
+.brain-light svg path {
   fill: none;
   stroke: currentColor;
   stroke-width: 2.5;
@@ -134,9 +147,44 @@
   stroke-linecap: round;
 }
 
+.brain-light {
+  animation: brain-pass 9s linear infinite;
+  mask-image: conic-gradient(
+    from var(--wave) at 46% 42%,
+    transparent 0 58%,
+    #000 62%,
+    transparent 66%,
+    transparent 74%,
+    #000 78%,
+    transparent 82%,
+    transparent 100%
+  );
+  -webkit-mask-image: conic-gradient(
+    from var(--wave) at 46% 42%,
+    transparent 0 58%,
+    #000 62%,
+    transparent 66%,
+    transparent 74%,
+    #000 78%,
+    transparent 82%,
+    transparent 100%
+  );
+}
+
+@keyframes brain-pass {
+  to {
+    --wave: 360deg;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .question-in {
+  .question-in,
+  .brain-light {
     animation: none;
+  }
+
+  .brain-light {
+    display: none;
   }
 }
 

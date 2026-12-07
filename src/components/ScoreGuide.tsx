@@ -9,9 +9,9 @@ export function ScoreGuide() {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-[15px] leading-[1.45] text-ink">
-        Zbroj sam po sebi ne kaže jeste li prošli. Kaže koliko su česti odgovori u odnosu na
-        najveći mogući zbroj tog dijela. Probir taj udio dijeli na tri pojasa. To nisu pragovi
-        dijagnoze.
+        Pažnja i trenutni obrasci zbrajaju odgovore. Udio je zbroj podijeljen s najvećim
+        mogućim zbrojem tog dijela. Probir taj udio dijeli na tri pojasa. To nisu pragovi
+        dijagnoze. Obrasci kroz život mjere razdoblje, a test reakcije dodir i zaustavljanje.
       </p>
       <ul className="flex flex-col gap-2 text-[15px] leading-[1.45] text-ink">
         <li>

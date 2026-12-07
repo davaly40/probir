@@ -1,5 +1,5 @@
 import { jsPDF } from "jspdf";
-import { questionnaires, reactionModule } from "./instruments";
+import { moduleMeasure, questionnaires, reactionModule } from "./instruments";
 import { isParentReport, profileSummary } from "./profile";
 import { reactionNotes } from "./reactionCopy";
 import { bandLabel, courseReading, layReading, proReading, scoreQuestionnaire } from "./scoring";
@@ -105,7 +105,7 @@ export async function downloadReport(session: Session) {
   paragraph(stamped, 10, muted);
   y += 1;
   paragraph(
-    "Viši zbroj znači da se opisani obrazac javlja češće. Brojke daju razgovoru sa stručnjakom konkretan početak.",
+    "Svaki dio mjeri drugo: učestalost, slaganje, razdoblje ili zaustavljanje. Brojke daju razgovoru sa stručnjakom konkretan početak.",
     10.5,
     ink,
   );
@@ -136,6 +136,7 @@ export async function downloadReport(session: Session) {
     doc.line(margin, y, margin + width, y);
     y += 6;
     paragraph(questionnaire.name, 13, ink, "bold");
+    paragraph(moduleMeasure(questionnaire.slug, parent), 10.5, muted);
     if (score.answered === 0) {
       paragraph("Modul nije započet.", 10.5, muted);
     } else if (!score.complete) {
@@ -174,6 +175,7 @@ export async function downloadReport(session: Session) {
   doc.line(margin, y, margin + width, y);
   y += 6;
   paragraph(reactionModule.name, 13, ink, "bold");
+  paragraph(moduleMeasure(reactionModule.slug), 10.5, muted);
   if (!session.reaction) {
     paragraph("Test reakcije nije napravljen.", 10.5, muted);
   } else {

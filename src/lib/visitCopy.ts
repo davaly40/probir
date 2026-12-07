@@ -55,7 +55,7 @@ export function visitSentences(session: Session) {
       : `Dovršeno je ovo: ${joinList(done)}.`;
   return [
     first,
-    "Brojka je zbroj na ovom alatu. Viši zbroj znači da se opisani obrazac javlja češće. To nije postotak dijagnoze.",
+    "Svaki dio mjeri drugo: učestalost, slaganje s rečenicom, razdoblje ili zaustavljanje. To nije postotak dijagnoze.",
     "Sažetak nema vrijednost kliničkog nalaza. Dijagnozu postavlja stručnjak.",
     "Pitanja su pisana za Probir. Nisu službeni obrasci, a pokrivaju područja o kojima se razgovara na pregledu.",
   ];

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { SiteFooter } from "../components/SiteFooter";
 import { SiteHeader } from "../components/SiteHeader";
 import { primaryActionClass, secondaryActionClass } from "../lib/classes";
-import { questionnaires, reactionModule } from "../lib/instruments";
+import { moduleMeasure, questionnaires, reactionModule } from "../lib/instruments";
 import { profileSummary } from "../lib/profile";
 import { reactionNotes } from "../lib/reactionCopy";
 import { PlainAndPro } from "../components/PlainAndPro";
@@ -38,8 +38,8 @@ export function ResultsPage() {
         <p className="text-[13px] uppercase tracking-[0.04em] text-muted">{stamped}</p>
         <h1 className="mt-2 text-[34px] font-semibold tracking-[-0.035em] text-ink">Sažetak</h1>
         <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.45] text-muted">
-          Viši zbroj znači da se opisani obrazac javlja češće. Brojke daju razgovoru sa
-          stručnjakom konkretan početak.
+          Svaki dio mjeri drugo. Ispod naziva piše je li riječ o učestalosti, slaganju,
+          razdoblju ili zaustavljanju. Brojke daju razgovoru sa stručnjakom konkretan početak.
         </p>
 
         <Overview session={session} />
@@ -96,6 +96,9 @@ export function ResultsPage() {
                       {questionnaire.name}
                     </h2>
                     <p className="mt-0.5 text-[13px] text-muted">{questionnaire.code}</p>
+                    <p className="mt-2 text-[15px] leading-[1.45] text-muted">
+                      {moduleMeasure(questionnaire.slug, isParentReport(session.profile))}
+                    </p>
                   </div>
                   {score.complete ? (
                     <p className="text-right">
@@ -165,6 +168,7 @@ export function ResultsPage() {
               {reactionModule.name}
             </h2>
             <p className="mt-0.5 text-[13px] text-muted">{reactionModule.code}</p>
+            <p className="mt-2 text-[15px] leading-[1.45] text-muted">{moduleMeasure(reactionModule.slug)}</p>
             {!session.reaction ? (
               <p className="mt-3 text-[15px] leading-[1.45] text-muted">
                 {isParentReport(session.profile)
