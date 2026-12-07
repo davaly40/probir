@@ -9,6 +9,7 @@ export type Item = {
   domain: string;
   text: string;
   reverse?: boolean;
+  ask?: string;
 };
 
 export type Questionnaire = {
@@ -224,32 +225,142 @@ export const traumaQuestionnaire: Questionnaire = {
 
 export const styleQuestionnaire: Questionnaire = {
   slug: "stil",
-  code: "STL",
-  name: "Stil",
-  gloss: "Pet crta. Nijedan kraj nije bolji.",
-  minutes: 5,
+  code: "OSN",
+  name: "Osobnost",
+  gloss: "Pet crta. Opis načina, nije poremećaj.",
+  minutes: 6,
   scale: styleScale,
   items: [
-    { id: "f1", domain: "Otvorenost", text: "Nova tema me povuče prije puta koji već znam." },
-    { id: "f2", domain: "Otvorenost", text: "Držim se poznatog i kad je novo nadohvat.", reverse: true },
-    { id: "f3", domain: "Otvorenost", text: "Volim pitati kako bi se stvar mogla drugačije." },
-    { id: "f4", domain: "Otvorenost", text: "Mašta i nove ideje brzo me umore.", reverse: true },
-    { id: "f5", domain: "Red", text: "Zadatak dovedem do kraja i kad me usput nešto zove." },
-    { id: "f6", domain: "Red", text: "Stvari krenu kad se sjetim, bez liste.", reverse: true },
-    { id: "f7", domain: "Red", text: "Stol, rok i stvari imaju svoje mjesto." },
-    { id: "f8", domain: "Red", text: "Red mi je tijesan. Radije krenem pa sredim.", reverse: true },
-    { id: "f9", domain: "Druženje", text: "Društvo me napuni i kad dan već ima obaveze." },
-    { id: "f10", domain: "Druženje", text: "Nakon društva trebam tišinu da se vratim sebi.", reverse: true },
-    { id: "f11", domain: "Druženje", text: "Razgovor s ljudima mi je lakši od dulje tišine." },
-    { id: "f12", domain: "Druženje", text: "Sam rad mi više odgovara od rada među ljudima.", reverse: true },
-    { id: "f13", domain: "Toplina", text: "Ljudima priđem mekše i kad je stvar sporna." },
-    { id: "f14", domain: "Toplina", text: "Kažem kako jest, i kad bi mekši ton prošao lakše.", reverse: true },
-    { id: "f15", domain: "Toplina", text: "Tuđi neugodni dan me dotakne i usporim." },
-    { id: "f16", domain: "Toplina", text: "U sporu ostanem hladan da stvar bude gotova.", reverse: true },
-    { id: "f17", domain: "Mirnoća", text: "Kad dan krene krivo, tijelo se vrati u mir prije nego što sve riješim." },
-    { id: "f18", domain: "Mirnoća", text: "Mala stvar me drži u uzbuni i kad je već prošla.", reverse: true },
-    { id: "f19", domain: "Mirnoća", text: "Kritika me dotakne, a dah se brzo vrati." },
-    { id: "f20", domain: "Mirnoća", text: "Briga ostane u tijelu i kad je odgovor već dan.", reverse: true },
+    {
+      id: "f1",
+      domain: "Otvorenost",
+      ask: "Volite li isprobati nov način, ili ostanete pri starom dok radi.",
+      text: "Kad se pojavi nov način rada, prvo ga isprobam.",
+    },
+    {
+      id: "f2",
+      domain: "Otvorenost",
+      ask: "Držite li se poznatog alata, rute ili recepta i kad postoji drugi.",
+      text: "Novi alat, rutu ili recept uzmem tek kad stari više ne radi.",
+      reverse: true,
+    },
+    {
+      id: "f3",
+      domain: "Otvorenost",
+      ask: "Vuku li vas pitanja i ideje i kad od njih nema odmah koristi.",
+      text: "Zanimaju me pitanja i ideje koje nemaju odmah praktičnu svrhu.",
+    },
+    {
+      id: "f4",
+      domain: "Otvorenost",
+      ask: "Umore li vas razgovori o idejama, umjetnosti ili zamišljenim situacijama.",
+      text: "Razgovor o idejama, umjetnosti ili zamišljenoj situaciji brzo me umori.",
+      reverse: true,
+    },
+    {
+      id: "f5",
+      domain: "Savjesnost",
+      ask: "Zatvarate li započeto prije nego što otvorite novo.",
+      text: "Zadatak koji sam započeo dovedem do kraja prije novog.",
+    },
+    {
+      id: "f6",
+      domain: "Savjesnost",
+      ask: "Sređujete li rokove unaprijed ili tek kad stignu.",
+      text: "Rokove i stvari sredim kad dođu na red, bez liste unaprijed.",
+      reverse: true,
+    },
+    {
+      id: "f7",
+      domain: "Savjesnost",
+      ask: "Imaju li stvari i dogovori svoje mjesto, da ih ne držite samo u glavi.",
+      text: "Stvari, rokovi i dogovori imaju svoje mjesto i vrate se tamo.",
+    },
+    {
+      id: "f8",
+      domain: "Savjesnost",
+      ask: "Krećete li u posao prije plana, pa red ostavite za kasnije.",
+      text: "Počnem raditi prije nego što sredim plan.",
+      reverse: true,
+    },
+    {
+      id: "f9",
+      domain: "Druželjubivost",
+      ask: "Vraća li vas društvo nakon napornog dana ili vas isprazni.",
+      text: "Društvo me nakon napornog dana vrati, ne isprazni.",
+    },
+    {
+      id: "f10",
+      domain: "Druželjubivost",
+      ask: "Trebate li nakon druženja dulju tišinu, i kad je veče bilo lijepo.",
+      text: "Nakon druženja trebam dulju tišinu da se vratim sebi.",
+      reverse: true,
+    },
+    {
+      id: "f11",
+      domain: "Druželjubivost",
+      ask: "Lakše li vam je razgovarati nego sjediti u tišini s ljudima.",
+      text: "Lakše mi je razgovarati s ljudima nego sjediti s njima u tišini.",
+    },
+    {
+      id: "f12",
+      domain: "Druželjubivost",
+      ask: "Ide li vam isti posao lakše sami nego među ljudima.",
+      text: "Isti posao lakše zatvorim sam nego među ljudima.",
+      reverse: true,
+    },
+    {
+      id: "f13",
+      domain: "Susretljivost",
+      ask: "U neslaganju prvo smirujete ton ili odmah kažete oštro.",
+      text: "U neslaganju prvo spustim ton, pa onda kažem što mislim.",
+    },
+    {
+      id: "f14",
+      domain: "Susretljivost",
+      ask: "Kažete li točno što mislite i kad bi blaži ton prošao bez sukoba.",
+      text: "Kažem točno što mislim, i kad bi blaži ton prošao bez sukoba.",
+      reverse: true,
+    },
+    {
+      id: "f15",
+      domain: "Susretljivost",
+      ask: "Uspori li vas tuđa teška situacija i kad vas se izravno ne tiče.",
+      text: "Tuđa teška situacija me uspori, i kad me se izravno ne tiče.",
+    },
+    {
+      id: "f16",
+      domain: "Susretljivost",
+      ask: "U sporu ostanete li samo pri stvari i ostavite osjećaj sa strane.",
+      text: "U sporu ostanem pri stvari i ne ulazim u to kako se tko osjeća.",
+      reverse: true,
+    },
+    {
+      id: "f17",
+      domain: "Smirenost",
+      ask: "Vraćate li se u mir prije nego što je problem riješen.",
+      text: "Kad dan krene loše, smirim se prije nego što sve riješim.",
+    },
+    {
+      id: "f18",
+      domain: "Smirenost",
+      ask: "Ostane li sitnica u vama satima nakon što je prošla.",
+      text: "Sitnica me drži napetim i satima nakon što je prošla.",
+      reverse: true,
+    },
+    {
+      id: "f19",
+      domain: "Smirenost",
+      ask: "Možete li nakon kritike napraviti sljedeći korak.",
+      text: "Kritiku primim, a sljedeći korak ipak napravim.",
+    },
+    {
+      id: "f20",
+      domain: "Smirenost",
+      ask: "Ostane li briga i kad ste stvar već riješili ili odgovorili.",
+      text: "Briga ostane u meni i kad sam već odgovorio ili riješio stvar.",
+      reverse: true,
+    },
   ],
 };
 
@@ -312,7 +423,7 @@ export function moduleMeasure(slug: string, parent = false) {
     return "Gleda zadnji mjesec, bez priče o događaju. Viši zbroj znači da je podsjetnik prisutniji. Nije dijagnoza traume.";
   }
   if (slug === "stil") {
-    return "Opisuje stil u pet crta. Nijedan kraj nije bolji i ovo nije poremećaj.";
+    return "Opisuje pet crta osobnosti: otvorenost, savjesnost, druželjubivost, susretljivost i smirenost. Nijedan kraj nije bolji i ovo nije poremećaj.";
   }
   return "Mjeri brzinu dodira i može li se odgovor zaustaviti. Nije zbroj kao u upitniku.";
 }

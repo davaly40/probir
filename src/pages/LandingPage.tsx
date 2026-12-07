@@ -222,11 +222,11 @@ export function LandingPage() {
 
           <section id="uz-paznju" className="scroll-mt-20 pb-8" aria-labelledby="uz-paznju-naslov">
             <h2 id="uz-paznju-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
-              Uz pažnju, iskustvo i stil
+              Uz pažnju, iskustvo i osobnost
             </h2>
             <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
               Zasebno od četiri dijela. San može dignuti zbroj pažnje. Trauma je od šesnaeste godine.
-              Stil opisuje pet crta i nijedan kraj nije bolji.
+              Osobnost opisuje pet crta i nijedan kraj nije bolji.
             </p>
             <InstrumentList rows={sideRows} />
           </section>

@@ -13,6 +13,7 @@ import { isParentReport } from "../lib/profile";
 import type { Profile } from "../lib/session";
 import { PlainAndPro } from "../components/PlainAndPro";
 import { parameterLabel } from "../lib/parameters";
+import { styleReading } from "../lib/style";
 import { optionFor, affectBandLabel, affectProReading, affectReading, bandFor, bandLabel, layReading, proReading, scoreQuestionnaire } from "../lib/scoring";
 import { loadSession, saveSession } from "../lib/session";
 
@@ -336,6 +337,8 @@ function QuestionnaireRun({
             onReview={() => setClosed(false)}
             parent={parent}
             slug={questionnaire.slug}
+            answers={answers}
+            questionnaire={questionnaire}
           />
         ) : item ? (
           <div key={item.id} className="question-in">
@@ -360,13 +363,16 @@ function QuestionnaireRun({
                   : questionnaire.slug === "trauma"
                     ? "Zadnji mjesec. Ako vas rečenica ne opisuje, uzmite da nije bilo tako."
                     : questionnaire.slug === "stil"
-                      ? "Odaberite koliko rečenica opisuje vas. Nijedan kraj nije bolji."
+                      ? "Odgovorite kako je većinom, ne kako biste htjeli biti."
                       : isMoodSlug(questionnaire.slug)
                         ? "Zadnja dva tjedna. Odaberite koliko je rečenica držala."
                   : parent
                     ? "Odgovarate o djetetu, ne o sebi. Sljedeće pitanje dolazi samo."
                     : "Dodirnite odgovor koji vam je najbliži. Sljedeće pitanje dolazi samo."}
             </p>
+            {item.ask ? (
+              <p className="mt-3 max-w-[36rem] text-[15px] leading-[1.45] text-ink">Ovo pita: {item.ask}</p>
+            ) : null}
             {exampleFor(item.id, profile) ? (
               <p className="mt-3 max-w-[36rem] text-[13px] leading-[1.45] text-muted">
                 Primjer. {exampleFor(item.id, profile)}
@@ -523,6 +529,8 @@ function Complete({
   onReview,
   parent,
   slug,
+  answers,
+  questionnaire,
 }: {
   headingRef: RefObject<HTMLHeadingElement | null>;
   name: string;
@@ -532,10 +540,12 @@ function Complete({
   onReview: () => void;
   parent: boolean;
   slug: string;
+  answers: Record<string, string>;
+  questionnaire: Questionnaire;
 }) {
   const band = bandFor(max === 0 ? 0 : points / max);
   const affect = isMoodSlug(slug);
-  const style = slug === "stil";
+  const style = slug === "stil" ? styleReading(questionnaire, answers) : null;
   return (
     <div className="question-in mt-8">
       <h1
@@ -548,9 +558,19 @@ function Complete({
       <div className="sheet mt-6 px-5 py-6">
         <p className="text-[15px] text-muted">{name}</p>
         {style ? (
-          <p className="mt-3 text-[17px] leading-[1.45] text-ink">
-            Pet crta je opisano. Nijedan kraj nije bolji. Sažetak slaže svaku crtu u rečenicu.
-          </p>
+          <>
+            <p className="mt-3 text-[15px] leading-[1.45] text-ink">{style.intro}</p>
+            <dl className="mt-4">
+              {style.lines.map((line) => (
+                <div key={line.name} className="border-b border-line py-3 last:border-b-0">
+                  <dt className="text-[15px] font-semibold text-ink">{line.name}</dt>
+                  <dd className="mt-0.5 text-[15px] font-semibold text-accent">{line.word}</dd>
+                  <dd className="mt-1 text-[15px] leading-[1.45] text-ink">{line.about}</dd>
+                  <dd className="mt-1 text-[15px] leading-[1.45] text-ink">{line.day}</dd>
+                </div>
+              ))}
+            </dl>
+          </>
         ) : slug === "san" || slug === "trauma" ? (
           <>
             <p className="mt-1 text-[40px] font-semibold tabular-nums tracking-[-0.04em] text-ink">

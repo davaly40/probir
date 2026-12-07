@@ -15,7 +15,7 @@ export function ScoreGuide() {
         li rečenica vrijedila u jednom razdoblju ili u oba. Raspoloženje i tjeskoba kažu blago,
         osjetno ili teško, za zadnja dva tjedna. San kaže lako, isprekidano ili teško i može
         dignuti zbroj pažnje. Trauma od šesnaeste godine kaže malo prisutno, prisutno ili jako
-        prisutno. Stil ima pet crta i nijedan kraj nije bolji. Test reakcije mjeri dodir i
+        prisutno. Osobnost ima pet crta i nijedan kraj nije bolji. Test reakcije mjeri dodir i
         zaustavljanje.
       </p>
       <ul className="flex flex-col gap-2 text-[15px] leading-[1.45] text-ink">

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router-dom";
+import { AboutPage } from "./pages/AboutPage";
 import { AssessmentPage } from "./pages/AssessmentPage";
 import { LandingPage } from "./pages/LandingPage";
 import { CookiesPage, PrivacyPage, TermsPage } from "./pages/LegalPages";
@@ -31,6 +32,7 @@ export default function App() {
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/o-nama" element={<AboutPage />} />
         <Route path="/o-vama" element={<ProfilePage />} />
         <Route path="/uvjeti" element={<TermsPage />} />
         <Route path="/privatnost" element={<PrivacyPage />} />

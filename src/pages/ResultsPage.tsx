@@ -11,7 +11,7 @@ import { PlainAndPro } from "../components/PlainAndPro";
 import { ScoreGuide } from "../components/ScoreGuide";
 import { moduleReading, sleepBesideAttention } from "../lib/parameters";
 import type { ModuleReading } from "../lib/parameters";
-import { styleLines } from "../lib/style";
+import { styleReading } from "../lib/style";
 import { scoreQuestionnaire } from "../lib/scoring";
 import { clearSession, loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
@@ -304,7 +304,7 @@ function ModuleParameters({ reading, note }: { reading: ModuleReading; note?: st
 
 function StyleCard({ session }: { session: Session }) {
   const closed = session.profile ? closedCopy(styleQuestionnaire.slug, session.profile) : "";
-  const lines = closed ? null : styleLines(styleQuestionnaire, session);
+  const reading = closed ? null : styleReading(styleQuestionnaire, session.answers.stil);
   const answered = Object.keys(session.answers.stil ?? {}).length;
   return (
     <section className="sheet px-4 py-4">
@@ -313,14 +313,16 @@ function StyleCard({ session }: { session: Session }) {
       <p className="mt-3 text-[15px] leading-[1.45] text-muted">{moduleMeasure(styleQuestionnaire.slug)}</p>
       {closed ? (
         <p className="mt-3 text-[15px] leading-[1.45] text-muted">{closed}</p>
-      ) : lines ? (
+      ) : reading ? (
         <>
+          <p className="mt-3 text-[15px] leading-[1.45] text-ink">{reading.intro}</p>
           <dl className="mt-3">
-            {lines.map((line) => (
+            {reading.lines.map((line) => (
               <div key={line.name} className="border-b border-line py-2.5 last:border-b-0">
                 <dt className="text-[15px] font-semibold text-ink">{line.name}</dt>
                 <dd className="mt-0.5 text-[15px] font-semibold text-accent">{line.word}</dd>
-                <dd className="mt-1 text-[15px] leading-[1.45] text-ink">{line.sentence}</dd>
+                <dd className="mt-1 text-[15px] leading-[1.45] text-ink">{line.about}</dd>
+                <dd className="mt-1 text-[15px] leading-[1.45] text-ink">{line.day}</dd>
               </div>
             ))}
           </dl>
@@ -332,7 +334,7 @@ function StyleCard({ session }: { session: Session }) {
       )}
       <p className="no-print mt-3">
         <Link className="text-[17px] font-semibold text-accent" to="/procjena/stil">
-          {closed ? "Zašto nije u ovoj dobi" : lines ? "Pregledaj odgovore" : answered ? "Nastavi" : "Započni"}
+          {closed ? "Zašto nije u ovoj dobi" : reading ? "Pregledaj odgovore" : answered ? "Nastavi" : "Započni"}
         </Link>
       </p>
     </section>

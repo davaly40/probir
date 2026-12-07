@@ -1,6 +1,7 @@
 import { moodQuestionnaires, questionnaires, sleepQuestionnaire, styleQuestionnaire, traumaQuestionnaire } from "./instruments";
 import { parameterLabel, readingKind } from "./parameters";
 import { ageFrom, isParentReport, selfReportAge, traumaAge } from "./profile";
+import { styleReading } from "./style";
 import { scoreQuestionnaire } from "./scoring";
 import type { Session } from "./session";
 
@@ -87,7 +88,10 @@ export function overviewLines(session: Session): OverviewLine[] {
     if (score.complete) {
       lines.push({
         name: questionnaire.name,
-        status: questionnaire.slug === "stil" ? "Opisano" : parameterLabel(readingKind(questionnaire.slug), score.band, parent),
+        status:
+          questionnaire.slug === "stil"
+            ? (styleReading(questionnaire, session.answers.stil)?.lines.map((line) => line.word).join(", ") ?? "Opisano")
+            : parameterLabel(readingKind(questionnaire.slug), score.band, parent),
         done: true,
         inCount: false,
       });

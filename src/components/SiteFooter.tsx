@@ -13,7 +13,7 @@ const columns = [
       { label: "Tjeskoba", to: "/procjena/tjeskoba" },
       { label: "San", to: "/procjena/san" },
       { label: "Trauma", to: "/procjena/trauma" },
-      { label: "Stil", to: "/procjena/stil" },
+      { label: "Osobnost", to: "/procjena/stil" },
     ],
   },
   {
@@ -23,6 +23,7 @@ const columns = [
       { label: "Dijelovi", to: "/#instrumenti" },
       { label: "Raspoloženje", to: "/#raspolozenje" },
       { label: "Sažetak", to: "/rezultat" },
+      { label: "O nama", to: "/o-nama" },
       { label: "O vama", to: "/o-vama" },
       { label: "Pitanja", to: "/#pitanja" },
     ],
