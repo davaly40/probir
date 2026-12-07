@@ -185,16 +185,14 @@ export function BrainFigure() {
   }, [alive]);
 
   return (
-    <figure className="mx-auto w-full max-w-[250px]" aria-hidden="true">
-      <canvas ref={canvasRef} className="block h-auto w-full" />
-      <ul className="mt-2 grid grid-cols-2 gap-x-3 gap-y-1">
-        {notes.map((note, index) => (
-          <li key={note.title} className={index === active ? "text-accent" : "text-muted"}>
-            <p className="text-[12px] font-semibold">{note.title}</p>
-            <p className="text-[11px] leading-snug">{note.text}</p>
-          </li>
-        ))}
-      </ul>
+    <figure className="mx-auto w-full max-w-[250px]">
+      <canvas ref={canvasRef} className="block h-auto w-full" aria-hidden="true" />
+      <figcaption className="mt-3 min-h-[4.5rem] text-center" aria-live="polite">
+        <p key={notes[active]?.title} className="question-in text-[15px] leading-snug text-ink">
+          <span className="font-semibold text-accent">{notes[active]?.title}. </span>
+          {notes[active]?.text}
+        </p>
+      </figcaption>
     </figure>
   );
 }

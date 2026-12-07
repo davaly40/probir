@@ -17,6 +17,7 @@ const columns = [
       { label: "Početna", to: "/" },
       { label: "Instrumenti", to: "/#instrumenti" },
       { label: "Sažetak", to: "/rezultat" },
+      { label: "Pitanja", to: "/#pitanja" },
       { label: "Napomena", to: "/#napomena" },
     ],
   },

@@ -10,6 +10,38 @@ import { scoreQuestionnaire } from "../lib/scoring";
 import { loadSession } from "../lib/session";
 import type { Session } from "../lib/session";
 
+const pageTitle = "Probir: besplatna samoprocjena pažnje i autističnih obilježja";
+
+const pageDescription =
+  "Besplatna samoprocjena pažnje, impulzivnosti i autističnih obilježja. Primjer uz svako pitanje, test reakcije i PDF sažetak. Radi u pregledniku. Nije dijagnoza.";
+
+const questions = [
+  {
+    q: "Je li ovo dijagnoza?",
+    a: "Nije. Probir je samoprocjena. Zbroj kaže koliko se opisano javlja, a ne postavlja nalaz. Sažetak možete ponijeti na razgovor sa stručnjakom, ako ga odlučite potražiti.",
+  },
+  {
+    q: "Moram li znati stručne nazive?",
+    a: "Ne. Pitanja su na običnom jeziku. Ispod svakog stoji primjer iz svakodnevice, a prije prvog odgovora piše kako birati.",
+  },
+  {
+    q: "Moram li proći sve odjednom?",
+    a: "Ne. Četiri dijela stoje zasebno. Svaki traje od tri do osam minuta. Možete stati i nastaviti kasnije na istom uređaju.",
+  },
+  {
+    q: "Gdje ostaju odgovori?",
+    a: "Samo u ovom pregledniku, na ovom telefonu ili računalu. Ne šalju se na poslužitelj i nije potrebna prijava. Brisanje u sažetku uklanja unos s ovog uređaja.",
+  },
+  {
+    q: "Jesu li ovo službeni upitnici?",
+    a: "Nisu. Stavke su sastavljene za Probir i nisu službeni upitnici ASRS, AQ ni RAADS-R. Pokrivaju slična područja: pažnju, impulzivnost, društvo, komunikaciju, rutine i osjetila.",
+  },
+  {
+    q: "Što znače brojke u sažetku?",
+    a: "Viši zbroj znači da se opisani obrazac javlja češće. Slabo izraženo znači rijetko, umjereno izraženo povremeno, a izraženo često. PDF nosi isti sažetak.",
+  },
+];
+
 function answeredCount(session: Session, slug: string) {
   return Object.keys(session.answers[slug] ?? {}).length;
 }
@@ -18,7 +50,7 @@ export function LandingPage() {
   const [session] = useState<Session>(() => loadSession());
 
   useEffect(() => {
-    document.title = "Probir: samoprocjena pažnje i autističnih obilježja";
+    document.title = pageTitle;
   }, []);
 
   const continueSlug = moduleOrder.find((slug) => {
@@ -55,13 +87,41 @@ export function LandingPage() {
     },
   ];
 
+  const structured = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name: "Probir",
+        applicationCategory: "HealthApplication",
+        operatingSystem: "Web",
+        inLanguage: "hr",
+        isAccessibleForFree: true,
+        description: pageDescription,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: questions.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured) }} />
       <SiteHeader
         nav={
           <>
             <a className={navLinkClass} href="#instrumenti">
               Instrumenti
+            </a>
+            <a className={navLinkClass} href="#pitanja">
+              Pitanja
             </a>
             <Link className={navLinkClass} to="/rezultat">
               Sažetak
@@ -71,7 +131,7 @@ export function LandingPage() {
       />
       <main id="sadrzaj" className="flex-1">
         <div className="mx-auto w-full max-w-3xl px-5 md:px-8">
-          <section className="grid items-center gap-1 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_220px] md:gap-8 md:pb-10 md:pt-12">
+          <section className="grid items-center gap-1 pb-4 pt-6 md:grid-cols-[minmax(0,1fr)_240px] md:gap-8 md:pb-10 md:pt-12">
             <div className="order-1 md:order-2">
               <BrainFigure />
             </div>
@@ -80,14 +140,15 @@ export function LandingPage() {
                 Pažnja, impulzivnost i obrasci koji se vraćaju
               </h1>
               <p className="mt-4 max-w-[36rem] text-[17px] leading-[1.5] text-ink">
-                Ako vam je teško ostati na jednoj stvari, ako vas nemir potjera dalje prije
-                nego završite, ili ako vas društvo, promjena plana i buka brzo iscrpe, ovdje
-                to možete složiti na jedno mjesto.
+                Probir je besplatna samoprocjena u pregledniku. Ako vam je teško ostati na
+                jednoj stvari, ako vas nemir potjera dalje prije nego završite, ili ako vas
+                društvo, promjena plana i buka brzo iscrpe, ovdje to možete složiti na jedno
+                mjesto.
               </p>
               <p className="mt-3 max-w-[36rem] text-[17px] leading-[1.5] text-muted">
                 Tri upitnika i kratki test reakcije. Oko 25 minuta ako prođete sve odjednom.
-                Sažetak možete ispisati i ponijeti na razgovor sa stručnjakom. Ime, račun i
-                adresa nisu potrebni.
+                Sažetak možete preuzeti kao PDF i ponijeti na razgovor. Ime, račun i adresa
+                nisu potrebni.
               </p>
               <Link
                 className={`${primaryActionClass} mt-7 w-full sm:w-auto sm:min-w-56`}
@@ -99,11 +160,34 @@ export function LandingPage() {
                     : "Započni procjenu"
                   : "Otvori sažetak"}
               </Link>
+              <p className="mt-3 max-w-[36rem] text-[15px] leading-[1.45] text-muted">
+                Ako ne znate odakle, počnite ovdje. Prvi dio je pažnja i impulzivnost. Svaki
+                se dio može proći zasebno, a možete stati nakon bilo kojeg pitanja.
+              </p>
             </div>
           </section>
 
-          <section className="pb-8">
-            <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section className="pb-8" aria-labelledby="pokrice">
+            <h2 id="pokrice" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Što alat pokriva
+            </h2>
+            <div className="sheet px-4 py-4">
+              <p className="text-[17px] leading-[1.5] text-ink">
+                Pažnja i impulzivnost pitaju koliko su česti problemi sa zadatkom, nutarnjim
+                nemirom i naglim odgovorima u zadnjih šest mjeseci. Trenutni obrasci pitaju
+                kako vam sada idu društvo, razgovor, rutine i osjetila. Obrasci kroz život
+                pitaju je li isto vrijedilo u djetinjstvu i mladosti.
+              </p>
+              <p className="mt-3 text-[17px] leading-[1.5] text-muted">
+                Go/No-Go je kratka proba reakcije: kvadrat se dodirne, krug se preskoči.
+                Zbroj ne postavlja dijagnozu. Kaže je li se opisano javlja rijetko, povremeno
+                ili često.
+              </p>
+            </div>
+          </section>
+
+          <section className="pb-8" aria-labelledby="tijek">
+            <h2 id="tijek" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
               Kako to ide
             </h2>
             <ol className="sheet overflow-hidden">
@@ -125,12 +209,13 @@ export function LandingPage() {
             </ol>
           </section>
 
-          <section id="instrumenti" className="scroll-mt-20 pb-6">
-            <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="instrumenti" className="scroll-mt-20 pb-6" aria-labelledby="instrumenti-naslov">
+            <h2 id="instrumenti-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
               Instrumenti
             </h2>
             <p className="mb-3 px-4 text-[15px] leading-[1.45] text-muted">
-              Četiri dijela, svaki za sebe. Ako stanete, unos ostaje na ovom uređaju.
+              Otvorite bilo koji red. Plava riječ kaže je li dio nov, na pola ili gotov.
+              Unos ostaje na ovom uređaju.
             </p>
             <ul className="sheet overflow-hidden">
               {rows.map((row) => {
@@ -152,11 +237,11 @@ export function LandingPage() {
                         </div>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className="text-[15px] tabular-nums text-muted">
+                        <p className="text-[15px] font-semibold text-accent">{row.action}</p>
+                        <p className="text-[13px] tabular-nums text-muted">
                           {row.done}/{row.total}
                         </p>
                         <p className="text-[12px] text-muted">{row.meta}</p>
-                        <p className="sr-only">{row.action}</p>
                       </div>
                       <Chevron />
                     </Link>
@@ -166,8 +251,27 @@ export function LandingPage() {
             </ul>
           </section>
 
-          <section id="napomena" className="scroll-mt-20 pb-4">
-            <h2 className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+          <section id="pitanja" className="scroll-mt-20 pb-6" aria-labelledby="pitanja-naslov">
+            <h2 id="pitanja-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
+              Česta pitanja
+            </h2>
+            <div className="sheet overflow-hidden">
+              {questions.map((item) => (
+                <details key={item.q} className="group border-b border-line last:border-b-0">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-4 text-[17px] text-ink [&::-webkit-details-marker]:hidden">
+                    {item.q}
+                    <span className="text-[20px] leading-none text-muted transition-transform group-open:rotate-45">
+                      +
+                    </span>
+                  </summary>
+                  <p className="px-4 pb-4 text-[15px] leading-[1.45] text-muted">{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section id="napomena" className="scroll-mt-20 pb-4" aria-labelledby="napomena-naslov">
+            <h2 id="napomena-naslov" className="px-4 pb-2 text-[13px] uppercase tracking-[0.04em] text-muted">
               Napomena
             </h2>
             <div className="sheet overflow-hidden">
@@ -197,8 +301,8 @@ export function LandingPage() {
 
 function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
-    <li className="flex gap-3 border-b border-line px-4 py-4 last:border-b-0">
-      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-canvas text-[13px] font-semibold text-accent">
+    <li className="step-cycle flex gap-3 border-b border-line px-4 py-4 last:border-b-0">
+      <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-paper text-[13px] font-semibold text-accent">
         {n}
       </span>
       <div>
