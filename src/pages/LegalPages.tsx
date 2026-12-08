@@ -40,7 +40,8 @@ export function TermsPage() {
       </p>
       <p>
         Pitanja su napisana za Probir, svakodnevnim hrvatskim jezikom, i uz svako stoji primjer. Nisu
-        prijepis zaštićenih obrazaca ASRS, AQ ni RAADS-R.
+        prijepis službenih obrazaca ASRS, AQ ni RAADS-R. Ti obrasci nisu zaključani. Njihov točan tekst
+        pripada autorima, a objava na stranici ima svoja pravila. Besplatno rješavanje ta pravila ne skida.
       </p>
       <p>
         Dijagnozu postavlja stručnjak. Probir je ne postavlja i nije medicinski proizvod. Sažetak nije

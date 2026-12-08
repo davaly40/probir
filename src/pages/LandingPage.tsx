@@ -31,7 +31,7 @@ const questions = [
   },
   {
     q: "Na čemu se pitanja temelje?",
-    a: "Pažnja prati opis ADHD-a: nepažnja, nemir i impulzivnost u zadnjih šest mjeseci. Obrasci prate opis spektra autizma: komunikacija s drugima, rutine, interesi i osjetila, te je li to bilo i ranije. Raspoloženje i tjeskoba prate područja depresivne epizode i generalizirane tjeskobe u zadnja dva tjedna. Osobnost je model pet crta. Rečenice su napisane na hrvatskom. Službeni upitnici imaju zaštićen tekst, pa nisu prepisani. Iz rezultata ne slijedi dijagnoza.",
+    a: "Pažnja prati opis ADHD-a: nepažnja, nemir i impulzivnost u zadnjih šest mjeseci. Obrasci prate opis spektra autizma: komunikacija s drugima, rutine, interesi i osjetila, te je li to bilo i ranije. Raspoloženje i tjeskoba prate područja depresivne epizode i generalizirane tjeskobe u zadnja dva tjedna. Osobnost je model pet crta. Rečenice su napisane na hrvatskom za Probir. Službeni obrasci nisu zaključani. Neki se smiju koristiti u ordinaciji bez naknade, ali njihov točan tekst pripada autorima. Objava, prijevod i preinaka imaju svoja pravila, a besplatno rješavanje na ovoj stranici ta pravila ne skida. Zato pitanja nisu prepisana. Iz rezultata ne slijedi dijagnoza.",
   },
   {
     q: "Zašto kod obrazaca kroz život piše nikada i oduvijek?",
@@ -341,9 +341,11 @@ export function LandingPage() {
             <div className={prose}>
               <p>
                 Pitanja nisu sastavljena nasumično. Svaki dio prati područja iz kliničkog opisa ili
-                iz modela koji se u struci koristi. Rečenice su napisane za Probir, na hrvatskom,
-                jer službeni upitnici imaju zaštićen tekst i nisu prepisani. Svatko dobije ista
-                područja, istu ljestvicu i isto čitanje rezultata.
+                iz modela koji se u struci koristi. Rečenice su napisane za Probir, na hrvatskom.
+                Službeni obrasci nisu zaključani. Neki se smiju dati osobi u ordinaciji bez naknade,
+                ali njihov točan tekst pripada autorima. Objava tih rečenica na stranici, prijevod i
+                preinaka imaju svoja pravila. Besplatno rješavanje ta pravila ne skida, pa pitanja
+                nisu prepisana. Svatko dobije ista područja, istu ljestvicu i isto čitanje rezultata.
               </p>
               <p>
                 Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnju te nemir i impulzivnost,

@@ -78,8 +78,10 @@ export function AboutPage() {
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Pitanja nisu sastavljena nasumično. Svaki dio prati područja iz kliničkog opisa ili iz
           modela koji se u struci koristi, a rečenice su napisane za Probir na hrvatskom. Službeni
-          upitnici imaju zaštićen tekst, pa nisu prepisani. Svatko ipak dobije ista područja, istu
-          ljestvicu i isto čitanje rezultata.
+          obrasci nisu zaključani. Neki se smiju koristiti u ordinaciji bez naknade, ali njihov točan
+          tekst pripada autorima. Objava, prijevod i preinaka imaju svoja pravila, a besplatno
+          rješavanje ta pravila ne skida. Zato pitanja nisu prepisana. Svatko ipak dobije ista
+          područja, istu ljestvicu i isto čitanje rezultata.
         </p>
         <p className="mt-3 text-[17px] leading-[1.5] text-ink">
           Pažnja i impulzivnost prate opis ADHD-a u MKB-11: nepažnja te nemir i impulzivnost.
